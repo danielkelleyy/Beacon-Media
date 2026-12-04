@@ -1,0 +1,22 @@
+# Beacon Media: Website
+
+Five pages, each one self-contained HTML file to paste into a GoHighLevel website page as Custom Code (same approach as `/pages`):
+
+| Page | File | GHL path |
+|---|---|---|
+| Home | `home.html` | `/` |
+| About | `about.html` *(next)* | `/about` |
+| Services | `services.html` *(next)* | `/services` |
+| Results | `results.html` *(next)* | `/results` |
+| Free Resources | `free-resources.html` *(next)* | `/free-resources` |
+
+Design: black-and-white, Inter, large tight headlines with a gray second phrase, soft-gray alternating sections.
+
+## Before publishing
+
+1. Replace every `CALENDLY_URL` with your Calendly link. It's the only call to action site-wide ("Book a call").
+2. Search for `[PLACEHOLDER` and fill in the real copy and numbers.
+3. If your GHL page slugs differ from the paths above, update the nav and footer `href`s.
+4. In GHL: new website page → disable default header/footer → add a Custom Code element → paste the whole file → publish.
+
+Images (logo, testimonial screenshots) load from this repo's raw GitHub URLs. If you'd rather host them in GHL's Media Library, swap the `src` URLs.
