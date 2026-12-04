@@ -15,7 +15,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cognitive Sequencing | Beacon Media</title>
-<meta name="description" content="Cognitive Sequencing is Beacon Media's method for aligning your messaging with how buyers naturally think, feel and decide. What it is, how it works and why it works.">
+<meta name="description" content="Algorithms change. Human nature doesn't. Cognitive Sequencing is Beacon Media's method for aligning your messaging with how people actually buy.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -439,6 +439,7 @@
 
   /* ---------- Cognitive Sequencing page ---------- */
   .cs-hero .tag{ margin-bottom:22px; }
+  .cs-hero h1{ font-size:clamp(40px, 5vw, 64px); }
   .cs-hero .viz{ gap:10px; }
   .cs-hero .chip{ max-width:360px; }
 
@@ -494,6 +495,74 @@
   .o-card p{ margin-top:10px; color:var(--muted); font-size:15px; line-height:1.65; }
   @media (max-width: 860px){ .o-grid{ grid-template-columns:1fr; } }
 
+
+  /* ---------- Cognitive Sequencing v2 ---------- */
+  .thesis{ padding:0 0 112px; }
+  .thesis blockquote{ margin:0 auto; max-width:900px; text-align:center; font-size:clamp(26px, 3.2vw, 40px); font-weight:700; line-height:1.2; letter-spacing:-.04em; }
+  .thesis cite{ display:block; margin-top:22px; font-style:normal; font-size:15px; color:var(--muted); font-weight:500; letter-spacing:0; }
+
+  .bigidea{ padding:0 0 112px; }
+  .bigidea .head{ text-align:center; max-width:760px; margin:0 auto; }
+  .bigidea .head .lead{ margin-top:20px; }
+  .seq-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; max-width:920px; margin:48px auto 0; }
+  .seq-col{ border-radius:var(--radius-lg); padding:32px; }
+  .seq-col.no{ background:var(--bg-soft-2); border:1px solid var(--line); }
+  .seq-col.yes{ background:linear-gradient(160deg, rgba(52,211,153,.16), rgba(52,211,153,.04)); border:1px solid rgba(52,211,153,.45); }
+  .seq-col h3{ font-size:13px; text-transform:uppercase; letter-spacing:.1em; font-weight:600; color:var(--muted); margin-bottom:20px; }
+  .seq-col.yes h3{ color:var(--accent); }
+  .seq-col ol{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; counter-reset:n; }
+  .seq-col li{ counter-increment:n; display:flex; align-items:center; gap:14px; padding:14px 16px; border-radius:12px; font-weight:600; font-size:16px;
+    background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08); }
+  .seq-col.no li{ color:var(--muted); }
+  .seq-col li::before{ content:counter(n); width:26px; height:26px; flex:none; border-radius:50%; display:grid; place-items:center; font-size:12px;
+    border:1px solid rgba(255,255,255,.2); color:var(--muted); }
+  .seq-col.yes li::before{ background:var(--accent); border-color:var(--accent); color:#000; }
+  .seq-note{ text-align:center; margin-top:28px; color:var(--ink-2); font-size:17px; }
+  @media (max-width: 720px){ .seq-grid{ grid-template-columns:1fr; } }
+
+  .p-item p em{ color:var(--ink-2); font-style:normal; }
+
+  .journey{ display:flex; flex-direction:column; align-items:stretch; width:100%; max-width:380px; }
+  .journey .st{ padding:14px 18px; border-radius:12px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.12); }
+  .journey .st small{ display:block; font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:4px; }
+  .journey .st span{ font-size:15px; font-weight:600; line-height:1.4; }
+  .journey .st.start{ border-style:dashed; }
+  .journey .st.start small{ color:var(--muted); }
+  .journey .st.end{ background:var(--accent); border-color:var(--accent); color:#000; box-shadow:0 0 40px rgba(52,211,153,.35); }
+  .journey .st.end small{ color:#063; }
+  .journey .ar{ width:1px; height:14px; margin:0 auto; background:linear-gradient(var(--accent), rgba(52,211,153,.2)); }
+
+  .science{ padding:0 0 112px; }
+  .science .head{ text-align:center; max-width:720px; margin:0 auto; }
+  .science .head .lead{ margin-top:20px; }
+  .sci-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:48px; }
+  .sci{ padding:22px 24px; border-radius:16px; background:var(--bg-soft-2); border:1px solid var(--line); }
+  .sci h3{ font-size:17px; font-weight:700; letter-spacing:-.02em; }
+  .sci h3::before{ content:""; display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--accent); margin-right:10px; vertical-align:middle; }
+  .sci p{ margin-top:8px; color:var(--muted); font-size:15px; line-height:1.55; }
+  @media (max-width: 900px){ .sci-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width: 560px){ .sci-grid{ grid-template-columns:1fr; } }
+
+  .rail.five{ grid-template-columns:repeat(5,1fr); }
+  .rail.five::before{ left:10%; right:10%; }
+  .step-cards.five{ grid-template-columns:repeat(5,1fr); gap:12px; }
+  .step-cards.five .s-card{ padding:26px 22px; }
+  .step-cards.five .s-card h3{ font-size:20px; }
+  .s-card .ph{ display:block; font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+  @media (max-width: 1100px){ .step-cards.five{ grid-template-columns:repeat(3,1fr); } .rail.five{ display:none; } .step-cards.five{ margin-top:36px; } }
+  @media (max-width: 700px){ .step-cards.five{ grid-template-columns:1fr; } }
+
+  .deliv{ padding:0 0 112px; }
+  .deliv .head{ text-align:center; max-width:720px; margin:0 auto; }
+  .d-table{ max-width:860px; margin:44px auto 0; border:1px solid var(--line); border-radius:var(--radius-lg); overflow:hidden; background:var(--bg-soft-2); }
+  .d-row{ display:grid; grid-template-columns:1fr 1.6fr; gap:24px; padding:20px 28px; border-top:1px solid var(--line); align-items:center; }
+  .d-row:first-child{ border-top:0; }
+  .d-row.th{ background:rgba(52,211,153,.08); font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); padding:14px 28px; }
+  .d-row b{ font-size:17px; font-weight:700; letter-spacing:-.02em; }
+  .d-row span{ color:var(--muted); font-size:15px; }
+  .deliv .seq-note b{ color:var(--accent); }
+  @media (max-width: 600px){ .d-row{ grid-template-columns:1fr; gap:4px; padding:18px 20px; } .d-row.th{ display:none; } }
+
   /* ---------- Reveal on scroll ---------- */
   .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
   .reveal.in{ opacity:1; transform:none; }
@@ -533,10 +602,10 @@
 <section class="ab-hero cs-hero">
   <div class="wrap split">
     <div class="reveal">
-      <span class="tag">Our method</span>
-      <h1>Cognitive <span class="hl">Sequencing.</span></h1>
-      <p>Most marketing tells people what you do and hopes they buy. Cognitive Sequencing is built around <span class="hl">how buyers actually make decisions.</span></p>
-      <p>It's the method behind every ad, page and follow-up we create, and the reason our clients' prospects show up to the call already convinced.</p>
+      <span class="tag">Cognitive Sequencing</span>
+      <h1>Algorithms change. <span class="hl">Human nature doesn&rsquo;t.</span></h1>
+      <p>Most marketing is built around how businesses want to sell. <span class="hl">Cognitive Sequencing is built around how people actually buy.</span></p>
+      <p>It&rsquo;s the method behind every ad, page and follow-up we create, built on timeless human behavior, not the latest marketing tactic.</p>
       <a class="btn btn-accent" href="https://calendly.com/daniel-beaconmedia/30min" target="_blank" rel="noopener">Book a call
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
       </a>
@@ -553,63 +622,80 @@
   <div class="wrap">
     <div class="head">
       <h2 class="h2 reveal">What is <span class="hl">Cognitive Sequencing?</span></h2>
-      <p class="lead reveal">Cognitive Sequencing is our methodology for aligning the content, framing, timing and order of your messaging with how consumers naturally think, feel and make purchasing decisions.</p>
+      <p class="lead reveal">Cognitive Sequencing is the strategic organization and delivery of information based on your buyer&rsquo;s existing beliefs, subconscious desires, emotional motivations and level of awareness, to move them toward a buying decision.</p>
+      <p class="lead reveal">Put simply: <b style="color:var(--ink)">knowing what to say, how to say it, when to say it and in what order.</b></p>
     </div>
     <div class="lever-grid">
-      <div class="lever reveal"><span class="q">What we say</span><h3>Content</h3><p>The ideas, proof and stories your buyers need to hear before they're ready to buy.</p></div>
-      <div class="lever reveal"><span class="q">How we say it</span><h3>Framing</h3><p>The angle that makes your message land with the way your buyers already see the problem.</p></div>
-      <div class="lever reveal"><span class="q">When we say it</span><h3>Timing</h3><p>The right message at the right moment, matched to where each buyer is in their decision.</p></div>
-      <div class="lever reveal"><span class="q">In what order</span><h3>Order</h3><p>Each message builds on the last, so belief compounds from the first ad to the sales call.</p></div>
+      <div class="lever reveal"><span class="q">What to say</span><h3>Content</h3><p>The ideas, proof and stories your buyers need to hear before they&rsquo;re ready to buy.</p></div>
+      <div class="lever reveal"><span class="q">How to say it</span><h3>Framing</h3><p>The angle that makes your message land with the way your buyers already see the problem.</p></div>
+      <div class="lever reveal"><span class="q">When to say it</span><h3>Timing</h3><p>The right message at the right moment, matched to where each buyer is in their decision.</p></div>
+      <div class="lever reveal"><span class="q">In what order</span><h3>Sequence</h3><p>Each message builds on the last, so belief compounds from the first ad to the sales call.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ======================= HOW IT WORKS: 5 PRINCIPLES ======================= -->
+<!-- ======================= THESIS ======================= -->
+<section class="thesis">
+  <div class="wrap">
+    <blockquote class="reveal">&ldquo;The effectiveness of a message depends not only on what you say, but on <span class="hl">the state of mind of the person hearing it</span> and the order in which they hear it.&rdquo;
+      <cite>The principle behind Cognitive Sequencing</cite></blockquote>
+  </div>
+</section>
+
+<!-- ======================= BIG IDEA ======================= -->
+<section class="bigidea">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2 reveal">Every buying decision has <span class="hl">prerequisites.</span></h2>
+      <p class="lead reveal">Before someone buys, there are things they need to believe about their problem, the solution, your company and themselves. Most businesses are so focused on selling the value of their offer that they skip the beliefs someone needs before they can see that value.</p>
+    </div>
+    <div class="seq-grid">
+      <div class="seq-col no reveal"><h3>Traditional marketing</h3><ol>
+        <li>Present the offer</li><li>Explain the benefits</li><li>Overcome objections</li><li>Ask for the sale</li></ol></div>
+      <div class="seq-col yes reveal"><h3>Cognitive Sequencing</h3><ol>
+        <li>Establish relevance</li><li>Establish the necessary beliefs</li><li>Build desire and conviction</li><li>Present the logical next step</li></ol></div>
+    </div>
+    <p class="seq-note reveal">Same offer. Different sequence. <span class="hl">The right message at the wrong time is still the wrong message.</span></p>
+  </div>
+</section>
+
+<!-- ======================= 5 PRINCIPLES ======================= -->
 <section class="principles">
   <div class="wrap">
     <div class="head">
-      <h2 class="h2 reveal">How it <span class="hl">works.</span></h2>
-      <p class="lead reveal">Cognitive Sequencing is built around five core principles. Together, they tell us what your buyers need to hear, how to say it and when.</p>
+      <h2 class="h2 reveal">The five <span class="hl">principles.</span></h2>
+      <p class="lead reveal">Cognitive Sequencing draws on five dimensions of consumer psychology. Together, they tell us what your buyers need to hear, how to say it and when.</p>
     </div>
     <div class="p-list">
-      <div class="p-item reveal"><span class="num">01</span><h3>Belief Systems</h3><p>What your customers currently believe, and what they need to believe before they buy.</p></div>
-      <div class="p-item reveal"><span class="num">02</span><h3>Subconscious Desires</h3><p>What your customers truly want, beyond the surface-level benefits.</p></div>
-      <div class="p-item reveal"><span class="num">03</span><h3>Emotional Motivations</h3><p>The emotional forces driving their decisions.</p></div>
-      <div class="p-item reveal"><span class="num">04</span><h3>Market Awareness &amp; Sophistication</h3><p>What your customers already know, have experienced and are skeptical of.</p></div>
-      <div class="p-item reveal"><span class="num">05</span><h3>Information Sequencing</h3><p>What information needs to be communicated, how it needs to be framed, and in what order.</p></div>
+      <div class="p-item reveal"><span class="num">01</span><h3>Belief Systems</h3><p>What your customers already believe about their problem, themselves, your industry and the solutions available. New information only lands when it connects to those beliefs.</p></div>
+      <div class="p-item reveal"><span class="num">02</span><h3>Subconscious Desires</h3><p>What they truly want beyond the functional benefit. Someone may want to grow their business, but underneath it is <em>freedom, significance, security or recognition.</em></p></div>
+      <div class="p-item reveal"><span class="num">03</span><h3>Emotional Motivations</h3><p>The emotional forces pulling them toward or away from a decision: <em>fear, frustration, aspiration, curiosity, belonging and uncertainty.</em></p></div>
+      <div class="p-item reveal"><span class="num">04</span><h3>Market Awareness &amp; Sophistication</h3><p>What they already know, what they&rsquo;ve already tried and which promises they&rsquo;ve stopped believing.</p></div>
+      <div class="p-item reveal"><span class="num">05</span><h3>Information Sequencing</h3><p>What someone needs to understand or believe before the next piece of information becomes persuasive. This is where the other four come together.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ======================= WHY IT WORKS ======================= -->
+<!-- ======================= WHY IT WORKS (BELIEF JOURNEY) ======================= -->
 <section class="philo">
   <div class="wrap">
     <div class="why-panel">
       <div class="split">
         <div class="reveal">
           <h2 class="h2">Why it <span class="hl">works.</span></h2>
-          <p class="intro">People don't buy because they're told to. They buy when they believe it's the right decision. And that belief is built in a specific order.</p>
-          <p class="intro">Rather than forcing a buying decision, we create the psychological conditions that allow prospects to arrive at that decision themselves.</p>
-          <ul class="bullets">
-            <li><b>Decisions start before the call:</b> By the time a prospect speaks with you, most of the decision is already made. We shape it from the first ad.</li>
-            <li><b>Order changes everything:</b> The right message in the wrong order still loses the sale. Sequence is what turns attention into conviction.</li>
-            <li><b>Conviction beats pressure:</b> Buyers who convince themselves show up more qualified, push back less and stay longer.</li>
-          </ul>
+          <p class="intro">People don&rsquo;t buy because they&rsquo;re told to. They buy when they&rsquo;ve arrived at the conclusion themselves.</p>
+          <p class="intro">Instead of pushing for the sale, we design the journey so each message moves your buyer one belief closer to yes. By the time they reach the offer, it&rsquo;s the natural next step, not a pitch.</p>
+          <p class="intro">Take a founder who&rsquo;s already been burned by three marketing agencies. Lead with &ldquo;hire us&rdquo; and you&rsquo;re fighting everything they believe. Sequence it, and the decision makes itself.</p>
         </div>
         <div class="viz reveal" aria-hidden="true">
-          <div class="cs-compare">
-            <div class="col no"><h3>Typical marketing</h3><ul>
-              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 5 10 10M15 5 5 15"/></svg>Leads with the offer</li>
-              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 5 10 10M15 5 5 15"/></svg>Same message for every buyer</li>
-              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 5 10 10M15 5 5 15"/></svg>Pushes for the sale</li>
-              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 5 10 10M15 5 5 15"/></svg>Ads, pages and follow-up built in isolation</li>
-            </ul></div>
-            <div class="col yes"><h3>Cognitive Sequencing</h3><ul>
-              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 10.5 4 4 8-9"/></svg>Leads with what buyers need to believe</li>
-              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 10.5 4 4 8-9"/></svg>Meets buyers where their awareness is</li>
-              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 10.5 4 4 8-9"/></svg>Lets buyers arrive at the decision</li>
-              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 10.5 4 4 8-9"/></svg>Every touchpoint connected, in sequence</li>
-            </ul></div>
+          <span class="label">A belief sequence</span>
+          <div class="journey">
+            <div class="st start"><small>Where they start</small><span>&ldquo;I need a better marketing agency.&rdquo;</span></div><div class="ar"></div>
+            <div class="st"><small>Shift 1</small><span>My problem might not be targeting or media buying.</span></div><div class="ar"></div>
+            <div class="st"><small>Shift 2</small><span>My messaging doesn&rsquo;t match how my buyers decide.</span></div><div class="ar"></div>
+            <div class="st"><small>Shift 3</small><span>Understanding buyer psychology could fix it.</span></div><div class="ar"></div>
+            <div class="st"><small>Shift 4</small><span>Beacon approaches this differently.</span></div><div class="ar"></div>
+            <div class="st end"><small>The decision</small><span>&ldquo;Let&rsquo;s book a call.&rdquo;</span></div>
           </div>
         </div>
       </div>
@@ -617,17 +703,38 @@
   </div>
 </section>
 
-<!-- ======================= THE PROCESS (HIGH LEVEL) ======================= -->
+<!-- ======================= SCIENCE ======================= -->
+<section class="science">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2 reveal">Built on proven <span class="hl">psychology.</span></h2>
+      <p class="lead reveal">We didn&rsquo;t invent new psychology. Cognitive Sequencing is how we apply decades of research on attention, belief and decision-making to your customer acquisition.</p>
+    </div>
+    <div class="sci-grid"><div class="sci reveal"><h3>Selective attention</h3><p>Direct attention to what matters most.</p></div><div class="sci reveal"><h3>Confirmation bias</h3><p>Understand how existing beliefs shape interpretation.</p></div><div class="sci reveal"><h3>Cognitive dissonance</h3><p>Resolve the gap between what buyers believe and what they experience.</p></div><div class="sci reveal"><h3>Processing fluency</h3><p>Make every message easy to understand.</p></div><div class="sci reveal"><h3>Priming &amp; pre-suasion</h3><p>Set the context before the message arrives.</p></div><div class="sci reveal"><h3>Framing</h3><p>Shape how information is interpreted.</p></div><div class="sci reveal"><h3>Psychological reactance</h3><p>Avoid the resistance that pressure creates.</p></div><div class="sci reveal"><h3>Loss aversion</h3><p>Make the cost of doing nothing clear.</p></div><div class="sci reveal"><h3>Elaboration likelihood</h3><p>Match the depth of a message to how closely buyers are paying attention.</p></div></div>
+  </div>
+</section>
+
+<!-- ======================= THE METHOD (HIGH LEVEL) ======================= -->
 <section class="steps-sec">
   <div class="wrap">
-    <h2 class="h2 reveal">The process <span class="hl">behind it.</span></h2>
-    <div class="rail four" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
-    <div class="step-cards four">
-      <div class="s-card reveal"><h3>Understand</h3><p>We study your market and your buyers to learn <b>what they believe, want and doubt</b> today.</p></div>
-      <div class="s-card reveal"><h3>Map</h3><p>We identify <b>the beliefs a buyer needs to hold</b> before saying yes to you.</p></div>
-      <div class="s-card reveal"><h3>Sequence</h3><p>We build messaging that delivers those beliefs <b>in the right order</b>, across every touchpoint.</p></div>
-      <div class="s-card reveal"><h3>Refine</h3><p>We test, measure and <b>sharpen the sequence</b> as your market responds.</p></div>
+    <h2 class="h2 reveal">The <span class="hl">method.</span></h2>
+    <div class="rail five" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+    <div class="step-cards five"><div class="s-card reveal"><span class="ph">Phase 01</span><h3>Psychological Mapping</h3><p>Uncover what your buyers believe, want and fear, and what&rsquo;s stopping them from deciding.</p></div><div class="s-card reveal"><span class="ph">Phase 02</span><h3>Belief Architecture</h3><p>Define the beliefs someone needs to hold to make a confident buying decision.</p></div><div class="s-card reveal"><span class="ph">Phase 03</span><h3>Message Construction</h3><p>Build the stories, proof and messaging that establish each of those beliefs.</p></div><div class="s-card reveal"><span class="ph">Phase 04</span><h3>Strategic Sequencing</h3><p>Decide the order, timing, framing and channel for every message.</p></div><div class="s-card reveal"><span class="ph">Phase 05</span><h3>Behavioral Optimization</h3><p>Use real buyer behavior and conversion data to refine the sequence.</p></div></div>
+  </div>
+</section>
+
+<!-- ======================= DELIVERABLES ======================= -->
+<section class="deliv">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2 reveal">Every piece has <span class="hl">a job.</span></h2>
+      <p class="lead reveal">Because everything is built from the same sequence, nothing we create is random. Each asset moves your buyer one step closer to a decision.</p>
     </div>
+    <div class="d-table reveal">
+      <div class="d-row th"><span>What we build</span><span>Its job in the sequence</span></div>
+      <div class="d-row"><b>Ads</b><span>Earn attention and introduce new beliefs</span></div><div class="d-row"><b>Video scripts</b><span>Reframe old beliefs and build conviction</span></div><div class="d-row"><b>Landing pages</b><span>Deepen understanding and desire</span></div><div class="d-row"><b>Client stories</b><span>Reduce uncertainty with proof</span></div><div class="d-row"><b>Email &amp; follow-up</b><span>Build the beliefs that aren&rsquo;t there yet</span></div><div class="d-row"><b>Retargeting</b><span>Address the doubts still holding buyers back</span></div><div class="d-row"><b>Testing &amp; optimization</b><span>Find and fix breaks in the sequence</span></div>
+    </div>
+    <p class="seq-note reveal">We&rsquo;re not just building marketing assets. <b>We&rsquo;re designing how your buyers decide.</b></p>
   </div>
 </section>
 
@@ -639,7 +746,7 @@
     </div>
     <div class="o-grid">
       <div class="o-card reveal"><span class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="3"/></svg></span>
-        <h3>More qualified prospects</h3><p>Your messaging attracts the buyers you want and filters out the ones you don't.</p></div>
+        <h3>More qualified prospects</h3><p>Your messaging attracts the buyers you want and filters out the ones you don&rsquo;t.</p></div>
       <div class="o-card reveal"><span class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 14 8 9l3 3 5-7"/></svg></span>
         <h3>Stronger buying conviction</h3><p>Prospects show up to the call already believing in you and what you do.</p></div>
       <div class="o-card reveal"><span class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 10.5 4 4 8-9"/></svg></span>
@@ -652,8 +759,8 @@
 <section class="final">
   <div class="wrap">
     <div class="final-card reveal">
-      <h2 class="h2">See it applied to <span class="hl">your business.</span></h2>
-      <p>Book a call. We'll show you where your messaging is out of sequence and what we'd fix first.</p>
+      <h2 class="h2">Is your messaging <span class="hl">out of sequence?</span></h2>
+      <p>Book a call. We&rsquo;ll show you where your buyers are getting stuck and what we&rsquo;d fix first.</p>
       <div class="ctas">
         <a class="btn btn-accent" href="https://calendly.com/daniel-beaconmedia/30min" target="_blank" rel="noopener">Book a call
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
