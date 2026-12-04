@@ -5,7 +5,7 @@ Five pages, each one self-contained HTML file to paste into a GoHighLevel websit
 | Page | File | GHL path |
 |---|---|---|
 | Home | `home.html` | `/` |
-| About | `about.html` *(next)* | `/about` |
+| About | `about.html` | `/about` |
 | Services | `services.html` *(next)* | `/services` |
 | Results | `results.html` *(next)* | `/results` |
 | Free Resources | `free-resources.html` (coming soon page) | `/free-resources` |
