@@ -10,7 +10,7 @@ Five pages, each one self-contained HTML file to paste into a GoHighLevel websit
 | Results | `results.html` *(next)* | `/results` |
 | Free Resources | `free-resources.html` *(next)* | `/free-resources` |
 
-Design: black-and-white, Inter, large tight headlines with a gray second phrase, soft-gray alternating sections.
+Design: black background, white type, green accent (#34d399) for highlighted words and the "Book a call" buttons. Inter, large tight headlines. Colors are set once in the `:root` block at the top of each file.
 
 ## Before publishing
 
