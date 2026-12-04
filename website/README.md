@@ -7,6 +7,7 @@ Five pages, each one self-contained HTML file to paste into a GoHighLevel websit
 | Home | `home.html` | `/` |
 | About | `about.html` | `/about` |
 | How It Works | `how-it-works.html` | `/how-it-works` |
+| Cognitive Sequencing | `cognitive-sequencing.html` | `/cognitive-sequencing` |
 | Results | `results.html` | `/results` |
 | Free Resources | `free-resources.html` (coming soon page) | `/free-resources` |
 
