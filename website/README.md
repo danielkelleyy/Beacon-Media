@@ -7,7 +7,7 @@ Five pages, each one self-contained HTML file to paste into a GoHighLevel websit
 | Home | `home.html` | `/` |
 | About | `about.html` | `/about` |
 | How It Works | `how-it-works.html` | `/how-it-works` |
-| Results | `results.html` *(next)* | `/results` |
+| Results | `results.html` | `/results` |
 | Free Resources | `free-resources.html` (coming soon page) | `/free-resources` |
 
 Design: black background, white type, green accent (#34d399) for highlighted words and the "Book a call" buttons. Inter, large tight headlines. Colors are set once in the `:root` block at the top of each file.
