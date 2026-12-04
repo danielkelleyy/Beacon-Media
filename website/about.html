@@ -328,45 +328,57 @@
 
 
   /* ---------- About page ---------- */
-  .about-hero{ padding:112px 0 0; text-align:center;
-    background:radial-gradient(900px 520px at 50% -12%, rgba(52,211,153,.2), transparent 62%), #000; }
-  .about-hero h1{ margin-top:24px; font-size:clamp(42px, 6.6vw, 84px); font-weight:800; line-height:.98; letter-spacing:-.055em; }
-  .about-photo{ margin:56px auto 0; max-width:440px; }
-  .about-photo .img{ aspect-ratio:4/5; border-radius:var(--radius-lg); overflow:hidden; background:#1a1b1e; }
-  .about-photo img{ width:100%; height:100%; object-fit:cover; }
-  .about-photo figcaption{ margin-top:14px; font-size:14px; color:var(--muted); }
-  .story{ padding:72px 0 112px; }
-  .prose{ max-width:640px; margin:0 auto; }
-  .prose p{ font-size:18px; line-height:1.75; color:var(--ink-2); margin:0 0 22px; }
-  .prose p.first{ font-size:clamp(22px, 2.4vw, 27px); line-height:1.4; letter-spacing:-.02em; color:var(--ink); font-weight:500; }
-  .pull{ margin:44px 0 48px; padding:34px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
-    font-size:clamp(24px, 2.8vw, 32px); font-weight:500; line-height:1.2; letter-spacing:-.02em; text-transform:uppercase; }
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+  @media (max-width: 900px){ .split{ grid-template-columns:1fr; gap:40px; } }
 
-  .principles{ background:var(--bg-soft); }
-  .principles .head{ max-width:760px; }
-  .principles .head p{ margin-top:22px; }
-  .p-grid{ display:grid; grid-template-columns:repeat(6, 1fr); gap:16px; margin-top:56px; }
-  .p-card{ grid-column:span 2; background:var(--bg-soft-2); border:1px solid var(--line); border-radius:var(--radius); padding:28px 26px 30px; }
-  .p-card:nth-child(4){ grid-column:2 / span 2; }
-  .p-card .n{ font-size:13px; font-weight:600; color:var(--accent); }
-  .p-card h3{ margin:30px 0 10px; font-size:21px; font-weight:700; letter-spacing:-.03em; line-height:1.2; }
-  .p-card p{ font-size:15px; color:var(--muted); line-height:1.6; }
-  .p-note{ margin-top:48px; max-width:760px; }
-  .p-note p{ margin-top:16px; }
-  @media (max-width: 960px){ .p-grid{ grid-template-columns:1fr 1fr; } .p-card, .p-card:nth-child(4){ grid-column:auto; } }
-  @media (max-width: 560px){ .p-grid{ grid-template-columns:1fr; } }
+  .ab-hero{ padding:104px 0 96px;
+    background:radial-gradient(800px 520px at 80% 10%, rgba(52,211,153,.18), transparent 62%), #000; }
+  .ab-hero h1{ font-size:clamp(44px, 6vw, 76px); font-weight:800; line-height:1; letter-spacing:-.05em; }
+  .ab-hero p{ margin-top:22px; font-size:18px; line-height:1.7; color:var(--muted); max-width:520px; }
+  .ab-hero .btn{ margin-top:32px; }
 
-  .values-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:48px; margin-top:56px; }
-  .value h3{ font-size:22px; font-weight:700; letter-spacing:-.03em; display:flex; gap:12px; align-items:center; }
-  .value h3 i{ width:10px; height:10px; border-radius:50%; background:var(--accent); flex:none; }
-  .value p{ margin-top:12px; color:var(--muted); font-size:16px; line-height:1.65; }
-  @media (max-width: 880px){ .values-grid{ grid-template-columns:1fr; gap:36px; } }
+  .viz{ position:relative; border-radius:var(--radius-lg); border:1px solid var(--line); overflow:hidden;
+    background:radial-gradient(420px 300px at 50% 0%, rgba(52,211,153,.28), transparent 70%), var(--bg-soft-2);
+    padding:56px 40px; display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .viz .mark{ width:64px; height:64px; border-radius:50%; background:var(--accent); display:grid; place-items:center; margin-bottom:18px;
+    box-shadow:0 0 0 10px rgba(52,211,153,.12), 0 0 60px rgba(52,211,153,.45); }
+  .viz .mark svg{ width:28px; height:28px; color:#000; }
+  .chip{ width:100%; max-width:340px; display:flex; align-items:center; gap:12px; padding:14px 18px; border-radius:12px;
+    background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.12); font-weight:600; font-size:16px; letter-spacing:-.01em; }
+  .chip .n{ font-size:12px; font-weight:600; color:var(--accent); width:20px; }
+  .chip svg{ width:18px; height:18px; color:var(--accent); flex:none; }
+  .viz .label{ font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
 
-  .statement{ padding:0 0 112px; }
-  .statement h2{ font-size:clamp(40px, 6.4vw, 84px); font-weight:800; line-height:.98; letter-spacing:-.055em; }
-  .statement .cols{ display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:36px; max-width:1000px; }
-  .statement .cols p{ color:var(--muted); font-size:17px; line-height:1.7; }
-  @media (max-width: 760px){ .statement .cols{ grid-template-columns:1fr; gap:16px; } }
+  .team{ padding:0 0 112px; }
+  .team-panel{ border:1px solid var(--line); border-radius:28px; padding:64px 48px 48px;
+    background:radial-gradient(600px 240px at 50% 0%, rgba(52,211,153,.10), transparent 70%), var(--bg-soft); }
+  .team-panel > h2{ text-align:center; margin-bottom:44px; }
+  .founder-card{ display:grid; grid-template-columns:260px 1fr; gap:48px; align-items:center;
+    background:var(--bg-soft-2); border:1px solid var(--line); border-radius:var(--radius-lg); padding:36px; }
+  .founder-card .ph{ border:1.5px solid var(--accent); border-radius:16px; padding:10px; transform:rotate(-3deg); }
+  .founder-card .ph img{ border-radius:10px; aspect-ratio:4/5; width:100%; object-fit:cover; }
+  .founder-card h3{ font-size:28px; font-weight:700; letter-spacing:-.035em; }
+  .founder-card h3 span{ color:var(--muted); font-weight:500; }
+  .founder-card p{ margin-top:16px; color:var(--ink-2); font-size:16px; line-height:1.7; }
+  .founder-card p .hl{ font-weight:500; }
+  @media (max-width: 760px){ .team-panel{ padding:44px 20px 20px; } .founder-card{ grid-template-columns:1fr; gap:28px; padding:24px; } .founder-card .ph{ max-width:240px; } }
+
+  .philo{ padding:0 0 112px; }
+  .philo .sub{ margin-top:10px; color:var(--accent); font-weight:500; }
+  .bullets{ list-style:none; margin:24px 0 0; padding:0; display:flex; flex-direction:column; gap:18px; }
+  .bullets li{ position:relative; padding-left:20px; color:var(--muted); font-size:17px; line-height:1.65; }
+  .bullets li::before{ content:""; position:absolute; left:2px; top:.62em; width:7px; height:7px; border-radius:50%; background:var(--accent); }
+  .bullets b{ color:var(--ink); font-weight:600; }
+
+  .trust{ padding:0 0 112px; }
+  .trust .split{ align-items:start; }
+  .trust p.intro{ margin-top:18px; color:var(--muted); font-size:17px; line-height:1.7; max-width:460px; }
+  .t-items{ display:flex; flex-direction:column; gap:32px; }
+  .t-item{ display:grid; grid-template-columns:40px 1fr; gap:16px; }
+  .t-item .ic{ width:40px; height:40px; border-radius:10px; display:grid; place-items:center; background:rgba(52,211,153,.1); border:1px solid rgba(52,211,153,.35); color:var(--accent); }
+  .t-item .ic svg{ width:18px; height:18px; }
+  .t-item h3{ font-size:20px; font-weight:700; letter-spacing:-.03em; margin-top:6px; }
+  .t-item p{ margin-top:8px; color:var(--muted); font-size:16px; line-height:1.65; }
 
   /* ---------- Reveal on scroll ---------- */
   .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
@@ -402,76 +414,87 @@
 
 <main>
 
-<!-- ======================= HERO + PHOTO ======================= -->
-<section class="about-hero">
-  <div class="wrap">
-    <span class="tag">About Beacon</span>
-    <h1>Built on the power<br>of <span class="hl">communication.</span></h1>
-    <figure class="about-photo">
-      <div class="img"><img src="https://raw.githubusercontent.com/danielkelleyy/Beacon-Media/claude/wonderful-davinci-8x6wql/assets/daniel-kelley.jpg" alt="Daniel Kelley, founder of Beacon Media"></div>
-      <figcaption>Daniel Kelley, Founder</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ======================= STORY ======================= -->
-<section class="story">
-  <div class="wrap">
-    <div class="prose">
-      <p class="first reveal">I believe the quality of your life and business is directly correlated with your ability to communicate.</p>
-      <p class="reveal">I started Beacon Media to help founders grow through a deeper understanding of consumer psychology, persuasive messaging and strategic marketing.</p>
-      <p class="reveal">Most marketing focuses on the mechanics: budgets, targeting, clicks. Those matter. But they're not why someone buys. People buy when the message in front of them matches what they believe, what they want and what they're ready to hear.</p>
-      <div class="pull reveal">People don't buy what you tell them. They buy what they come to <span class="hl">believe.</span></div>
-      <p class="reveal">That's why I don't run Beacon like a traditional agency. I work alongside founders as a growth partner, taking ownership of the entire customer acquisition journey, from the first ad someone sees to the moment they speak with your sales team.</p>
-      <p class="reveal">Every piece of it is built on one method: Cognitive Sequencing.</p>
+<!-- ======================= HERO ======================= -->
+<section class="ab-hero">
+  <div class="wrap split">
+    <div class="reveal">
+      <h1>About <span class="hl">Beacon.</span></h1>
+      <p>At Beacon Media, we aren't a traditional agency. We're the growth partner service-based founders bring in to take ownership of their customer acquisition, from the first ad someone sees to the moment they speak with your sales team.</p>
+      <p>Everything we do is built on one belief: the quality of your life and business is directly correlated with your ability to communicate.</p>
+      <a class="btn btn-accent" href="https://calendly.com/daniel-beaconmedia/30min" target="_blank" rel="noopener">Book a call
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+    <div class="viz reveal" aria-hidden="true">
+      <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M12 8l1.5 2.5L16 12l-2.5 1.5L12 16l-1.5-2.5L8 12l2.5-1.5Z"/></svg></div>
+      <div class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="8" r="5"/><path d="M7.5 14.5V17h5v-2.5"/></svg>Consumer Psychology</div>
+      <div class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h14v9H8l-5 3Z"/></svg>Persuasive Messaging</div>
+      <div class="chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 16h14M5 13V9M10 13V5M15 13V7"/></svg>Strategic Marketing</div>
     </div>
   </div>
 </section>
 
-<!-- ======================= COGNITIVE SEQUENCING ======================= -->
-<section class="principles">
+<!-- ======================= LED BY ======================= -->
+<section class="team">
   <div class="wrap">
-    <div class="head reveal">
-      <p class="kicker">Our method</p>
-      <h2 class="h2">Cognitive <span class="hl">Sequencing.</span></h2>
-      <p class="lead">Our methodology for aligning the content, framing, timing and order of your messaging with how consumers naturally think, feel and make purchasing decisions. It's built around five core principles.</p>
-    </div>
-    <div class="p-grid">
-      <div class="p-card reveal"><span class="n">01</span><h3>Belief Systems</h3><p>What your customers currently believe, and what they need to believe before buying.</p></div>
-      <div class="p-card reveal"><span class="n">02</span><h3>Subconscious Desires</h3><p>What your customers truly want beyond the surface-level benefits.</p></div>
-      <div class="p-card reveal"><span class="n">03</span><h3>Emotional Motivations</h3><p>The emotional forces driving their decisions.</p></div>
-      <div class="p-card reveal"><span class="n">04</span><h3>Market Awareness &amp; Sophistication</h3><p>What your customers already know, have experienced and are skeptical of.</p></div>
-      <div class="p-card reveal"><span class="n">05</span><h3>Information Sequencing</h3><p>What information needs to be communicated, how it needs to be framed, and in what order.</p></div>
-    </div>
-    <div class="p-note reveal">
-      <p class="lead">We use these five principles to engineer your entire customer acquisition journey, from the first ad someone sees to the moment they speak with your sales team.</p>
-      <p class="lead">Rather than forcing a buying decision, we create the psychological conditions that allow prospects to arrive at that decision themselves. The goal is more qualified prospects, stronger buying conviction and less resistance throughout the sales process.</p>
+    <div class="team-panel reveal">
+      <h2 class="h2">Led by<span class="hl">…</span></h2>
+      <div class="founder-card">
+        <div class="ph"><img src="https://raw.githubusercontent.com/danielkelleyy/Beacon-Media/claude/wonderful-davinci-8x6wql/assets/daniel-kelley.jpg" alt="Daniel Kelley, founder of Beacon Media" loading="lazy"></div>
+        <div>
+          <h3>Daniel Kelley <span>· Founder</span></h3>
+          <p>I believe the quality of your life and business is directly correlated with your ability to communicate.</p>
+          <p>I started Beacon Media to help founders grow through <span class="hl">a deeper understanding of consumer psychology, persuasive messaging and strategic marketing.</span></p>
+          <p>Rather than operating as a traditional agency, I work alongside founders as a growth partner, <span class="hl">taking ownership of the entire customer acquisition journey.</span></p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ======================= HOW WE WORK ======================= -->
-<section class="values">
-  <div class="wrap">
-    <div class="center">
-      <p class="kicker reveal">How we work</p>
-      <h2 class="h2 reveal">A partner, <span class="hl">not a vendor.</span></h2>
+<!-- ======================= PHILOSOPHY ======================= -->
+<section class="philo">
+  <div class="wrap split">
+    <div class="reveal">
+      <h2 class="h2">Our <span class="hl">philosophy.</span></h2>
+      <p class="sub">Here's what we stand for:</p>
+      <ul class="bullets">
+        <li><b>Psychology before tactics:</b> We start with how your buyers think, feel and decide. Ads, pages and follow-up come after, built on that understanding.</li>
+        <li><b>Conviction over pressure:</b> Rather than forcing a buying decision, we create the conditions that let prospects arrive at it themselves.</li>
+        <li><b>Booked calls over vanity metrics:</b> Impressions and clicks don't pay your bills. We measure ourselves by qualified prospects on your calendar.</li>
+      </ul>
     </div>
-    <div class="values-grid">
-      <div class="value reveal"><h3><i></i>Psychology before tactics</h3><p>We start with how your buyers think and decide. Ads, pages and follow-up come after, built on that understanding.</p></div>
-      <div class="value reveal"><h3><i></i>We own the whole journey</h3><p>Messaging, ads, scripts, landing pages and follow-up, all under one roof. No passing you between vendors who don't talk to each other.</p></div>
-      <div class="value reveal"><h3><i></i>Measured by booked calls</h3><p>Not impressions, not clicks. Success is qualified prospects on your calendar, ready to buy. Every engagement is backed by our 100% satisfaction, money-back guarantee.</p></div>
+    <div class="viz reveal" aria-hidden="true">
+      <span class="label">Cognitive Sequencing</span>
+      <div class="chip"><span class="n">01</span>Belief Systems</div>
+      <div class="chip"><span class="n">02</span>Subconscious Desires</div>
+      <div class="chip"><span class="n">03</span>Emotional Motivations</div>
+      <div class="chip"><span class="n">04</span>Market Awareness &amp; Sophistication</div>
+      <div class="chip"><span class="n">05</span>Information Sequencing</div>
     </div>
   </div>
 </section>
 
-<!-- ======================= STATEMENT ======================= -->
-<section class="statement">
-  <div class="wrap reveal">
-    <h2>One partner.<br><span class="hl">The entire journey.</span></h2>
-    <div class="cols">
-      <p>Beacon works with service-based businesses that have a proven offer and want a predictable way to win more clients, without relying on referrals.</p>
-      <p>If that's you, book a call. We'll look at your offer, your market and your current marketing, and tell you honestly whether we can help.</p>
+<!-- ======================= WHY TRUST ======================= -->
+<section class="trust">
+  <div class="wrap split">
+    <div class="reveal">
+      <h2 class="h2">Why founders <span class="hl">trust us.</span></h2>
+      <p class="intro">Founders come to us when they're tired of agencies that run ads without understanding their buyer. Here's why they stay:</p>
+    </div>
+    <div class="t-items">
+      <div class="t-item reveal">
+        <span class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="8" r="5"/><path d="M7.5 14.5V17h5v-2.5"/></svg></span>
+        <div><h3>A method, not guesswork</h3><p>Every ad, page and follow-up is built on Cognitive Sequencing: five principles that align your messaging with how your buyers actually decide.</p></div>
+      </div>
+      <div class="t-item reveal">
+        <span class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10h14M11 4l6 6-6 6"/></svg></span>
+        <div><h3>One partner, the entire journey</h3><p>Messaging, ads, scripts, landing pages and follow-up, all owned by one team. No passing you between vendors who don't talk to each other.</p></div>
+      </div>
+      <div class="t-item reveal">
+        <span class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2 3 5v5c0 4 3 7 7 8 4-1 7-4 7-8V5Z"/><path d="m7 10 2 2 4-4"/></svg></span>
+        <div><h3>Backed by a guarantee</h3><p>Every engagement comes with our 100% satisfaction, money-back guarantee. We only win when you do.</p></div>
+      </div>
     </div>
   </div>
 </section>
