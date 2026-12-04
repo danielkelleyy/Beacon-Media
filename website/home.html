@@ -148,7 +148,7 @@
 
   /* ---------- Hero ---------- */
   .hero{
-    padding:120px 0 40px;
+    padding:72px 0 40px;
     background:
       radial-gradient(900px 520px at 50% -12%, rgba(52,211,153,.22), transparent 62%),
       radial-gradient(700px 420px at 100% 70%, rgba(52,211,153,.07), transparent 60%),
@@ -156,7 +156,7 @@
     text-align:center;
   }
   .hero h1{
-    margin-top:28px;
+    margin-top:20px;
     font-size:clamp(36px, 6.4vw, 84px);
     font-weight:800;
     line-height:.94;
@@ -170,6 +170,7 @@
   }
   .hero .ctas{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:36px; }
   .hero .note{ margin-top:16px; font-size:13px; color:var(--muted-2); }
+  @media (max-width: 760px){ section{ padding:72px 0; } .strip{ padding:8px 0 28px; } .hero{ padding:36px 0 32px; } .hero h1{ margin-top:16px; } .hero .sub{ margin-top:20px; } .hero .ctas{ margin-top:26px; } }
 
   /* ---------- Trade strip ---------- */
   .strip{ padding:16px 0 48px; border-bottom:1px solid var(--line); background:#000; }
