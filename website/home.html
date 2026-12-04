@@ -7,7 +7,7 @@
   with the page's default header/footer/theme disabled. See website/README.md.
 
   QUICK-SWAP CONFIG (search for these):
-    1) CALENDLY_URL: your Calendly booking link (every "Book a call" button).
+    1) https://calendly.com/daniel-beaconmedia/30min: your Calendly booking link (every "Book a call" button).
     2) [PLACEHOLDER: ...]: copy or numbers still to be supplied.
     3) Nav links assume page paths /, /about, /services, /results, /free-resources.
        Change the hrefs if your GHL page slugs differ.
@@ -144,7 +144,7 @@
 
   /* ---------- Hero ---------- */
   .hero{
-    padding:88px 0 0;
+    padding:120px 0 128px;
     background:
       radial-gradient(1200px 520px at 15% 0%, #ececef 0%, transparent 60%),
       radial-gradient(900px 480px at 100% 30%, #f1f1f3 0%, transparent 60%),
@@ -166,23 +166,6 @@
   }
   .hero .ctas{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:36px; }
   .hero .note{ margin-top:16px; font-size:13px; color:var(--muted-2); }
-  .hero-media{
-    margin:64px auto 0; max-width:1080px;
-    aspect-ratio:16/9;
-    border-radius:var(--radius-lg) var(--radius-lg) 0 0;
-    overflow:hidden;
-    background:#0a0a0b;
-    position:relative;
-  }
-  .hero-media wistia-player{ display:block; width:100%; height:100%; }
-  .media-placeholder{
-    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;
-    color:#9a9ca3; font-size:14px;
-    background:
-      radial-gradient(600px 300px at 50% 40%, #1d1e22, #0a0a0b);
-  }
-  .play{ width:76px; height:76px; border-radius:50%; background:#fff; display:grid; place-items:center; }
-  .play svg{ width:26px; height:26px; margin-left:4px; }
 
   /* ---------- Trade strip ---------- */
   .strip{ padding:40px 0 44px; border-bottom:1px solid var(--line); background:#fff; }
@@ -278,13 +261,8 @@
   @media (max-width: 880px){ .res-grid{ grid-template-columns:1fr; } .res-card{ min-height:0; padding:48px 24px 0; } }
 
   /* ---------- Results ---------- */
-  .results .headline-num{
-    margin-top:28px;
-    font-size:clamp(40px, 6vw, 68px); font-weight:800; letter-spacing:-.05em; line-height:1.02;
-  }
   .results .ctas{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:30px; }
-  .results .caption{ max-width:520px; margin:22px auto 0; font-size:15px; color:var(--muted); }
-  .proof{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:64px; align-items:start; }
+  .proof{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:56px; align-items:start; }
   .proof > div{ border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); background:#fff; }
   .proof wistia-player{ display:block; }
   wistia-player[media-id='qa3ukhvx1g']:not(:defined){ background:center / contain no-repeat url('https://fast.wistia.com/embed/medias/qa3ukhvx1g/swatch'); display:block; filter:blur(5px); padding-top:56.04%; }
@@ -295,10 +273,7 @@
   /* ---------- Founder ---------- */
   .founder{ background:var(--bg-soft); }
   .founder-grid{ display:grid; grid-template-columns:5fr 6fr; gap:64px; align-items:center; }
-  .founder-photo{
-    aspect-ratio:4/5; border-radius:var(--radius-lg); background:linear-gradient(160deg, #d9dadf, #b9bbc1);
-    display:grid; place-items:center; color:#6f737b; font-size:14px; text-align:center; padding:24px; overflow:hidden;
-  }
+  .founder-photo{ aspect-ratio:4/5; border-radius:var(--radius-lg); background:#d9dadf; overflow:hidden; }
   .founder-photo img{ width:100%; height:100%; object-fit:cover; }
   .founder .role{ margin-top:10px; font-weight:500; color:var(--muted); }
   .founder p.body{ margin-top:22px; color:var(--ink-2); font-size:17px; line-height:1.7; }
@@ -369,7 +344,7 @@
       <li><a href="/results">Results</a></li>
       <li><a href="/free-resources">Free Resources</a></li>
     </ul>
-    <a class="btn btn-dark btn-sm nav-cta" href="CALENDLY_URL" target="_blank" rel="noopener">Book a call
+    <a class="btn btn-dark btn-sm nav-cta" href="https://calendly.com/daniel-beaconmedia/30min" target="_blank" rel="noopener">Book a call
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 11 11 5M6 5h5v5"/></svg>
     </a>
     <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -385,24 +360,11 @@
     <h1>Win more clients.<br><span class="dim">Without filming</span><br>a single ad<span class="dot"></span></h1>
     <p class="sub">Done-for-you Meta ads, creative and follow-up for service-based businesses. We fill your calendar with qualified sales calls so you can focus on the work.</p>
     <div class="ctas">
-      <a class="btn btn-dark" href="CALENDLY_URL" target="_blank" rel="noopener">Book a call
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-      </a>
-      <a class="btn btn-light" href="/results">See client results
+      <a class="btn btn-dark" href="https://calendly.com/daniel-beaconmedia/30min" target="_blank" rel="noopener">Book a call
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
       </a>
     </div>
     <p class="note">100% satisfaction, money-back guaranteed.</p>
-
-    <div class="hero-media">
-      <!-- HERO VIDEO: replace this placeholder <div> with your Wistia embed, e.g.
-           <wistia-player media-id="YOUR_ID"></wistia-player>
-           and add <script src="https://fast.wistia.com/embed/YOUR_ID.js" async type="module"></script> in <head>. -->
-      <div class="media-placeholder">
-        <div class="play"><svg viewBox="0 0 24 24" fill="#0a0a0b"><path d="M6 4l14 8-14 8z"/></svg></div>
-        [PLACEHOLDER: hero video, e.g. founder intro or a reel of ad creative]
-      </div>
-    </div>
   </div>
 </section>
 
@@ -574,18 +536,13 @@
 <!-- ======================= RESULTS ======================= -->
 <section class="results">
   <div class="wrap center">
-    <p class="kicker reveal">Case study · [PLACEHOLDER: client name]</p>
-    <h2 class="h2 reveal">See what a growth partner <span class="dim">can do.</span></h2>
-    <p class="headline-num reveal"><span class="dim">From [$X]</span> to<br>[$Y] in [N] months.</p>
+    <p class="kicker reveal">Results</p>
+    <h2 class="h2 reveal">Don't take our word for it. <span class="dim">Take theirs.</span></h2>
     <div class="ctas reveal">
-      <a class="btn btn-dark" href="/results">Read the story
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-      </a>
       <a class="btn btn-light" href="/results">See all results
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
       </a>
     </div>
-    <p class="caption reveal">[PLACEHOLDER: one sentence on how Beacon helped this client, e.g. what you built and what changed.]</p>
 
     <div class="proof">
       <div class="reveal"><wistia-player media-id="qa3ukhvx1g" aspect="1.7843866171003717"></wistia-player></div>
@@ -600,12 +557,11 @@
 <section class="founder">
   <div class="wrap founder-grid">
     <div class="founder-photo reveal">
-      <!-- Replace with: <img src="YOUR_PHOTO_URL" alt="Founder name"> -->
-      [PLACEHOLDER: founder photo, portrait 4:5]
+      <img src="https://raw.githubusercontent.com/danielkelleyy/Beacon-Media/claude/wonderful-davinci-8x6wql/assets/daniel-kelley.jpg" alt="Daniel Kelley, founder of Beacon Media" loading="lazy">
     </div>
     <div class="reveal">
       <p class="kicker">Who you'll work with</p>
-      <h2 class="h2">[PLACEHOLDER: Founder name]</h2>
+      <h2 class="h2">Daniel Kelley</h2>
       <p class="role">Founder, Beacon Media</p>
       <p class="body">[PLACEHOLDER: 2–3 sentences. How long you've run paid ads, why you started Beacon, and why you focus on service businesses.]</p>
       <p class="body">[PLACEHOLDER: one sentence on how you work with clients, e.g. small roster, direct access, no account-manager handoffs.]</p>
@@ -658,7 +614,7 @@
       <h2 class="h2">Ready to keep your calendar full?</h2>
       <p>Book a call. We'll show you exactly how we'd fill your calendar, whether you work with us or not.</p>
       <div class="ctas">
-        <a class="btn btn-white" href="CALENDLY_URL" target="_blank" rel="noopener">Book a call
+        <a class="btn btn-white" href="https://calendly.com/daniel-beaconmedia/30min" target="_blank" rel="noopener">Book a call
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
         </a>
       </div>
@@ -680,7 +636,7 @@
       </div>
       <div>
         <h4>Company</h4>
-        <ul><li><a href="/about">About</a></li><li><a href="/results">Results</a></li><li><a href="CALENDLY_URL" target="_blank" rel="noopener">Book a call</a></li></ul>
+        <ul><li><a href="/about">About</a></li><li><a href="/results">Results</a></li><li><a href="https://calendly.com/daniel-beaconmedia/30min" target="_blank" rel="noopener">Book a call</a></li></ul>
       </div>
       <div>
         <h4>Services</h4>
