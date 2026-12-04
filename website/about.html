@@ -9,7 +9,8 @@
   QUICK-SWAP CONFIG (search for these):
     1) https://calendly.com/daniel-beaconmedia/30min: your Calendly booking link (every "Book a call" button).
     2) [PLACEHOLDER: ...]: copy or numbers still to be supplied.
-    3) Nav links assume page paths /, /about, /how-it-works, /results, /free-resources.
+    3) Links assume page paths /, /about, /how-it-works, /cognitive-sequencing, /results,
+       /free-resources, /privacy-policy, /terms-and-conditions.
        Change the hrefs if your GHL page slugs differ.
 -->
 <meta charset="UTF-8">
@@ -314,17 +315,24 @@
   .final-card .ctas{ margin-top:34px; display:flex; justify-content:center; }
 
   /* ---------- Footer ---------- */
-  .footer{ background:var(--bg-soft); border-top:1px solid var(--line); padding:72px 0 32px; font-size:15px; }
-  .footer-grid{ display:grid; grid-template-columns:5fr 2fr 2fr 2fr; gap:32px; }
-  .footer-logo img{ height:22px; width:auto; }
-  .footer .blurb{ margin-top:18px; color:var(--muted); max-width:340px; }
-  .footer h4{ margin:0 0 16px; font-size:12px; font-weight:600; color:var(--ink); }
-  .footer ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
-  .footer ul a{ text-decoration:none; color:var(--muted); }
-  .footer ul a:hover{ color:var(--ink); }
-  .footer-bottom{ margin-top:64px; padding-top:22px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
-  .footer-bottom .disclaimer{ max-width:640px; }
-  @media (max-width: 760px){ .footer-grid{ grid-template-columns:1fr 1fr; } .footer-grid > div:first-child{ grid-column:1 / -1; } }
+  .footer{ position:relative; overflow:hidden; padding:0 0 40px; font-size:15px;
+    background:radial-gradient(900px 360px at 50% 115%, rgba(52,211,153,.16), transparent 70%), #000; }
+  .footer .rule{ height:1px; background:var(--line); }
+  .footer .disc{ margin-top:48px; border:1px solid var(--line); border-radius:var(--radius-lg); padding:32px 40px;
+    background:rgba(255,255,255,.02); }
+  .footer .disc b{ display:block; font-weight:500; color:var(--ink-2); font-size:16px; }
+  .footer .disc p{ margin-top:10px; color:var(--muted); font-size:16px; line-height:1.7; }
+  .footer .disc .hl{ font-weight:600; }
+  .footer-row{ margin-top:48px; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+  .footer-logo img{ height:22px; width:auto; display:block; }
+  .footer .legal-links{ display:flex; gap:28px; flex-wrap:wrap; }
+  .footer .legal-links a{ display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink-2); font-size:15px; }
+  .footer .legal-links a:hover{ color:var(--ink); }
+  .footer .legal-links a span{ width:22px; height:22px; border-radius:50%; display:grid; place-items:center; background:rgba(52,211,153,.12); color:var(--accent); transition:background .2s ease, color .2s ease; }
+  .footer .legal-links a:hover span{ background:var(--accent); color:#000; }
+  .footer .legal-links svg{ width:12px; height:12px; }
+  .footer .copy{ margin-top:22px; font-size:13px; color:var(--muted-2); }
+  @media (max-width: 640px){ .footer .disc{ padding:24px 22px; } .footer .disc p{ font-size:15px; } .footer-row{ flex-direction:column; align-items:flex-start; } }
 
 
   /* ---------- About page ---------- */
@@ -520,30 +528,19 @@
 <!-- ======================= FOOTER ======================= -->
 <footer class="footer">
   <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <a class="footer-logo" href="/" aria-label="Beacon Media home">
-          <img src="https://raw.githubusercontent.com/danielkelleyy/Beacon-Media/claude/wonderful-davinci-8x6wql/assets/logo.png" alt="Beacon">
-        </a>
-        <p class="blurb">The growth partner for service businesses. Done-for-you ads, creative and follow-up.</p>
-      </div>
-      <div>
-        <h4>Company</h4>
-        <ul><li><a href="/about">About</a></li><li><a href="/results">Results</a></li><li><a href="https://calendly.com/daniel-beaconmedia/30min" target="_blank" rel="noopener">Book a call</a></li></ul>
-      </div>
-      <div>
-        <h4>How It Works</h4>
-        <ul><li><a href="/how-it-works">Get Seen</a></li><li><a href="/how-it-works">Get Booked</a></li><li><a href="/how-it-works">Get Closed</a></li><li><a href="/cognitive-sequencing">Cognitive Sequencing</a></li></ul>
-      </div>
-      <div>
-        <h4>Resources</h4>
-        <ul><li><a href="/free-resources">Free Resources</a></li><li><a href="/free-resources">The Bottleneck Analysis</a></li><li><a href="/free-resources">Applied Psychology</a></li></ul>
-      </div>
+    <div class="rule"></div>
+    <div class="disc">
+      <b>Disclaimer:</b>
+      <p>This site is <span class="hl">NOT</span> a part of the Facebook&trade; website or Meta Platforms, Inc. Additionally, this site is <span class="hl">NOT</span> endorsed by Facebook&trade; in any way. Facebook&trade; is a trademark of Meta Platforms, Inc.</p>
     </div>
-    <div class="footer-bottom">
-      <span>&copy; <span class="yr-now"></span> Beacon Media. All rights reserved.</span>
-      <span class="disclaimer">This site is not part of the Facebook website or Meta Platforms, Inc., and is not endorsed by Facebook in any way. Facebook is a trademark of Meta Platforms, Inc.</span>
+    <div class="footer-row">
+      <a class="footer-logo" href="/" aria-label="Beacon Media home"><img src="https://raw.githubusercontent.com/danielkelleyy/Beacon-Media/claude/wonderful-davinci-8x6wql/assets/logo.png" alt="Beacon"></a>
+      <nav class="legal-links" aria-label="Legal">
+        <a href="/privacy-policy">Privacy policy <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+        <a href="/terms-and-conditions">Terms &amp; conditions <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      </nav>
     </div>
+    <p class="copy">&copy; <span class="yr-now"></span> Beacon Media. All rights reserved.</p>
   </div>
 </footer>
 

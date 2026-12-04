@@ -10,6 +10,8 @@ Five pages, each one self-contained HTML file to paste into a GoHighLevel websit
 | Cognitive Sequencing | `cognitive-sequencing.html` | `/cognitive-sequencing` |
 | Results | `results.html` | `/results` |
 | Free Resources | `free-resources.html` (coming soon page) | `/free-resources` |
+| Privacy Policy | `privacy-policy.html` | `/privacy-policy` |
+| Terms & Conditions | `terms-and-conditions.html` | `/terms-and-conditions` |
 
 Design: black background, white type, green accent (#34d399) for highlighted words and the "Book a call" buttons. Inter, large tight headlines. Colors are set once in the `:root` block at the top of each file.
 
