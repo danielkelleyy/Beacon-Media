@@ -297,6 +297,13 @@
   .faq summary::after{ content:"+"; font-size:26px; font-weight:300; line-height:1; transition:transform .2s ease; }
   .faq details[open] summary::after{ transform:rotate(45deg); }
   .faq details p{ padding:0 48px 26px 0; color:var(--muted); font-size:16px; line-height:1.7; }
+  .faq-body{ padding:0 48px 26px 0; }
+  .faq-body p{ padding:0 !important; margin:0 0 14px !important; }
+  .faq-body ul{ margin:4px 0 18px; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .faq-body li{ position:relative; padding-left:20px; color:var(--muted); font-size:16px; line-height:1.65; }
+  .faq-body li::before{ content:""; position:absolute; left:2px; top:.62em; width:7px; height:7px; border-radius:50%; background:var(--accent); }
+  .faq-body li b{ color:var(--ink); font-weight:600; }
+  @media (max-width: 880px){ .faq-body{ padding-right:0; } }
   @media (max-width: 880px){ .faq-grid{ grid-template-columns:1fr; gap:24px; } }
 
   /* ---------- Final CTA ---------- */
@@ -388,7 +395,7 @@
     <div class="intro reveal">
       <h2 class="h2">Your new <span class="hl">growth partner.</span></h2>
       <p class="lead">Think of us as the marketing department you never had to hire. We write the ads, make the creative, run the campaigns and tighten the follow-up, so more of the right buyers end up on your calendar.</p>
-      <p class="lead">Using <span class="mech">Cognitive Sequencing</span>, we put the right message in front of your buyer in the right order, from the first ad they see to the call they book. Every step answers the question they're asking at that moment.</p>
+      <p class="lead">Using <span class="mech">Cognitive Sequencing</span>, we align the content, framing, timing and order of your messaging with how your buyers naturally think, feel and decide, from the first ad they see to the moment they speak with you.</p>
       <p class="lead">You deliver the service. We handle everything that gets you in front of the next client.</p>
     </div>
 
@@ -589,7 +596,18 @@
       </details>
       <details>
         <summary>What is Cognitive Sequencing?</summary>
-        <p>It's the method behind everything we build. Buyers don't decide all at once. They work through a series of questions: Is this for me? Can I trust them? Will it work for me? Why now? Cognitive Sequencing puts the right message in front of them at each step, from the first ad to the booked call, so by the time they talk to you, they're already sold on the idea.</p>
+        <div class="faq-body">
+          <p>Cognitive Sequencing is our methodology for aligning the content, framing, timing and order of your messaging with how consumers naturally think, feel and make purchasing decisions. It's built around five core principles:</p>
+          <ul>
+            <li><b>Belief Systems.</b> What your customers currently believe, and what they need to believe before buying.</li>
+            <li><b>Subconscious Desires.</b> What your customers truly want beyond the surface-level benefits.</li>
+            <li><b>Emotional Motivations.</b> The emotional forces driving their decisions.</li>
+            <li><b>Market Awareness &amp; Sophistication.</b> What your customers already know, have experienced and are skeptical of.</li>
+            <li><b>Information Sequencing.</b> What information needs to be communicated, how it needs to be framed, and in what order.</li>
+          </ul>
+          <p>We use these five principles to engineer your entire customer acquisition journey, from the first ad someone sees to the moment they speak with your sales team.</p>
+          <p>Rather than forcing a buying decision, we create the psychological conditions that allow prospects to arrive at that decision themselves. The goal is more qualified prospects, stronger buying conviction and less resistance throughout the sales process.</p>
+        </div>
       </details>
       <details>
         <summary>How are you different from a traditional agency?</summary>
