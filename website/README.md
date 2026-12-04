@@ -14,7 +14,7 @@ Design: black-and-white, Inter, large tight headlines with a gray second phrase,
 
 ## Before publishing
 
-1. Replace every `CALENDLY_URL` with your Calendly link. It's the only call to action site-wide ("Book a call").
+1. "Book a call" (the only call to action site-wide) points to https://calendly.com/daniel-beaconmedia/30min. Search for that URL to change it.
 2. Search for `[PLACEHOLDER` and fill in the real copy and numbers.
 3. If your GHL page slugs differ from the paths above, update the nav and footer `href`s.
 4. In GHL: new website page → disable default header/footer → add a Custom Code element → paste the whole file → publish.
