@@ -365,11 +365,11 @@
   .ba-meta{ display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:30px; }
   .ba-meta span{ font-size:13px; font-weight:500; padding:8px 14px; border-radius:999px; border:1px solid var(--line); color:var(--ink-2); background:rgba(255,255,255,.03); }
   .ba-intro .btn{ margin-top:34px; }
-  .ba-stages{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; max-width:760px; margin:56px auto 0; }
+  .ba-stages{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; max-width:760px; margin:56px auto 0; }
   .ba-stages div{ padding:16px; border-radius:14px; border:1px solid var(--line); background:var(--bg-soft-2); text-align:left; }
   .ba-stages b{ display:block; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); }
   .ba-stages span{ display:block; margin-top:6px; font-size:14px; color:var(--muted); line-height:1.45; }
-  @media (max-width: 700px){ .ba-stages{ grid-template-columns:1fr 1fr; } }
+  @media (max-width: 700px){ .ba-stages{ grid-template-columns:1fr; } }
 
   .q-wrap{ max-width:720px; margin:0 auto; }
   .q-top{ display:flex; justify-content:space-between; align-items:center; gap:16px; font-size:13px; color:var(--muted); }
@@ -399,8 +399,11 @@
   .gate form{ margin-top:30px; display:grid; grid-template-columns:1fr 1fr; gap:12px; text-align:left; }
   .gate label{ display:flex; flex-direction:column; gap:6px; font-size:13px; font-weight:500; color:var(--ink-2); }
   .gate label.full{ grid-column:1 / -1; }
-  .gate input{ font:inherit; font-size:16px; color:var(--ink); padding:14px 16px; border-radius:12px; border:1px solid rgba(255,255,255,.14); background:var(--bg-soft-2); outline:none; }
-  .gate input:focus{ border-color:var(--accent); box-shadow:0 0 0 3px rgba(52,211,153,.18); }
+  .gate input, .gate select{ width:100%; min-width:0; box-sizing:border-box; font:inherit; font-size:16px; color:var(--ink); padding:14px 16px; border-radius:12px; border:1px solid rgba(255,255,255,.14); background:var(--bg-soft-2); outline:none; }
+  .gate select{ appearance:none; -webkit-appearance:none; cursor:pointer; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%239ba0a8' stroke-width='1.6'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; background-size:16px; padding-right:42px; }
+  .gate select:invalid{ color:var(--muted-2); }
+  .gate option{ color:#000; }
+  .gate input:focus, .gate select:focus{ border-color:var(--accent); box-shadow:0 0 0 3px rgba(52,211,153,.18); }
   .gate .btn{ grid-column:1 / -1; justify-content:center; margin-top:6px; }
   .gate .consent{ grid-column:1 / -1; font-size:12px; color:var(--muted-2); line-height:1.6; text-align:center; }
   .gate .consent a{ color:var(--muted); }
@@ -443,7 +446,7 @@
   .chip-s.bn{ color:#000; background:var(--accent); }
   @media (max-width: 640px){ .score-row{ grid-template-columns:1fr auto; gap:10px 12px; } .score-row .bar{ grid-column:1 / -1; grid-row:2; } }
 
-  .stage-cards{ margin-top:28px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .stage-cards{ margin-top:28px; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
   .st-card{ border-radius:var(--radius-lg); padding:30px 28px; border:1px solid var(--line); background:var(--bg-soft-2); }
   .st-card.is-bn{ border-color:rgba(52,211,153,.55); }
   .st-card .top{ display:flex; justify-content:space-between; align-items:center; gap:12px; }
@@ -457,7 +460,7 @@
   .st-card li.mid svg{ color:#fbbf24; }
   .st-card .pr{ margin-top:18px; padding-top:14px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); }
   .st-card .pr b{ color:var(--accent); font-weight:600; }
-  @media (max-width: 800px){ .stage-cards{ grid-template-columns:1fr; } }
+  @media (max-width: 960px){ .stage-cards{ grid-template-columns:1fr; } }
 
   .fixes{ margin-top:28px; display:flex; flex-direction:column; gap:12px; counter-reset:f; }
   .fix{ counter-increment:f; display:grid; grid-template-columns:52px 1fr; gap:18px; align-items:start; padding:24px 26px; border-radius:16px; border:1px solid var(--line); background:var(--bg-soft-2); }
@@ -523,10 +526,9 @@
       <div class="ba-meta"><span>10 questions</span><span>3 minutes</span><span>Instant personalized report</span></div>
       <button class="btn btn-accent" id="baStart" type="button">Start my analysis <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
       <div class="ba-stages">
-        <div><b>Your offer</b><span>Is it clear why buyers should pick you?</span></div>
-        <div><b>Get seen</b><span>Are the right people seeing you?</span></div>
-        <div><b>Get booked</b><span>Does attention turn into calls?</span></div>
-        <div><b>Get closed</b><span>Do prospects arrive ready to buy?</span></div>
+        <div><b>Offer</b><span>Is it obvious why someone should buy from you?</span></div>
+        <div><b>Eyeballs</b><span>Are enough of the right people seeing you and becoming leads?</span></div>
+        <div><b>Sales</b><span>Do leads turn into calls, and calls into clients?</span></div>
       </div>
     </div>
 
@@ -546,6 +548,15 @@
       <form id="baForm" novalidate>
         <label>First name<input name="first_name" autocomplete="given-name" required></label>
         <label>Business name<input name="business" autocomplete="organization" required></label>
+        <label class="full">What kind of service business do you run?<select name="industry" required>
+          <option value="" selected disabled>Choose one</option>
+          <option value="0">Home services</option>
+          <option value="1">Health, wellness or med spa</option>
+          <option value="2">Legal, financial or professional services</option>
+          <option value="3">Coaching or consulting</option>
+          <option value="4">Agency or B2B services</option>
+          <option value="5">Something else</option>
+        </select></label>
         <label class="full">Email<input name="email" type="email" autocomplete="email" required></label>
         <label class="full">Phone<input name="phone" type="tel" autocomplete="tel" required></label>
         <p class="err" id="baErr" hidden></p>
@@ -605,61 +616,60 @@
   var CAL = 'https://calendly.com/daniel-beaconmedia/30min';
 
   var STAGES = {
-    offer:  { name:'Your Offer', short:'Offer', principle:'Subconscious Desires',
-      low:'Your offer isn’t doing enough of the selling. When buyers can’t tell why you’re different, every other part of your funnel has to work harder, and price becomes the deciding factor.',
-      mid:'Your offer has a solid foundation, but it isn’t separating you from the competition as clearly as it could. Sharper positioning makes every ad, page and call more effective.',
-      high:'Your offer is clear and differentiated. That’s the foundation everything else builds on.' },
-    seen:   { name:'Get Seen', short:'Get Seen', principle:'Market Awareness & Sophistication',
-      low:'Not enough of the right people are seeing you. Without a consistent, predictable source of attention, growth depends on referrals and timing.',
-      mid:'You’re getting in front of people, but inconsistently. Ads that aren’t refreshed and tested stop working, and results swing month to month.',
-      high:'You have a consistent engine for getting seen, and you’re feeding it new creative. Keep testing.' },
-    booked: { name:'Get Booked', short:'Get Booked', principle:'Information Sequencing',
-      low:'Attention is leaking before it turns into booked calls. The gap between the click and the conversation is where most service businesses lose the most money without realizing it.',
-      mid:'Leads are getting booked, but some are slipping through. Small gains in follow-up speed and landing page fit compound quickly.',
-      high:'Your path from click to booked call is tight. Leads are captured and followed up with fast.' },
-    closed: { name:'Get Closed', short:'Get Closed', principle:'Belief Systems',
-      low:'Prospects are reaching your calls without the beliefs they need to buy. That shows up as no-shows, price objections and skepticism, and it can’t be fixed on the call alone.',
-      mid:'Calls are happening, but too many prospects show up undecided. The selling is happening on the call instead of before it.',
-      high:'Prospects show up and arrive ready to buy. Your messaging is doing the selling before the call.' }
+    offer: { name:'Offer', principle:'Belief Systems',
+      low:'Your offer isn’t doing enough of the selling. When buyers can’t tell why you’re different, or don’t believe it works, every ad and every call has to work harder, and price becomes the deciding factor.',
+      mid:'Your offer has a solid foundation, but it isn’t yet the obvious choice. Sharper positioning and stronger proof make every ad, page and call more effective.',
+      high:'Your offer is clear, backed by proof and priced with confidence. That’s the foundation everything else builds on.' },
+    eyeballs: { name:'Eyeballs', principle:'Market Awareness & Sophistication',
+      low:'Not enough of the right people are seeing you, and the ones who do aren’t being turned into leads. Without a consistent, predictable source of attention, growth depends on referrals and timing.',
+      mid:'You’re getting in front of people, but inconsistently. Ads that aren’t refreshed and pages that don’t match the ad leak attention before it ever becomes a lead.',
+      high:'You have a consistent engine for attention, you’re feeding it new creative, and clicks land somewhere built to convert. Keep testing.' },
+    sales: { name:'Sales', principle:'Information Sequencing',
+      low:'Leads are slipping away between the first click and the close. Slow follow-up, no-shows and skeptical prospects all point to the same thing: buyers reach your calls without the beliefs they need to say yes.',
+      mid:'Leads are turning into calls and clients, but too many slip through. Small gains in follow-up speed, show rate and pre-call belief compound quickly.',
+      high:'Leads hear from you fast, show up and arrive ready to buy. Your messaging is doing the selling before the call.' }
   };
-  var ORDER = ['offer','seen','booked','closed'];
+  var ORDER = ['offer','eyeballs','sales'];
+  var INDUSTRY = ['Home services','Health, wellness or med spa','Legal, financial or professional services','Coaching or consulting','Agency or B2B services','Something else'];
+  var NOUN = ['home services business','health and wellness business','professional services firm','coaching and consulting business','agency','business'];
 
   // Scored options are listed best (3 pts) to worst (0 pts).
   var Q = [
-    { stage:'biz', label:'Your Business', q:'What kind of service business do you run?',
-      opts:['Home services','Health, wellness or med spa','Legal, financial or professional services','Coaching or consulting','Agency or B2B services','Something else'],
-      noun:['home services business','health and wellness business','professional services firm','coaching and consulting business','agency','business'] },
-    { stage:'biz', label:'Your Business', q:'What’s your revenue goal for the next 6 months?',
+    { stage:'goal', label:'Your Goal', q:'What’s your revenue goal for the next 6 months?',
       opts:['Under $100K','$100K – $250K','$250K – $500K','$500K – $1M','$1M+'] },
-    { stage:'offer', label:'Your Offer', q:'Could a stranger explain why someone should pick you over a competitor, in one sentence?',
-      opts:['Yes, instantly. Our offer is clearly different.','Probably, but it sounds similar to competitors.','Not really. We mostly compete on price or quality.','No. Even we struggle to explain it.'],
-      find:['Your offer is clear and different. Buyers can tell why you’re the right choice.','Your offer is understandable, but it sounds similar to competitors, which pushes buyers to compare on price.','You compete mostly on price or quality, which every competitor also claims.','Your offer is hard to explain, so buyers can’t explain it to themselves either.'],
+    { stage:'offer', label:'Offer', q:'Could a stranger explain why someone should pick you over a competitor, in one sentence?',
+      opts:['Yes, instantly. Our offer is clearly different.','Probably, but it sounds like our competitors.','Not really. We mostly compete on price or quality.','No. Even we struggle to explain it.'],
+      find:['Your offer is clear and different. Buyers can tell why you’re the right choice.','Your offer is understandable, but it sounds like your competitors, which pushes buyers to compare on price.','You compete mostly on price or quality, which every competitor also claims.','Your offer is hard to explain, so buyers can’t explain it to themselves either.'],
       fix:'Sharpen your positioning: define the one belief that makes you the obvious choice, and lead every message with it.' },
-    { stage:'offer', label:'Your Offer', q:'Where do most of your new clients come from today?',
-      opts:['A predictable mix, including paid ads','Mostly referrals, plus some marketing','Almost entirely referrals and word of mouth','Honestly, it’s unpredictable month to month'],
-      find:['You have a predictable mix of client sources, including paid.','Referrals carry most of the load, with some marketing support.','Growth depends almost entirely on referrals, which you can’t scale on demand.','Client flow is unpredictable month to month.'],
-      fix:'Build one predictable acquisition channel so new clients don’t depend on referrals and timing.' },
-    { stage:'seen', label:'Get Seen', q:'Are you running paid ads right now?',
-      opts:['Yes, consistently, and they’re profitable','Yes, but results are inconsistent','We tried, but it didn’t work','No, we’re not running ads'],
+    { stage:'offer', label:'Offer', q:'How much proof do you have that your offer works?',
+      opts:['Case studies with real numbers','Plenty of testimonials and reviews','A few reviews','Almost none yet'],
+      find:['You have case studies with real numbers, the strongest proof there is.','You have plenty of testimonials and reviews. Turning the best into case studies with numbers would make them hit harder.','You have a few reviews, but not enough proof to overcome a skeptical buyer.','There’s almost no proof yet, so buyers have to take your word for it.'],
+      fix:'Build your proof: turn your best client results into short case studies with real numbers, and put them in front of buyers early.' },
+    { stage:'offer', label:'Offer', q:'How do prospects react when they hear your price?',
+      opts:['It feels like a no-brainer','Some pushback, but most move forward','Price objections are common','We often discount to close'],
+      find:['Your price feels like a no-brainer, a sign buyers see the value before they see the number.','You get some pushback on price, but most prospects move forward.','Price objections are common, which usually means value hasn’t been established before the price is.','You often discount to close, which trains buyers to negotiate and eats your margin.'],
+      fix:'Establish value before price: make sure buyers believe the outcome is worth it before they ever see the number.' },
+    { stage:'eyeballs', label:'Eyeballs', q:'Are you running paid ads right now?',
+      opts:['Yes, consistently and profitably','Yes, but results are inconsistent','We tried, but it didn’t work','No, we’re not running ads'],
       find:['Your paid ads are running consistently and profitably.','You’re running ads, but results are inconsistent.','You’ve tried ads without results. That’s usually a messaging problem, not a platform problem.','You’re not running paid ads, so you’re missing your most scalable source of attention.'],
       fix:'Rework the message behind your ads before changing budget or targeting. Most ad problems are messaging problems.' },
-    { stage:'seen', label:'Get Seen', q:'How often do you launch new ads or new messaging?',
+    { stage:'eyeballs', label:'Eyeballs', q:'How often do you launch new ads or new messaging?',
       opts:['Every week or two','Every month or so','A few times a year','Rarely or never'],
       find:['You refresh creative every week or two, which keeps performance from going stale.','You launch new creative every month or so. Good, but faster testing finds winners sooner.','Creative changes only a few times a year, so ads fatigue and costs rise.','Your ads and messaging rarely change, if at all.'],
       fix:'Set a regular testing rhythm: new angles and hooks every two weeks, so you always know what your buyers respond to.' },
-    { stage:'booked', label:'Get Booked', q:'Where does someone go after they click your ad or show interest?',
-      opts:['A dedicated landing page built for that offer','A general landing page or lead form','Our website homepage','There’s no clear next step'],
+    { stage:'eyeballs', label:'Eyeballs', q:'Where does someone go after they click your ad or show interest?',
+      opts:['A dedicated landing page for that offer','A general landing page or form','Our website homepage','There’s no clear next step'],
       find:['Clicks land on a dedicated page that continues the ad’s message.','Clicks land on a general page or form that doesn’t match the ad.','Clicks land on your homepage, where buyers have to figure out the next step themselves.','There’s no clear next step after someone shows interest.'],
       fix:'Send traffic to a dedicated landing page that picks up exactly where the ad left off.' },
-    { stage:'booked', label:'Get Booked', q:'How fast does a new lead hear from you?',
-      opts:['Within 5 minutes, automatically','Within the same hour','Same day or next day','It depends. There’s no set process.'],
+    { stage:'sales', label:'Sales', q:'How fast does a new lead hear from you?',
+      opts:['Within 5 minutes, automatically','Within the hour','Same day or next day','It depends. There’s no set process.'],
       find:['New leads hear from you within minutes.','Leads hear back within the hour.','Leads wait until the same or next day, after their interest has cooled.','Follow-up depends on the day, so leads fall through the cracks.'],
       fix:'Automate follow-up so every new lead hears from you within five minutes, while their interest is at its peak.' },
-    { stage:'closed', label:'Get Closed', q:'What share of booked calls actually show up?',
+    { stage:'sales', label:'Sales', q:'What share of booked calls actually show up?',
       opts:['80% or more','60% – 80%','40% – 60%','Under 40%, or we don’t track it'],
       find:['80% or more of your booked calls show up.','60–80% of calls show. Solid, with room to recover lost calls.','Only 40–60% of booked calls show up.','Fewer than 40% of calls show up, or it isn’t tracked.'],
       fix:'Add a pre-call sequence of reminders, proof and what to expect, so the people who book actually show up.' },
-    { stage:'closed', label:'Get Closed', q:'How do most prospects arrive on your sales calls?',
+    { stage:'sales', label:'Sales', q:'How do most prospects arrive on your sales calls?',
       opts:['Already sold. They just want to know how to start.','Interested, but they need a lot of convincing','Price shopping and comparing options','Skeptical. They’ve been burned before.'],
       find:['Prospects arrive already sold.','Prospects are interested, but the convincing happens on the call.','Prospects arrive price shopping.','Prospects arrive skeptical.'],
       fix:'Build belief before the call with proof and objection-handling content prospects see before they ever talk to you.' }
@@ -705,7 +715,7 @@
     ORDER.forEach(function(k){ st[k] = 0; });
     Q.forEach(function(q, i){ if (st.hasOwnProperty(q.stage)) st[q.stage] += 3 - answers[i]; });
     var pct = {}, total = 0;
-    ORDER.forEach(function(k){ pct[k] = Math.round(st[k] / 6 * 100); total += pct[k]; });
+    ORDER.forEach(function(k){ pct[k] = Math.round(st[k] / 9 * 100); total += pct[k]; });
     var overall = Math.round(total / ORDER.length);
     var bn = ORDER.slice().sort(function(a, b){ return pct[a] - pct[b] || ORDER.indexOf(a) - ORDER.indexOf(b); })[0];
     return { pct:pct, overall:overall, bottleneck:bn };
@@ -728,20 +738,20 @@
   }
 
   function reportUrl(){
-    var p = new URLSearchParams({ a: answers.join(''), n: lead.first_name || '', b: lead.business || '' });
+    var p = new URLSearchParams({ a: answers.join(''), i: lead.industry == null ? '' : lead.industry, n: lead.first_name || '', b: lead.business || '' });
     return location.origin + location.pathname + '?' + p.toString();
   }
 
   function renderReport(){
     var r = score(), bn = STAGES[r.bottleneck];
     var name = esc(lead.first_name || 'there'), biz = esc(lead.business || '');
-    var noun = Q[0].noun[answers[0]] || 'business', goal = Q[1].opts[answers[1]];
+    var noun = NOUN[lead.industry] || 'business', goal = Q[0].opts[answers[0]];
     var date = new Date().toLocaleDateString('en-US', { month:'long', day:'numeric', year:'numeric' });
     var allStrong = r.pct[r.bottleneck] >= 75, bnKey = allStrong ? null : r.bottleneck;
 
     var diag = allStrong
       ? name + ', your funnel is in strong shape across every stage. There’s no single bottleneck holding you back, so your next round of growth comes from scaling what’s working and testing faster.'
-      : name + ', the biggest thing standing between your ' + noun + ' and your goal of <b style="color:var(--ink)">' + goal + '</b> in the next 6 months is <span class="hl">' + bn.name + '</span>. ' + bn[level(r.pct[r.bottleneck])] + ' Fix this first, because every stage after it depends on it.';
+      : name + ', the biggest thing standing between your ' + noun + ' and your goal of <b style="color:var(--ink)">' + goal + '</b> in the next 6 months is <span class="hl">' + bn.name + '</span>. ' + bn[level(r.pct[r.bottleneck])] + ' ' + (r.bottleneck === 'sales' ? 'Fix this first: it’s where the attention you’re already paying for is leaking away.' : 'Fix this first, because everything after it depends on it.') + '';
 
     var h = '<div class="rep-head"><div>'
       + '<p class="for">Prepared for <b>' + name + (biz ? ', ' + biz : '') + '</b> &middot; ' + date + '</p>'
@@ -750,7 +760,7 @@
       + '<div class="ring"><svg viewBox="0 0 220 220"><circle class="bg" cx="110" cy="110" r="96"/><circle class="fg" id="ringFg" cx="110" cy="110" r="96" stroke-dasharray="603.2" stroke-dashoffset="603.2"/></svg>'
       + '<div class="num"><b id="ringNum">0</b><span>Growth score / 100</span></div></div></div>';
 
-    h += '<div class="rep-sec"><h2>Your funnel <span class="hl">scorecard.</span></h2><p class="intro">How each stage of your customer acquisition scored, from your offer to the close.</p><div class="score-list">';
+    h += '<div class="rep-sec"><h2>Your funnel <span class="hl">scorecard.</span></h2><p class="intro">How each part of your customer acquisition scored, from your offer to the close.</p><div class="score-list">';
     ORDER.forEach(function(k){
       var p = r.pct[k], s = status(p, k === bnKey), base = status(p, false)[0], cls = (k === bnKey ? ' is-bn' : '') + (base === 'lk' ? ' lk' : (base === 'wk' ? ' wk' : ''));
       h += '<div class="score-row' + cls + '"><div class="nm">' + STAGES[k].name + '<small>' + p + ' / 100</small></div>'
@@ -800,10 +810,10 @@
       first_name: lead.first_name, email: lead.email, phone: lead.phone, business_name: lead.business,
       source: 'Bottleneck Analysis', report_url: reportUrl(),
       growth_score: r.overall, bottleneck: STAGES[r.bottleneck].name,
-      score_offer: r.pct.offer, score_get_seen: r.pct.seen, score_get_booked: r.pct.booked, score_get_closed: r.pct.closed
+      score_offer: r.pct.offer, score_eyeballs: r.pct.eyeballs, score_sales: r.pct.sales
     };
     Q.forEach(function(q, i){ data['q' + (i + 1)] = q.q + ' — ' + q.opts[answers[i]]; });
-    data.industry = Q[0].opts[answers[0]]; data.revenue_goal_6mo = Q[1].opts[answers[1]];
+    data.industry = INDUSTRY[lead.industry] || ''; data.revenue_goal_6mo = Q[0].opts[answers[0]];
     fetch(WEBHOOK_URL, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(data) })
       .catch(function(){
         var f = new URLSearchParams(); Object.keys(data).forEach(function(k){ f.append(k, data[k]); });
@@ -816,18 +826,19 @@
   $('baForm').addEventListener('submit', function(e){
     e.preventDefault();
     var f = e.target, d = {};
-    ['first_name','business','email','phone'].forEach(function(k){ d[k] = f[k].value.trim(); });
-    var bad = !d.first_name || !d.business || !/^\S+@\S+\.\S+$/.test(d.email) || d.phone.replace(/\D/g, '').length < 7;
-    if (bad){ $('baErr').textContent = 'Please fill in every field with a valid email and phone number.'; $('baErr').hidden = false; return; }
+    ['first_name','business','email','phone','industry'].forEach(function(k){ d[k] = f[k].value.trim(); });
+    d.industry = d.industry === '' ? null : +d.industry;
+    var bad = !d.first_name || !d.business || d.industry === null || !/^\S+@\S+\.\S+$/.test(d.email) || d.phone.replace(/\D/g, '').length < 7;
+    if (bad){ $('baErr').textContent = 'Please fill in every field, choose your business type and use a valid email and phone number.'; $('baErr').hidden = false; return; }
     $('baErr').hidden = true; lead = d;
     var r = renderReport(); send(r);
     history.replaceState(null, '', reportUrl().replace(location.origin, ''));
   });
 
-  // Shared report link: ?a=0123012301&n=Name&b=Business
+  // Shared report link: ?a=0123012301&i=0&n=Name&b=Business
   var qs = new URLSearchParams(location.search), a = qs.get('a');
   if (a && a.length === Q.length && a.split('').every(function(c, i){ return +c < Q[i].opts.length; })){
-    answers = a.split('').map(Number); lead = { first_name: qs.get('n') || '', business: qs.get('b') || '' };
+    answers = a.split('').map(Number); var ind = qs.get('i'); lead = { first_name: qs.get('n') || '', business: qs.get('b') || '', industry: ind === null || ind === '' ? null : +ind };
     renderReport();
   }
 })();
