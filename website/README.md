@@ -9,7 +9,8 @@ Five pages, each one self-contained HTML file to paste into a GoHighLevel websit
 | How It Works | `how-it-works.html` | `/how-it-works` |
 | Cognitive Sequencing | `cognitive-sequencing.html` | `/cognitive-sequencing` |
 | Results | `results.html` | `/results` |
-| Free Resources | `free-resources.html` (coming soon page) | `/free-resources` |
+| Free Resources | `free-resources.html` | `/free-resources` |
+| The Bottleneck Analysis | `bottleneck-analysis.html` (quiz + report) | `/bottleneck-analysis` |
 | Privacy Policy | `privacy-policy.html` | `/privacy-policy` |
 | Terms & Conditions | `terms-and-conditions.html` | `/terms-and-conditions` |
 

@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+  BEACON MEDIA: WEBSITE / THE BOTTLENECK ANALYSIS (QUIZ + REPORT)
+  Paste this whole file into a GHL Website page's Custom Code (HTML) element,
+  with the page's default header/footer/theme disabled. See website/README.md.
+
+  GHL LEADS: set WEBHOOK_URL in the <script> near the bottom to your GHL
+  Inbound Webhook URL (Automation > Workflows > trigger "Inbound Webhook").
+
+  QUICK-SWAP CONFIG (search for these):
+    1) https://calendly.com/daniel-beaconmedia/30min: your Calendly booking link (every "Book a call" button).
+    2) [PLACEHOLDER: ...]: copy or numbers still to be supplied.
+    3) Links assume page paths /, /about, /how-it-works, /cognitive-sequencing, /results,
+       /free-resources, /privacy-policy, /terms-and-conditions.
+       Change the hrefs if your GHL page slugs differ.
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Bottleneck Analysis | Beacon Media</title>
+<meta name="description" content="Take the free Bottleneck Analysis: 10 questions, 3 minutes. Find out where your growth is actually getting stuck and what to fix first.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- ================= TRACKING PIXELS: paste Meta Pixel / Google Ads / GTM here ================= -->
+<!-- ================================================================================================ -->
+
+
+<style>
+  :root{
+    --ink:#ffffff;
+    --ink-2:#d6d8dc;
+    --muted:#9ba0a8;
+    --muted-2:#6b7079;
+    --line:rgba(255,255,255,.1);
+    --bg:#000000;
+    --bg-soft:#0b0c0d;
+    --bg-soft-2:#16171a;
+    --accent:#34d399;
+    --accent-2:#22b37b;
+    --radius-sm:8px;
+    --radius:12px;
+    --radius-lg:20px;
+    --container:1136px;
+    --font:'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{ margin:0; overflow-x:hidden; }
+  /* Styled on our own wrapper rather than <body>: GHL often sets its own
+     inline background on <body>, which would beat a plain body{} rule. */
+  .bm{
+    width:100vw;
+    margin-left:calc(50% - 50vw);
+    margin-right:calc(50% - 50vw);
+    background:var(--bg) !important;
+    color:var(--ink) !important;
+    font-family:var(--font);
+    font-size:16px;
+    line-height:1.6;
+    letter-spacing:-.005em;
+    -webkit-font-smoothing:antialiased;
+  }
+  .bm img{ max-width:100%; display:block; }
+  .bm a{ color:inherit; }
+  .bm h1,.bm h2,.bm h3,.bm p{ margin:0; }
+  .wrap{ width:100%; max-width:var(--container); margin:0 auto; padding:0 24px; }
+  .hl{ color:var(--accent); }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; gap:12px;
+    font:600 15px/1 var(--font);
+    padding:15px 22px;
+    border-radius:var(--radius-sm);
+    text-decoration:none;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:background .15s ease, transform .15s ease, border-color .15s ease;
+    white-space:nowrap;
+  }
+  .btn svg{ width:16px; height:16px; flex:none; transition:transform .15s ease; }
+  .btn:hover svg{ transform:translateX(3px); }
+  .btn-accent{ background:var(--accent); color:#000 !important; }
+  .btn-accent:hover{ background:var(--accent-2); }
+  .btn-light{ background:transparent; color:var(--ink) !important; border-color:rgba(255,255,255,.24); }
+  .btn-light:hover{ border-color:var(--ink); }
+  .btn-white{ background:#fff; color:#000 !important; }
+  .btn-white:hover{ background:#e5e5e5; }
+  .btn-sm{ padding:11px 16px; font-size:14px; }
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(0,0,0,.72);
+    backdrop-filter:saturate(180%) blur(12px);
+    -webkit-backdrop-filter:saturate(180%) blur(12px);
+    border-bottom:1px solid transparent;
+    transition:border-color .2s ease;
+  }
+  .nav.scrolled{ border-bottom-color:var(--line); }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; height:68px; gap:24px; }
+  .nav-logo img{ height:22px; width:auto; }
+  .nav-links{ display:flex; gap:26px; list-style:none; margin:0; padding:0; }
+  .nav-links a{ text-decoration:none; font-size:15px; font-weight:500; color:var(--ink-2); }
+  .nav-links a:hover, .nav-links a[aria-current="page"]{ color:var(--ink); }
+  .nav-links a[aria-current="page"]{ font-weight:600; }
+  .nav-toggle{ display:none; background:none; border:0; padding:8px; cursor:pointer; }
+  .nav-toggle span{ display:block; width:22px; height:2px; background:var(--ink); margin:5px 0; }
+  @media (max-width: 1060px){
+    .nav-links{
+      display:none; position:absolute; top:68px; left:0; right:0;
+      flex-direction:column; gap:0; background:#000; border-bottom:1px solid var(--line);
+      padding:8px 24px 16px;
+    }
+    .nav-links.open{ display:flex; }
+    .nav-links a{ display:block; padding:12px 0; font-size:17px; }
+    .nav-toggle{ display:block; }
+    .nav-cta{ display:none; }
+  }
+
+  /* ---------- Shared section bits ---------- */
+  section{ padding:112px 0; }
+  .tag{
+    display:inline-block;
+    font-size:12px; font-weight:500;
+    padding:4px 10px;
+    border:1px solid rgba(52,211,153,.4); border-radius:6px;
+    background:rgba(52,211,153,.08);
+    color:var(--ink-2);
+  }
+  .kicker{ font-size:14px; font-weight:500; color:var(--muted); margin-bottom:14px; }
+  .h2{
+    font-size:clamp(32px, 4.2vw, 48px);
+    font-weight:800;
+    line-height:1.05;
+    letter-spacing:-.045em;
+  }
+  .lead{ font-size:clamp(17px, 1.6vw, 19px); color:var(--muted); line-height:1.65; }
+  .center{ text-align:center; }
+  .mech, .bm a.mech{ color:var(--accent); font-weight:600; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1.5px; }
+  .center .lead{ max-width:660px; margin:20px auto 0; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:120px 0 40px;
+    background:
+      radial-gradient(900px 520px at 50% -12%, rgba(52,211,153,.22), transparent 62%),
+      radial-gradient(700px 420px at 100% 70%, rgba(52,211,153,.07), transparent 60%),
+      #000;
+    text-align:center;
+  }
+  .hero h1{
+    margin-top:28px;
+    font-size:clamp(46px, 8.4vw, 104px);
+    font-weight:800;
+    line-height:.94;
+    letter-spacing:-.055em;
+  }
+  .hero h1 .dot{ display:inline-block; width:.17em; height:.17em; background:var(--ink); border-radius:50%; margin-left:.03em; background:var(--accent); }
+  .hero .sub{
+    margin:30px auto 0; max-width:640px;
+    font-size:clamp(18px, 2vw, 22px); font-weight:500; color:var(--muted); line-height:1.5;
+    letter-spacing:-.015em;
+  }
+  .hero .ctas{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:36px; }
+  .hero .note{ margin-top:16px; font-size:13px; color:var(--muted-2); }
+
+  /* ---------- Trade strip ---------- */
+  .strip{ padding:16px 0 48px; border-bottom:1px solid var(--line); background:#000; }
+  .marquee{ overflow:hidden; mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .marquee-track{ display:flex; gap:56px; width:max-content; animation:scroll 38s linear infinite; }
+  .marquee-track span{ font-size:22px; font-weight:700; letter-spacing:-.03em; color:#4a4e55; white-space:nowrap; }
+  @keyframes scroll{ to{ transform:translateX(-50%); } }
+
+  /* ---------- Partner / pillars ---------- */
+  .partner{ background:var(--bg-soft); }
+  .partner .intro{ max-width:720px; }
+  .partner .intro p{ margin-top:22px; }
+  .pillars{ display:grid; grid-template-columns:repeat(3, 1fr); gap:40px; margin-top:72px; }
+  .pillar h3{ display:flex; align-items:center; gap:10px; font-size:26px; font-weight:700; letter-spacing:-.04em; }
+  .pillar h3 svg{ width:20px; height:20px; color:var(--accent); }
+  .pillar .tagline{ margin:8px 0 22px; font-weight:500; color:var(--ink-2); }
+  .pillar ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; }
+  .pillar li{ display:flex; align-items:center; gap:12px; font-size:15px; color:var(--ink-2); }
+  .ico{ width:32px; height:32px; flex:none; border-radius:6px; display:grid; place-items:center; background:var(--bg-soft-2); border:1px solid var(--line); color:var(--ink); }
+  .ico svg{ width:16px; height:16px; }
+  .pillar:nth-child(2) .ico{ background:#24262a; border-color:transparent; }
+  .pillar:nth-child(3) .ico{ background:var(--accent); border-color:var(--accent); color:#000; }
+  .foundation{
+    margin-top:64px; padding:20px 24px; border-radius:var(--radius);
+    background:var(--bg-soft-2); display:flex; justify-content:space-between; align-items:center; gap:16px;
+    font-size:19px; letter-spacing:-.02em;
+  }
+  .foundation b{ font-weight:700; }
+  @media (max-width: 880px){ .pillars{ grid-template-columns:1fr; gap:48px; } }
+
+  /* ---------- Before / After ---------- */
+  .compare{ display:grid; grid-template-columns:1fr 1fr; gap:16px; max-width:920px; margin:56px auto 0; }
+  .compare-col{ border-radius:var(--radius-lg); padding:36px; text-align:left; }
+  .compare-col.before{ background:var(--bg-soft-2); }
+  .compare-col.after{ background:linear-gradient(160deg, rgba(52,211,153,.16), rgba(52,211,153,.04)); border:1px solid rgba(52,211,153,.45); color:#fff; }
+  .compare-col.after li svg{ color:var(--accent); }
+  .compare-col h3{ font-size:13px; text-transform:uppercase; letter-spacing:.1em; font-weight:600; margin-bottom:22px; color:var(--muted); }
+  .compare-col.after h3{ color:var(--accent); }
+  .compare-col ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+  .compare-col li{ display:flex; gap:12px; align-items:flex-start; font-size:17px; font-weight:500; letter-spacing:-.01em; }
+  .compare-col li svg{ width:20px; height:20px; flex:none; margin-top:3px; }
+  .compare-col.before li{ color:var(--muted); }
+  @media (max-width: 720px){ .compare{ grid-template-columns:1fr; } }
+
+  /* ---------- Process ---------- */
+  .process{ background:var(--bg-soft); }
+  .steps{ display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; margin-top:56px; }
+  .step{ background:var(--bg-soft-2); border:1px solid var(--line); border-radius:var(--radius); padding:28px 24px 30px; }
+  .step .n{ font-size:13px; font-weight:600; color:var(--accent); }
+  .step h3{ margin:36px 0 10px; font-size:21px; font-weight:700; letter-spacing:-.03em; }
+  .step p{ font-size:15px; color:var(--muted); line-height:1.6; }
+  @media (max-width: 960px){ .steps{ grid-template-columns:1fr 1fr; } }
+  @media (max-width: 560px){ .steps{ grid-template-columns:1fr; } }
+
+  /* ---------- Resources (two big cards) ---------- */
+  .resources{ padding:0; }
+  .res-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:12px; }
+  .res-card{
+    border-radius:4px; padding:64px 48px 0; text-align:center; overflow:hidden;
+    display:flex; flex-direction:column; align-items:center; min-height:640px;
+  }
+  .res-card .kicker{ margin-bottom:16px; }
+  .res-card h3{ font-size:clamp(28px, 3vw, 38px); font-weight:800; letter-spacing:-.045em; line-height:1.08; max-width:480px; }
+  .res-card .btns{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:26px; }
+  .res-card p.small{ margin-top:22px; font-size:15px; max-width:420px; line-height:1.55; }
+  .res-dark{ background:radial-gradient(700px 460px at 50% 0%, rgba(52,211,153,.28), #07120e 72%); color:#fff; }
+  .res-dark .kicker, .res-dark p.small{ color:#a9b6b0; }
+  .res-light{ background:radial-gradient(700px 420px at 50% 0%, #26282c, #101113 75%); }
+  .res-light p.small{ color:var(--muted); }
+  /* Mock visuals (pure CSS, no images to host) */
+  .mock{ margin-top:auto; padding-top:48px; width:100%; display:flex; justify-content:center; }
+  .mock-quiz{
+    width:280px; background:#fff; color:#0a0a0b; border-radius:14px 14px 0 0; padding:22px 20px 28px; text-align:left;
+    box-shadow:0 -20px 60px rgba(255,255,255,.08), 0 0 0 1px rgba(255,255,255,.15);
+  }
+  .mock-quiz .q-n{ font-size:11px; color:#8b9099; }
+  .mock-quiz .q{ font-weight:700; font-size:16px; letter-spacing:-.02em; margin:6px 0 14px; line-height:1.3; }
+  .mock-quiz .opt{ border:1px solid #e4e5e8; border-radius:8px; padding:9px 12px; font-size:13px; margin-top:8px; display:flex; gap:10px; align-items:center; }
+  .mock-quiz .opt i{ width:14px; height:14px; border-radius:50%; border:1.5px solid #c2c4c9; flex:none; }
+  .mock-quiz .opt.on{ background:var(--accent); color:#000; border-color:var(--accent); font-weight:600; }
+  .mock-quiz .opt.on i{ background:#000; border-color:#000; }
+  .mock-book{
+    width:300px; height:330px; background:#000; color:#fff; border:1px solid #2a2c30; border-bottom:0; border-radius:6px 10px 0 0; padding:26px 24px; text-align:left;
+    box-shadow:20px 0 0 -6px #1c1d20, 0 30px 60px -20px rgba(0,0,0,.6);
+    position:relative; overflow:hidden;
+  }
+  .mock-book img{ height:13px; width:auto; opacity:.9; }
+  .mock-book .yr{ position:absolute; top:24px; right:22px; font-weight:800; font-size:18px; }
+  .mock-book .t{ margin-top:56px; font-size:34px; font-weight:800; line-height:.95; letter-spacing:-.05em; }
+  .mock-book .t span{ color:var(--accent); }
+  .mock-book .bars{ position:absolute; left:0; right:0; bottom:0; height:110px; display:flex; align-items:flex-end; gap:6px; padding:0 24px; }
+  .mock-book .bars i{ flex:1; background:var(--accent); border-radius:2px 2px 0 0; opacity:.9; }
+  @media (max-width: 880px){ .res-grid{ grid-template-columns:1fr; } .res-card{ min-height:0; padding:48px 24px 0; } }
+
+  /* ---------- Results ---------- */
+  .results .ctas{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:30px; }
+  .proof{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:56px; align-items:start; }
+  .proof > div{ border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); background:#111214; }
+  .proof wistia-player{ display:block; }
+  wistia-player[media-id='qa3ukhvx1g']:not(:defined){ background:center / contain no-repeat url('https://fast.wistia.com/embed/medias/qa3ukhvx1g/swatch'); display:block; filter:blur(5px); padding-top:56.04%; }
+  wistia-player[media-id='7lyavvzoii']:not(:defined){ background:center / contain no-repeat url('https://fast.wistia.com/embed/medias/7lyavvzoii/swatch'); display:block; filter:blur(5px); padding-top:56.25%; }
+  .proof img{ width:100%; height:auto; }
+  @media (max-width: 760px){ .proof{ grid-template-columns:1fr; } }
+
+  /* ---------- Founder ---------- */
+  .founder{ background:var(--bg-soft); }
+  .founder-grid{ display:grid; grid-template-columns:5fr 6fr; gap:64px; align-items:center; }
+  .founder-photo{ aspect-ratio:4/5; border-radius:var(--radius-lg); background:#1a1b1e; overflow:hidden; }
+  .founder-photo img{ width:100%; height:100%; object-fit:cover; }
+  .founder .role{ margin-top:10px; font-weight:500; color:var(--muted); }
+  .founder p.body{ margin-top:22px; color:var(--ink-2); font-size:17px; line-height:1.7; }
+  .founder .ctas{ margin-top:32px; }
+  @media (max-width: 880px){ .founder-grid{ grid-template-columns:1fr; gap:40px; } .founder-photo{ max-width:420px; } }
+
+  /* ---------- FAQ ---------- */
+  .faq-grid{ display:grid; grid-template-columns:4fr 8fr; gap:48px; }
+  .faq-grid .h2{ font-size:clamp(36px, 4.4vw, 52px); }
+  .faq details{ border-top:1px solid var(--line); }
+  .faq details:last-child{ border-bottom:1px solid var(--line); }
+  .faq summary{
+    list-style:none; cursor:pointer; padding:22px 0;
+    display:flex; justify-content:space-between; gap:24px; align-items:center;
+    font-size:19px; font-weight:500; letter-spacing:-.02em;
+  }
+  .faq summary::-webkit-details-marker{ display:none; }
+  .faq summary::after{ content:"+"; font-size:26px; font-weight:300; line-height:1; transition:transform .2s ease; }
+  .faq details[open] summary::after{ transform:rotate(45deg); }
+  .faq details p{ padding:0 48px 26px 0; color:var(--muted); font-size:16px; line-height:1.7; }
+  .faq-body{ padding:0 48px 26px 0; }
+  .faq-body p{ padding:0 !important; margin:0 0 14px !important; }
+  .faq-body ul{ margin:4px 0 18px; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .faq-body li{ position:relative; padding-left:20px; color:var(--muted); font-size:16px; line-height:1.65; }
+  .faq-body li::before{ content:""; position:absolute; left:2px; top:.62em; width:7px; height:7px; border-radius:50%; background:var(--accent); }
+  .faq-body li b{ color:var(--ink); font-weight:600; }
+  @media (max-width: 880px){ .faq-body{ padding-right:0; } }
+  @media (max-width: 880px){ .faq-grid{ grid-template-columns:1fr; gap:24px; } }
+
+  /* ---------- Final CTA ---------- */
+  .final{ padding:0 0 112px; }
+  .final-card{
+    border-radius:var(--radius-lg); padding:72px 48px; text-align:center; color:#fff;
+    background:radial-gradient(800px 420px at 50% -20%, rgba(52,211,153,.32), #06100c 70%);
+    border:1px solid rgba(52,211,153,.3);
+  }
+  .final-card .h2{ color:#fff; }
+  .final-card p{ max-width:560px; margin:20px auto 0; color:#b4bfba; font-size:18px; }
+  .final-card .ctas{ margin-top:34px; display:flex; justify-content:center; }
+
+  /* ---------- Footer ---------- */
+  .footer{ position:relative; overflow:hidden; padding:0 0 40px; font-size:15px;
+    background:radial-gradient(900px 360px at 50% 115%, rgba(52,211,153,.16), transparent 70%), #000; }
+  .footer .rule{ height:1px; background:var(--line); }
+  .footer .disc{ margin-top:48px; border:1px solid var(--line); border-radius:var(--radius-lg); padding:32px 40px;
+    background:rgba(255,255,255,.02); }
+  .footer .disc b{ display:block; font-weight:500; color:var(--ink-2); font-size:16px; }
+  .footer .disc p{ margin-top:10px; color:var(--muted); font-size:16px; line-height:1.7; }
+  .footer .disc .hl{ font-weight:600; }
+  .footer-row{ margin-top:48px; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+  .footer-logo img{ height:22px; width:auto; display:block; }
+  .footer .legal-links{ display:flex; gap:28px; flex-wrap:wrap; }
+  .footer .legal-links a{ display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink-2); font-size:15px; }
+  .footer .legal-links a:hover{ color:var(--ink); }
+  .footer .legal-links a span{ width:22px; height:22px; border-radius:50%; display:grid; place-items:center; background:rgba(52,211,153,.12); color:var(--accent); transition:background .2s ease, color .2s ease; }
+  .footer .legal-links a:hover span{ background:var(--accent); color:#000; }
+  .footer .legal-links svg{ width:12px; height:12px; }
+  .footer .copy{ margin-top:22px; font-size:13px; color:var(--muted-2); }
+  @media (max-width: 640px){ .footer .disc{ padding:24px 22px; } .footer .disc p{ font-size:15px; } .footer-row{ flex-direction:column; align-items:flex-start; } }
+
+
+  /* ---------- Coming soon page ---------- */
+  .soon{ padding:120px 0 112px; text-align:center;
+    background:radial-gradient(900px 520px at 50% -12%, rgba(52,211,153,.22), transparent 62%), #000; }
+  .soon h1{ margin-top:28px; font-size:clamp(44px, 7vw, 88px); font-weight:800; line-height:.98; letter-spacing:-.055em; }
+  .soon .sub{ margin:26px auto 0; max-width:600px; font-size:clamp(17px, 1.8vw, 20px); color:var(--muted); line-height:1.55; }
+  .soon-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; max-width:920px; margin:64px auto 0; text-align:left; }
+  .soon-card{ position:relative; border-radius:var(--radius-lg); padding:32px; background:var(--bg-soft-2); border:1px solid var(--line); }
+  .soon-card .badge{ display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
+  .soon-card .badge::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--accent); animation:pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse{ 50%{ opacity:.25; } }
+  .soon-card h2{ margin-top:18px; font-size:26px; font-weight:700; letter-spacing:-.035em; line-height:1.15; }
+  .soon-card p{ margin-top:12px; color:var(--muted); font-size:16px; line-height:1.6; }
+  .soon .ctas{ margin-top:56px; display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .soon .ctas p{ color:var(--muted); font-size:15px; }
+  @media (max-width: 720px){ .soon-grid{ grid-template-columns:1fr; } }
+
+
+  /* ---------- Bottleneck Analysis ---------- */
+  .ba{ padding:72px 0 112px; min-height:72vh;
+    background:radial-gradient(900px 520px at 50% -12%, rgba(52,211,153,.18), transparent 62%), #000; }
+  .ba [hidden]{ display:none !important; }
+  .ba-intro{ text-align:center; max-width:760px; margin:0 auto; }
+  .ba-intro h1{ margin-top:22px; font-size:clamp(40px, 6vw, 76px); font-weight:800; line-height:1; letter-spacing:-.05em; }
+  .ba-intro .sub{ margin:22px auto 0; max-width:600px; font-size:clamp(17px, 1.8vw, 20px); color:var(--muted); line-height:1.55; }
+  .ba-meta{ display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:30px; }
+  .ba-meta span{ font-size:13px; font-weight:500; padding:8px 14px; border-radius:999px; border:1px solid var(--line); color:var(--ink-2); background:rgba(255,255,255,.03); }
+  .ba-intro .btn{ margin-top:34px; }
+  .ba-stages{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; max-width:760px; margin:56px auto 0; }
+  .ba-stages div{ padding:16px; border-radius:14px; border:1px solid var(--line); background:var(--bg-soft-2); text-align:left; }
+  .ba-stages b{ display:block; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); }
+  .ba-stages span{ display:block; margin-top:6px; font-size:14px; color:var(--muted); line-height:1.45; }
+  @media (max-width: 700px){ .ba-stages{ grid-template-columns:1fr 1fr; } }
+
+  .q-wrap{ max-width:720px; margin:0 auto; }
+  .q-top{ display:flex; justify-content:space-between; align-items:center; gap:16px; font-size:13px; color:var(--muted); }
+  .q-top .stage{ color:var(--accent); font-weight:600; letter-spacing:.1em; text-transform:uppercase; font-size:12px; }
+  .q-bar{ margin-top:12px; height:4px; border-radius:4px; background:rgba(255,255,255,.08); overflow:hidden; }
+  .q-bar i{ display:block; height:100%; width:0; background:var(--accent); border-radius:4px; transition:width .35s ease; }
+  .q-title{ margin-top:40px; font-size:clamp(26px, 3.4vw, 38px); font-weight:800; letter-spacing:-.04em; line-height:1.15; }
+  .q-help{ margin-top:12px; color:var(--muted); font-size:16px; }
+  .q-opts{ margin-top:28px; display:flex; flex-direction:column; gap:10px; }
+  .q-opt{ display:flex; align-items:center; gap:14px; width:100%; text-align:left; cursor:pointer; font:inherit; font-size:17px; font-weight:500; color:var(--ink);
+    padding:18px 20px; border-radius:14px; border:1px solid rgba(255,255,255,.12); background:var(--bg-soft-2); transition:border-color .15s ease, background .15s ease, transform .15s ease; }
+  .q-opt:hover{ border-color:rgba(52,211,153,.6); background:rgba(52,211,153,.06); }
+  .q-opt.sel{ border-color:var(--accent); background:rgba(52,211,153,.12); }
+  .q-opt .k{ flex:none; width:28px; height:28px; border-radius:8px; display:grid; place-items:center; font-size:13px; font-weight:600; color:var(--muted); border:1px solid rgba(255,255,255,.18); }
+  .q-opt.sel .k{ background:var(--accent); border-color:var(--accent); color:#000; }
+  .q-nav{ margin-top:26px; display:flex; justify-content:space-between; }
+  .q-back{ background:none; border:0; color:var(--muted); font:inherit; font-size:15px; cursor:pointer; padding:8px 0; }
+  .q-back:hover{ color:var(--ink); }
+  .q-anim{ animation:qin .35s ease; }
+  @keyframes qin{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+
+  .gate{ max-width:560px; margin:0 auto; text-align:center; }
+  .gate .done{ width:56px; height:56px; margin:0 auto; border-radius:50%; background:var(--accent); color:#000; display:grid; place-items:center; box-shadow:0 0 0 10px rgba(52,211,153,.12), 0 0 50px rgba(52,211,153,.4); }
+  .gate .done svg{ width:26px; height:26px; }
+  .gate h2{ margin-top:28px; font-size:clamp(28px, 3.6vw, 40px); font-weight:800; letter-spacing:-.04em; line-height:1.1; }
+  .gate > p{ margin-top:14px; color:var(--muted); font-size:17px; line-height:1.6; }
+  .gate form{ margin-top:30px; display:grid; grid-template-columns:1fr 1fr; gap:12px; text-align:left; }
+  .gate label{ display:flex; flex-direction:column; gap:6px; font-size:13px; font-weight:500; color:var(--ink-2); }
+  .gate label.full{ grid-column:1 / -1; }
+  .gate input{ font:inherit; font-size:16px; color:var(--ink); padding:14px 16px; border-radius:12px; border:1px solid rgba(255,255,255,.14); background:var(--bg-soft-2); outline:none; }
+  .gate input:focus{ border-color:var(--accent); box-shadow:0 0 0 3px rgba(52,211,153,.18); }
+  .gate .btn{ grid-column:1 / -1; justify-content:center; margin-top:6px; }
+  .gate .consent{ grid-column:1 / -1; font-size:12px; color:var(--muted-2); line-height:1.6; text-align:center; }
+  .gate .consent a{ color:var(--muted); }
+  .gate .err{ grid-column:1 / -1; color:#f87171; font-size:14px; text-align:center; }
+  @media (max-width: 560px){ .gate form{ grid-template-columns:1fr; } }
+
+  .rep{ max-width:960px; margin:0 auto; }
+  .rep-head{ display:grid; grid-template-columns:1fr 240px; gap:40px; align-items:center; border-radius:28px; padding:48px;
+    border:1px solid rgba(52,211,153,.3); background:radial-gradient(600px 300px at 0% 0%, rgba(52,211,153,.16), transparent 70%), var(--bg-soft); }
+  .rep-head .for{ font-size:13px; color:var(--muted); }
+  .rep-head .for b{ color:var(--ink-2); font-weight:600; }
+  .rep-head h1{ margin-top:16px; font-size:clamp(30px, 4vw, 48px); font-weight:800; letter-spacing:-.045em; line-height:1.05; }
+  .rep-head .lead{ margin-top:18px; font-size:17px; }
+  .ring{ position:relative; width:220px; height:220px; justify-self:center; }
+  .ring svg{ width:100%; height:100%; transform:rotate(-90deg); }
+  .ring circle{ fill:none; stroke-width:14; }
+  .ring .bg{ stroke:rgba(255,255,255,.08); }
+  .ring .fg{ stroke:var(--accent); stroke-linecap:round; transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1); filter:drop-shadow(0 0 12px rgba(52,211,153,.45)); }
+  .ring .num{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .ring .num b{ font-size:60px; font-weight:800; letter-spacing:-.05em; line-height:1; }
+  .ring .num span{ margin-top:6px; font-size:13px; color:var(--muted); }
+  @media (max-width: 800px){ .rep-head{ grid-template-columns:1fr; padding:32px 22px; gap:28px; } .ring{ width:180px; height:180px; } .ring .num b{ font-size:48px; } }
+
+  .rep-sec{ margin-top:64px; }
+  .rep-sec > h2{ font-size:clamp(26px, 3.2vw, 36px); font-weight:800; letter-spacing:-.04em; }
+  .rep-sec > p.intro{ margin-top:12px; color:var(--muted); font-size:16px; }
+  .score-list{ margin-top:28px; display:flex; flex-direction:column; gap:14px; }
+  .score-row{ display:grid; grid-template-columns:170px 1fr 110px; gap:18px; align-items:center; padding:18px 22px; border-radius:16px; border:1px solid var(--line); background:var(--bg-soft-2); }
+  .score-row.is-bn{ border-color:rgba(52,211,153,.55); background:rgba(52,211,153,.07); }
+  .score-row .nm{ font-weight:700; font-size:17px; letter-spacing:-.02em; }
+  .score-row .nm small{ display:block; font-weight:500; font-size:12px; color:var(--muted); letter-spacing:0; margin-top:2px; }
+  .score-row .bar{ height:10px; border-radius:10px; background:rgba(255,255,255,.08); overflow:hidden; }
+  .score-row .bar i{ display:block; height:100%; width:0; border-radius:10px; background:var(--accent); transition:width 1.2s cubic-bezier(.2,.8,.2,1); }
+  .score-row.lk .bar i{ background:#fbbf24; }
+  .score-row.wk .bar i{ background:#f87171; }
+  .chip-s{ justify-self:end; font-size:12px; font-weight:600; padding:5px 10px; border-radius:999px; white-space:nowrap; }
+  .chip-s.ok{ color:var(--accent); background:rgba(52,211,153,.12); }
+  .chip-s.lk{ color:#fbbf24; background:rgba(251,191,36,.12); }
+  .chip-s.wk{ color:#f87171; background:rgba(248,113,113,.12); }
+  .chip-s.bn{ color:#000; background:var(--accent); }
+  @media (max-width: 640px){ .score-row{ grid-template-columns:1fr auto; gap:10px 12px; } .score-row .bar{ grid-column:1 / -1; grid-row:2; } }
+
+  .stage-cards{ margin-top:28px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .st-card{ border-radius:var(--radius-lg); padding:30px 28px; border:1px solid var(--line); background:var(--bg-soft-2); }
+  .st-card.is-bn{ border-color:rgba(52,211,153,.55); }
+  .st-card .top{ display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .st-card h3{ font-size:22px; font-weight:700; letter-spacing:-.03em; }
+  .st-card > p{ margin-top:12px; color:var(--ink-2); font-size:15px; line-height:1.65; }
+  .st-card ul{ list-style:none; margin:16px 0 0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  .st-card li{ display:flex; gap:10px; font-size:15px; line-height:1.5; color:var(--muted); }
+  .st-card li svg{ flex:none; width:18px; height:18px; margin-top:2px; }
+  .st-card li.good svg{ color:var(--accent); }
+  .st-card li.bad svg{ color:#f87171; }
+  .st-card li.mid svg{ color:#fbbf24; }
+  .st-card .pr{ margin-top:18px; padding-top:14px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); }
+  .st-card .pr b{ color:var(--accent); font-weight:600; }
+  @media (max-width: 800px){ .stage-cards{ grid-template-columns:1fr; } }
+
+  .fixes{ margin-top:28px; display:flex; flex-direction:column; gap:12px; counter-reset:f; }
+  .fix{ counter-increment:f; display:grid; grid-template-columns:52px 1fr; gap:18px; align-items:start; padding:24px 26px; border-radius:16px; border:1px solid var(--line); background:var(--bg-soft-2); }
+  .fix::before{ content:counter(f); width:40px; height:40px; border-radius:50%; display:grid; place-items:center; font-weight:700; background:var(--accent); color:#000; }
+  .fix b{ display:block; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:600; }
+  .fix p{ margin-top:6px; font-size:17px; line-height:1.55; color:var(--ink); font-weight:500; }
+
+  .rep-cta{ margin-top:64px; }
+  .rep-tools{ margin-top:22px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
+  .rep-tools button{ font:inherit; font-size:14px; color:var(--ink-2); background:none; border:1px solid var(--line); border-radius:999px; padding:10px 16px; cursor:pointer; }
+  .rep-tools button:hover{ color:var(--ink); border-color:rgba(255,255,255,.3); }
+
+  @media print{
+    .nav, .footer, .rep-tools, .rep-cta .ctas{ display:none !important; }
+    .bm, .ba{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .ba{ padding:0; }
+    .st-card, .score-row, .fix{ break-inside:avoid; }
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    .marquee-track{ animation:none; }
+  }
+</style>
+</head>
+<body>
+<div class="bm">
+
+<!-- ======================= NAV ======================= -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="nav-logo" href="/" aria-label="Beacon Media home">
+      <img src="https://raw.githubusercontent.com/danielkelleyy/Beacon-Media/claude/wonderful-davinci-8x6wql/assets/logo.png" alt="Beacon">
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Home</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/how-it-works">How It Works</a></li>
+      <li><a href="/cognitive-sequencing">Cognitive Sequencing</a></li>
+      <li><a href="/results">Results</a></li>
+      <li><a href="/free-resources" aria-current="page">Free Resources</a></li>
+    </ul>
+    <a class="btn btn-accent btn-sm nav-cta" href="https://calendly.com/daniel-beaconmedia/30min" target="_blank" rel="noopener">Book a call
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 11 11 5M6 5h5v5"/></svg>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+
+<section class="ba" id="ba">
+  <div class="wrap">
+
+    <!-- INTRO -->
+    <div class="ba-intro" id="baIntro">
+      <span class="tag">Free resource</span>
+      <h1>The Bottleneck <span class="hl">Analysis.</span></h1>
+      <p class="sub">Where is your growth actually getting stuck? Answer 10 quick questions and get a personalized report showing your #1 bottleneck and exactly what to fix first.</p>
+      <div class="ba-meta"><span>10 questions</span><span>3 minutes</span><span>Instant personalized report</span></div>
+      <button class="btn btn-accent" id="baStart" type="button">Start my analysis <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      <div class="ba-stages">
+        <div><b>Your offer</b><span>Is it clear why buyers should pick you?</span></div>
+        <div><b>Get seen</b><span>Are the right people seeing you?</span></div>
+        <div><b>Get booked</b><span>Does attention turn into calls?</span></div>
+        <div><b>Get closed</b><span>Do prospects arrive ready to buy?</span></div>
+      </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="q-wrap" id="baQuiz" hidden>
+      <div class="q-top"><span class="stage" id="qStage"></span><span id="qCount"></span></div>
+      <div class="q-bar"><i id="qBar"></i></div>
+      <div id="qBody"></div>
+      <div class="q-nav"><button class="q-back" id="qBack" type="button">&larr; Back</button></div>
+    </div>
+
+    <!-- GATE -->
+    <div class="gate" id="baGate" hidden>
+      <div class="done"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m4 10.5 4 4 8-9"/></svg></div>
+      <h2>Your report is <span class="hl">ready.</span></h2>
+      <p>Where should we send it? You&rsquo;ll see your full analysis on the next screen, and we&rsquo;ll email you a copy.</p>
+      <form id="baForm" novalidate>
+        <label>First name<input name="first_name" autocomplete="given-name" required></label>
+        <label>Business name<input name="business" autocomplete="organization" required></label>
+        <label class="full">Email<input name="email" type="email" autocomplete="email" required></label>
+        <label class="full">Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+        <p class="err" id="baErr" hidden></p>
+        <button class="btn btn-accent" type="submit" id="baSubmit">Show my report <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+        <p class="consent">By submitting, you agree to receive your report and follow-up messages from Beacon Media by email, phone or text. Message and data rates may apply. Reply STOP to opt out. See our <a href="/privacy-policy">Privacy Policy</a>.</p>
+      </form>
+    </div>
+
+    <!-- REPORT -->
+    <div class="rep" id="baReport" hidden></div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="rule"></div>
+    <div class="disc">
+      <b>Disclaimer:</b>
+      <p>This site is <span class="hl">NOT</span> a part of the Facebook&trade; website or Meta Platforms, Inc. Additionally, this site is <span class="hl">NOT</span> endorsed by Facebook&trade; in any way. Facebook&trade; is a trademark of Meta Platforms, Inc.</p>
+    </div>
+    <div class="footer-row">
+      <a class="footer-logo" href="/" aria-label="Beacon Media home"><img src="https://raw.githubusercontent.com/danielkelleyy/Beacon-Media/claude/wonderful-davinci-8x6wql/assets/logo.png" alt="Beacon"></a>
+      <nav class="legal-links" aria-label="Legal">
+        <a href="/privacy-policy">Privacy policy <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+        <a href="/terms-and-conditions">Terms &amp; conditions <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      </nav>
+    </div>
+    <p class="copy">&copy; <span class="yr-now"></span> Beacon Media LLC. All rights reserved.</p>
+  </div>
+</footer>
+
+</div>
+<script>
+  (function(){
+    document.querySelectorAll('.yr-now').forEach(function(el){ el.textContent = new Date().getFullYear(); });
+    var nav = document.getElementById('nav');
+    var onScroll = function(){ nav.classList.toggle('scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', onScroll, { passive:true }); onScroll();
+    var t = document.getElementById('navToggle'), l = document.getElementById('navLinks');
+    t.addEventListener('click', function(){ var o = l.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
+    if ('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin:'0px 0px -60px 0px' });
+      document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+    } else {
+      document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+    }
+  })();
+</script>
+<script>
+(function(){
+  /* ===== CONFIG ===== */
+  var WEBHOOK_URL = '';   // paste your GHL Inbound Webhook URL here
+  var CAL = 'https://calendly.com/daniel-beaconmedia/30min';
+
+  var STAGES = {
+    offer:  { name:'Your Offer', short:'Offer', principle:'Subconscious Desires',
+      low:'Your offer isn’t doing enough of the selling. When buyers can’t tell why you’re different, every other part of your funnel has to work harder, and price becomes the deciding factor.',
+      mid:'Your offer has a solid foundation, but it isn’t separating you from the competition as clearly as it could. Sharper positioning makes every ad, page and call more effective.',
+      high:'Your offer is clear and differentiated. That’s the foundation everything else builds on.' },
+    seen:   { name:'Get Seen', short:'Get Seen', principle:'Market Awareness & Sophistication',
+      low:'Not enough of the right people are seeing you. Without a consistent, predictable source of attention, growth depends on referrals and timing.',
+      mid:'You’re getting in front of people, but inconsistently. Ads that aren’t refreshed and tested stop working, and results swing month to month.',
+      high:'You have a consistent engine for getting seen, and you’re feeding it new creative. Keep testing.' },
+    booked: { name:'Get Booked', short:'Get Booked', principle:'Information Sequencing',
+      low:'Attention is leaking before it turns into booked calls. The gap between the click and the conversation is where most service businesses lose the most money without realizing it.',
+      mid:'Leads are getting booked, but some are slipping through. Small gains in follow-up speed and landing page fit compound quickly.',
+      high:'Your path from click to booked call is tight. Leads are captured and followed up with fast.' },
+    closed: { name:'Get Closed', short:'Get Closed', principle:'Belief Systems',
+      low:'Prospects are reaching your calls without the beliefs they need to buy. That shows up as no-shows, price objections and skepticism, and it can’t be fixed on the call alone.',
+      mid:'Calls are happening, but too many prospects show up undecided. The selling is happening on the call instead of before it.',
+      high:'Prospects show up and arrive ready to buy. Your messaging is doing the selling before the call.' }
+  };
+  var ORDER = ['offer','seen','booked','closed'];
+
+  // Scored options are listed best (3 pts) to worst (0 pts).
+  var Q = [
+    { stage:'biz', label:'Your Business', q:'What kind of service business do you run?',
+      opts:['Home services','Health, wellness or med spa','Legal, financial or professional services','Coaching or consulting','Agency or B2B services','Something else'],
+      noun:['home services business','health and wellness business','professional services firm','coaching and consulting business','agency','business'] },
+    { stage:'biz', label:'Your Business', q:'What’s your revenue goal for the next 6 months?',
+      opts:['Under $100K','$100K – $250K','$250K – $500K','$500K – $1M','$1M+'] },
+    { stage:'offer', label:'Your Offer', q:'Could a stranger explain why someone should pick you over a competitor, in one sentence?',
+      opts:['Yes, instantly. Our offer is clearly different.','Probably, but it sounds similar to competitors.','Not really. We mostly compete on price or quality.','No. Even we struggle to explain it.'],
+      find:['Your offer is clear and different. Buyers can tell why you’re the right choice.','Your offer is understandable, but it sounds similar to competitors, which pushes buyers to compare on price.','You compete mostly on price or quality, which every competitor also claims.','Your offer is hard to explain, so buyers can’t explain it to themselves either.'],
+      fix:'Sharpen your positioning: define the one belief that makes you the obvious choice, and lead every message with it.' },
+    { stage:'offer', label:'Your Offer', q:'Where do most of your new clients come from today?',
+      opts:['A predictable mix, including paid ads','Mostly referrals, plus some marketing','Almost entirely referrals and word of mouth','Honestly, it’s unpredictable month to month'],
+      find:['You have a predictable mix of client sources, including paid.','Referrals carry most of the load, with some marketing support.','Growth depends almost entirely on referrals, which you can’t scale on demand.','Client flow is unpredictable month to month.'],
+      fix:'Build one predictable acquisition channel so new clients don’t depend on referrals and timing.' },
+    { stage:'seen', label:'Get Seen', q:'Are you running paid ads right now?',
+      opts:['Yes, consistently, and they’re profitable','Yes, but results are inconsistent','We tried, but it didn’t work','No, we’re not running ads'],
+      find:['Your paid ads are running consistently and profitably.','You’re running ads, but results are inconsistent.','You’ve tried ads without results. That’s usually a messaging problem, not a platform problem.','You’re not running paid ads, so you’re missing your most scalable source of attention.'],
+      fix:'Rework the message behind your ads before changing budget or targeting. Most ad problems are messaging problems.' },
+    { stage:'seen', label:'Get Seen', q:'How often do you launch new ads or new messaging?',
+      opts:['Every week or two','Every month or so','A few times a year','Rarely or never'],
+      find:['You refresh creative every week or two, which keeps performance from going stale.','You launch new creative every month or so. Good, but faster testing finds winners sooner.','Creative changes only a few times a year, so ads fatigue and costs rise.','Your ads and messaging rarely change, if at all.'],
+      fix:'Set a regular testing rhythm: new angles and hooks every two weeks, so you always know what your buyers respond to.' },
+    { stage:'booked', label:'Get Booked', q:'Where does someone go after they click your ad or show interest?',
+      opts:['A dedicated landing page built for that offer','A general landing page or lead form','Our website homepage','There’s no clear next step'],
+      find:['Clicks land on a dedicated page that continues the ad’s message.','Clicks land on a general page or form that doesn’t match the ad.','Clicks land on your homepage, where buyers have to figure out the next step themselves.','There’s no clear next step after someone shows interest.'],
+      fix:'Send traffic to a dedicated landing page that picks up exactly where the ad left off.' },
+    { stage:'booked', label:'Get Booked', q:'How fast does a new lead hear from you?',
+      opts:['Within 5 minutes, automatically','Within the same hour','Same day or next day','It depends. There’s no set process.'],
+      find:['New leads hear from you within minutes.','Leads hear back within the hour.','Leads wait until the same or next day, after their interest has cooled.','Follow-up depends on the day, so leads fall through the cracks.'],
+      fix:'Automate follow-up so every new lead hears from you within five minutes, while their interest is at its peak.' },
+    { stage:'closed', label:'Get Closed', q:'What share of booked calls actually show up?',
+      opts:['80% or more','60% – 80%','40% – 60%','Under 40%, or we don’t track it'],
+      find:['80% or more of your booked calls show up.','60–80% of calls show. Solid, with room to recover lost calls.','Only 40–60% of booked calls show up.','Fewer than 40% of calls show up, or it isn’t tracked.'],
+      fix:'Add a pre-call sequence of reminders, proof and what to expect, so the people who book actually show up.' },
+    { stage:'closed', label:'Get Closed', q:'How do most prospects arrive on your sales calls?',
+      opts:['Already sold. They just want to know how to start.','Interested, but they need a lot of convincing','Price shopping and comparing options','Skeptical. They’ve been burned before.'],
+      find:['Prospects arrive already sold.','Prospects are interested, but the convincing happens on the call.','Prospects arrive price shopping.','Prospects arrive skeptical.'],
+      fix:'Build belief before the call with proof and objection-handling content prospects see before they ever talk to you.' }
+  ];
+
+  var answers = new Array(Q.length).fill(null), cur = 0, lead = {};
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(t){ return String(t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var ICON = {
+    good:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 10.5 4 4 8-9"/></svg>',
+    mid:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 10h10"/></svg>',
+    bad:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 5 10 10M15 5 5 15"/></svg>'
+  };
+  var ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+
+  function toTop(){ var y = $('ba').getBoundingClientRect().top + window.scrollY - 80; if (window.scrollY > y) window.scrollTo(0, Math.max(0, y)); }
+  function show(id){ ['baIntro','baQuiz','baGate','baReport'].forEach(function(x){ $(x).hidden = (x !== id); }); window.scrollTo(0, 0); }
+
+  function renderQ(){
+    var q = Q[cur];
+    $('qStage').textContent = q.label;
+    $('qCount').textContent = 'Question ' + (cur + 1) + ' of ' + Q.length;
+    $('qBar').style.width = (cur / Q.length * 100) + '%';
+    var h = '<div class="q-anim"><h2 class="q-title">' + q.q + '</h2><div class="q-opts">';
+    q.opts.forEach(function(o, i){
+      h += '<button type="button" class="q-opt' + (answers[cur] === i ? ' sel' : '') + '" data-i="' + i + '"><span class="k">' + String.fromCharCode(65 + i) + '</span>' + o + '</button>';
+    });
+    $('qBody').innerHTML = h + '</div></div>';
+    toTop();
+    $('qBody').querySelectorAll('.q-opt').forEach(function(b){
+      b.addEventListener('click', function(){
+        answers[cur] = +b.dataset.i;
+        b.classList.add('sel');
+        setTimeout(next, 220);
+      });
+    });
+  }
+  function next(){ if (cur < Q.length - 1){ cur++; renderQ(); } else { $('qBar').style.width = '100%'; show('baGate'); } }
+  function back(){ if (cur > 0){ cur--; renderQ(); } else { show('baIntro'); } }
+
+  function score(){
+    var st = {};
+    ORDER.forEach(function(k){ st[k] = 0; });
+    Q.forEach(function(q, i){ if (st.hasOwnProperty(q.stage)) st[q.stage] += 3 - answers[i]; });
+    var pct = {}, total = 0;
+    ORDER.forEach(function(k){ pct[k] = Math.round(st[k] / 6 * 100); total += pct[k]; });
+    var overall = Math.round(total / ORDER.length);
+    var bn = ORDER.slice().sort(function(a, b){ return pct[a] - pct[b] || ORDER.indexOf(a) - ORDER.indexOf(b); })[0];
+    return { pct:pct, overall:overall, bottleneck:bn };
+  }
+  function status(p, isBn){ if (isBn) return ['bn','Bottleneck']; if (p >= 75) return ['ok','Strong']; if (p >= 45) return ['lk','Leaking']; return ['wk','Needs work']; }
+  function level(p){ return p >= 75 ? 'high' : (p >= 45 ? 'mid' : 'low'); }
+
+  function fixes(r){
+    var list = [];
+    Q.forEach(function(q, i){ if (q.fix && answers[i] > 0) list.push({ i:i, pts:3 - answers[i], st:q.stage }); });
+    list.sort(function(a, b){ return a.pts - b.pts || r.pct[a.st] - r.pct[b.st] || a.i - b.i; });
+    var out = list.slice(0, 3).map(function(x){ return { stage:STAGES[x.st].name, text:Q[x.i].fix }; });
+    var extra = [
+      { stage:'Scale', text:'Scale what’s working: put more budget behind your proven ads and messages.' },
+      { stage:'Test', text:'Keep testing new angles so you stay ahead of ad fatigue and rising costs.' },
+      { stage:'Measure', text:'Track every stage of your funnel weekly so you catch leaks before they cost you.' }
+    ];
+    while (out.length < 3) out.push(extra[out.length]);
+    return out;
+  }
+
+  function reportUrl(){
+    var p = new URLSearchParams({ a: answers.join(''), n: lead.first_name || '', b: lead.business || '' });
+    return location.origin + location.pathname + '?' + p.toString();
+  }
+
+  function renderReport(){
+    var r = score(), bn = STAGES[r.bottleneck];
+    var name = esc(lead.first_name || 'there'), biz = esc(lead.business || '');
+    var noun = Q[0].noun[answers[0]] || 'business', goal = Q[1].opts[answers[1]];
+    var date = new Date().toLocaleDateString('en-US', { month:'long', day:'numeric', year:'numeric' });
+    var allStrong = r.pct[r.bottleneck] >= 75, bnKey = allStrong ? null : r.bottleneck;
+
+    var diag = allStrong
+      ? name + ', your funnel is in strong shape across every stage. There’s no single bottleneck holding you back, so your next round of growth comes from scaling what’s working and testing faster.'
+      : name + ', the biggest thing standing between your ' + noun + ' and your goal of <b style="color:var(--ink)">' + goal + '</b> in the next 6 months is <span class="hl">' + bn.name + '</span>. ' + bn[level(r.pct[r.bottleneck])] + ' Fix this first, because every stage after it depends on it.';
+
+    var h = '<div class="rep-head"><div>'
+      + '<p class="for">Prepared for <b>' + name + (biz ? ', ' + biz : '') + '</b> &middot; ' + date + '</p>'
+      + (allStrong ? '<h1>Your funnel is <span class="hl">built to scale.</span></h1>' : '<h1>Your #1 bottleneck: <span class="hl">' + bn.name + '.</span></h1>')
+      + '<p class="lead">' + diag + '</p></div>'
+      + '<div class="ring"><svg viewBox="0 0 220 220"><circle class="bg" cx="110" cy="110" r="96"/><circle class="fg" id="ringFg" cx="110" cy="110" r="96" stroke-dasharray="603.2" stroke-dashoffset="603.2"/></svg>'
+      + '<div class="num"><b id="ringNum">0</b><span>Growth score / 100</span></div></div></div>';
+
+    h += '<div class="rep-sec"><h2>Your funnel <span class="hl">scorecard.</span></h2><p class="intro">How each stage of your customer acquisition scored, from your offer to the close.</p><div class="score-list">';
+    ORDER.forEach(function(k){
+      var p = r.pct[k], s = status(p, k === bnKey), base = status(p, false)[0], cls = (k === bnKey ? ' is-bn' : '') + (base === 'lk' ? ' lk' : (base === 'wk' ? ' wk' : ''));
+      h += '<div class="score-row' + cls + '"><div class="nm">' + STAGES[k].name + '<small>' + p + ' / 100</small></div>'
+        + '<div class="bar"><i data-w="' + Math.max(p, 4) + '"></i></div><span class="chip-s ' + s[0] + '">' + s[1] + '</span></div>';
+    });
+    h += '</div></div>';
+
+    h += '<div class="rep-sec"><h2>Stage-by-stage <span class="hl">breakdown.</span></h2><div class="stage-cards">';
+    ORDER.forEach(function(k){
+      var p = r.pct[k], s = status(p, k === bnKey), st = STAGES[k];
+      h += '<div class="st-card' + (k === bnKey ? ' is-bn' : '') + '"><div class="top"><h3>' + st.name + '</h3><span class="chip-s ' + s[0] + '">' + s[1] + '</span></div>'
+        + '<p>' + st[level(p)] + '</p><ul>';
+      Q.forEach(function(q, i){
+        if (q.stage !== k) return;
+        var a = answers[i], c = a === 0 ? 'good' : (a === 1 ? 'mid' : 'bad');
+        h += '<li class="' + c + '">' + ICON[c] + '<span>' + q.find[a] + '</span></li>';
+      });
+      h += '</ul><p class="pr">Cognitive Sequencing principle: <b>' + st.principle + '</b></p></div>';
+    });
+    h += '</div></div>';
+
+    h += '<div class="rep-sec"><h2>Your 3 fixes, <span class="hl">in order.</span></h2><p class="intro">Start at the top. Each fix makes the next one more effective.</p><div class="fixes">';
+    fixes(r).forEach(function(f){ h += '<div class="fix"><div><b>' + f.stage + '</b><p>' + f.text + '</p></div></div>'; });
+    h += '</div></div>';
+
+    h += '<div class="rep-cta"><div class="final-card"><h2 class="h2">Want us to walk you through <span class="hl">your report?</span></h2>'
+      + '<p>Book a free call. We’ll go through your analysis together and show you exactly ' + (allStrong ? 'how we’d help you scale.' : 'how we’d fix your ' + bn.name + ' bottleneck.') + '</p>'
+      + '<div class="ctas"><a class="btn btn-accent" href="' + CAL + '" target="_blank" rel="noopener">Book a call ' + ARROW + '</a></div></div>'
+      + '<div class="rep-tools"><button type="button" id="repPrint">Save as PDF</button><button type="button" id="repCopy">Copy link to this report</button><button type="button" id="repRetake">Retake the analysis</button></div></div>';
+
+    $('baReport').innerHTML = h;
+    show('baReport');
+    requestAnimationFrame(function(){ setTimeout(function(){
+      $('ringFg').style.strokeDashoffset = 603.2 * (1 - r.overall / 100);
+      $('baReport').querySelectorAll('.bar i').forEach(function(b){ b.style.width = b.dataset.w + '%'; });
+      var n = 0, t = setInterval(function(){ n = Math.min(r.overall, n + Math.max(1, Math.ceil(r.overall / 40))); $('ringNum').textContent = n; if (n >= r.overall) clearInterval(t); }, 30);
+    }, 80); });
+    $('repPrint').onclick = function(){ window.print(); };
+    $('repCopy').onclick = function(){ var u = reportUrl(), b = this; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function(){ b.textContent = 'Link copied'; }, function(){ prompt('Copy this link:', u); }); };
+    $('repRetake').onclick = function(){ answers.fill(null); cur = 0; history.replaceState(null, '', location.pathname); show('baIntro'); };
+    return r;
+  }
+
+  function send(r){
+    if (!WEBHOOK_URL) return;
+    var data = {
+      first_name: lead.first_name, email: lead.email, phone: lead.phone, business_name: lead.business,
+      source: 'Bottleneck Analysis', report_url: reportUrl(),
+      growth_score: r.overall, bottleneck: STAGES[r.bottleneck].name,
+      score_offer: r.pct.offer, score_get_seen: r.pct.seen, score_get_booked: r.pct.booked, score_get_closed: r.pct.closed
+    };
+    Q.forEach(function(q, i){ data['q' + (i + 1)] = q.q + ' — ' + q.opts[answers[i]]; });
+    data.industry = Q[0].opts[answers[0]]; data.revenue_goal_6mo = Q[1].opts[answers[1]];
+    fetch(WEBHOOK_URL, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(data) })
+      .catch(function(){
+        var f = new URLSearchParams(); Object.keys(data).forEach(function(k){ f.append(k, data[k]); });
+        return fetch(WEBHOOK_URL, { method:'POST', mode:'no-cors', body: f });
+      }).catch(function(){});
+  }
+
+  $('baStart').addEventListener('click', function(){ cur = 0; show('baQuiz'); renderQ(); });
+  $('qBack').addEventListener('click', back);
+  $('baForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = e.target, d = {};
+    ['first_name','business','email','phone'].forEach(function(k){ d[k] = f[k].value.trim(); });
+    var bad = !d.first_name || !d.business || !/^\S+@\S+\.\S+$/.test(d.email) || d.phone.replace(/\D/g, '').length < 7;
+    if (bad){ $('baErr').textContent = 'Please fill in every field with a valid email and phone number.'; $('baErr').hidden = false; return; }
+    $('baErr').hidden = true; lead = d;
+    var r = renderReport(); send(r);
+    history.replaceState(null, '', reportUrl().replace(location.origin, ''));
+  });
+
+  // Shared report link: ?a=0123012301&n=Name&b=Business
+  var qs = new URLSearchParams(location.search), a = qs.get('a');
+  if (a && a.length === Q.length && a.split('').every(function(c, i){ return +c < Q[i].opts.length; })){
+    answers = a.split('').map(Number); lead = { first_name: qs.get('n') || '', business: qs.get('b') || '' };
+    renderReport();
+  }
+})();
+</script>
+</body>
+</html>

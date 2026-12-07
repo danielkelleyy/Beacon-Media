@@ -349,6 +349,10 @@
   .soon-card p{ margin-top:12px; color:var(--muted); font-size:16px; line-height:1.6; }
   .soon .ctas{ margin-top:56px; display:flex; flex-direction:column; align-items:center; gap:14px; }
   .soon .ctas p{ color:var(--muted); font-size:15px; }
+  a.soon-card{ display:block; text-decoration:none; color:inherit; border-color:rgba(52,211,153,.45); transition:transform .2s ease, border-color .2s ease; }
+  a.soon-card:hover{ transform:translateY(-3px); border-color:var(--accent); }
+  .soon-card .badge.live::before{ animation:none; }
+  .soon-card .go{ display:inline-block; margin-top:18px; color:var(--accent); font-weight:600; font-size:15px; }
   @media (max-width: 720px){ .soon-grid{ grid-template-columns:1fr; } }
 
   /* ---------- Reveal on scroll ---------- */
@@ -389,15 +393,16 @@
 <section class="soon">
   <div class="wrap">
     <span class="tag">Free Resources</span>
-    <h1>Coming <span class="hl">soon.</span></h1>
-    <p class="sub">We're putting the finishing touches on our free resources. Check back shortly.</p>
+    <h1>Free <span class="hl">resources.</span></h1>
+    <p class="sub">Tools to help you find what's holding your growth back, and what to do about it.</p>
 
     <div class="soon-grid">
-      <div class="soon-card">
-        <span class="badge">Coming soon</span>
+      <a class="soon-card live" href="/bottleneck-analysis">
+        <span class="badge live">Available now</span>
         <h2>The Bottleneck Analysis</h2>
-        <p>A short diagnostic that pinpoints the constraint holding back your client acquisition, and what to fix first.</p>
-      </div>
+        <p>A 10-question diagnostic that pinpoints the constraint holding back your client acquisition, and what to fix first.</p>
+        <span class="go">Take the free analysis &rarr;</span>
+      </a>
       <div class="soon-card">
         <span class="badge">Coming soon</span>
         <h2>Applied Psychology</h2>
