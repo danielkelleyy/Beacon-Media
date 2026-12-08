@@ -60,6 +60,16 @@ var BM_CONFIG = {
 
 Also replace `WISTIA_MEDIA_ID` (2 places in the VSL embed) and every `[PLACEHOLDER ...]`.
 
+## Add-to-calendar buttons (confirmation page)
+
+The confirmation page has Google Calendar, Apple Calendar (.ics, also works in desktop Outlook), Outlook.com and Office 365 buttons. They need the booked time, which Calendly only shares if you turn on its redirect. That's a paid Calendly feature (Standard plan and up):
+
+1. Calendly → your event type → **Booking page options** (in some versions: **Confirmation page**).
+2. Choose **Redirect to an external site** and paste your confirmation page URL (`.../confirmation`).
+3. Tick **Pass event details to your redirected page**.
+
+With that on, Calendly sends people to the confirmation page with the time in the URL, and the buttons appear with the date and time in the visitor's own time zone. Without it, the call booking page still redirects on its own (after about 2.5 seconds), the buttons stay hidden, and the page tells people to accept the invite Calendly emailed them.
+
 ## Fields sent to GHL
 
 | Key | Example |
