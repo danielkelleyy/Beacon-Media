@@ -134,7 +134,7 @@ textarea.in{resize:vertical;min-height:96px}
 .applyfull .tf{min-height:min(62vh,560px)}
 
 /* mechanism */
-.mech{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mech{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .mech div{padding:26px 22px;text-align:left}
 .mech div+div{border-left:1px solid var(--line)}
 .mech b{display:block;font:800 18px/1.2 var(--display);margin-bottom:8px}
@@ -305,25 +305,24 @@ const CONFIG = {
     appMicro: "Private application. Takes about 3 minutes.",
     mechanism: {
       title: "Why more discipline *hasn't closed the gap*.",
-      body: "Your conscious goals and your conditioned responses are not always on the same side. When the pressure rises, the body follows what it learned, not what you intend. Most performance work trains you to override that response. Brandon's approach works on the response itself.",
+      body: "Your conscious goals and your conditioned responses don't always agree. Under pressure, the conditioned response usually wins, because it's the one you've rehearsed for years. Trying harder rarely fixes that. So Brandon starts with the response itself.",
       steps: [
-        { n: "1", h: "Identify", p: "Locate the specific beliefs, emotional patterns and physical reactions that show up when the stakes are highest." },
-        { n: "2", h: "Interrupt", p: "Bring those patterns into awareness so they stop running automatically in competition, negotiation or leadership moments." },
-        { n: "3", h: "Recondition", p: "Build and rehearse new responses until performing at your level feels normal rather than forced." }
+        { n: "1", h: "Find the pattern", p: "Pin down when the old response shows up, whether that's fight week or a board meeting, and what it has been protecting you from." },
+        { n: "2", h: "Recondition it", p: "Then the work moves to changing that response, practiced around the situations you actually face, until the new one holds when it counts." }
       ],
-      note: "Psychosomatic Reconditioning is the name of Brandon's coaching framework. It is not a medical or clinical treatment and is not a substitute for care from a licensed professional."
+      note: "Psychosomatic Reconditioning is the working name for Brandon's coaching framework. It isn't a medical or clinical treatment, and it doesn't replace care from a licensed professional."
     }
   },
 
   /* Case studies. Fill `embed` with a YouTube/Vimeo/Wistia embed URL (e.g. https://www.youtube.com/embed/VIDEO_ID).
      `verified:false` shows a placeholder badge. Do not publish an outcome until it is verified with Brandon. */
   caseStudies: [
-    { name: "Chris Weidman", role: "Former UFC Middleweight Champion", headline: "*Chris Weidman*, former UFC Middleweight Champion.", desc: "Outcome headline to be written from Chris's own words in his public testimonial.", embed: "", verified: false },
-    { name: "Sean Brady", role: "UFC welterweight", headline: "*Sean Brady*, UFC welterweight.", desc: "Outcome headline to be written from Sean's public testimonial and Brandon's case notes.", embed: "", verified: false },
-    { name: "Shane Mosley Jr.", role: "Professional boxer", headline: "*Shane Mosley Jr.*, professional boxer.", desc: "Outcome headline to be written from Shane's public testimonial.", embed: "", verified: false },
-    { name: "AJ Vaynerchuk", role: "Co-founder, VaynerMedia", headline: "*AJ Vaynerchuk*, co-founder of VaynerMedia.", desc: "Outcome headline to be written from AJ's public testimonial.", embed: "", verified: false },
-    { name: "Cam Speck", role: "Featured client", headline: "*Cam Speck*.", desc: "Role and outcome headline to be confirmed from Cam's public testimonial.", embed: "", verified: false },
-    { name: "Executive client", role: "Founder or executive", headline: "An *executive or founder* case study.", desc: "Slot for a business-side case study so executives and founders see someone like them.", embed: "", verified: false }
+    { name: "Chris Weidman", role: "Former UFC Middleweight Champion", headline: "*Chris Weidman*, former UFC Middleweight Champion.", desc: "Pull the outcome line from Chris's own words in his testimonial video.", embed: "", verified: false },
+    { name: "Sean Brady", role: "UFC welterweight", headline: "*Sean Brady*, UFC welterweight.", desc: "Needs Brandon's case notes plus Sean's public testimonial before we write the outcome.", embed: "", verified: false },
+    { name: "Shane Mosley Jr.", role: "Professional boxer", headline: "*Shane Mosley Jr.*, professional boxer.", desc: "Waiting on Shane's testimonial clip and a result we can verify.", embed: "", verified: false },
+    { name: "AJ Vaynerchuk", role: "Co-founder, VaynerMedia", headline: "*AJ Vaynerchuk*, co-founder of VaynerMedia.", desc: "Business-side proof. Use AJ's words once the video is in.", embed: "", verified: false },
+    { name: "Cam Speck", role: "Featured client", headline: "*Cam Speck*.", desc: "Confirm Cam's role first, then the outcome.", embed: "", verified: false },
+    { name: "Executive client", role: "Founder or executive", headline: "An *executive or founder* case study.", desc: "Executives and founders should see someone like them here. Pick a client who will go on record.", embed: "", verified: false }
   ],
 
   /* Application. type: "choice" | "text" | "contact". Each choice option has a value and a provisional score.
@@ -345,7 +344,7 @@ const CONFIG = {
       { v: "decisions", t: "Decision-making and focus", s: 1 },
       { v: "identity", t: "Confidence and identity after a setback", s: 1 },
       { v: "other", t: "Something else", s: 0 } ] },
-    { id: "block", type: "text", q: "What do you believe is currently preventing you from reaching your full potential?", help: "Be specific. Brandon reads every application before the call.", ph: "Type your answer here..." },
+    { id: "block", type: "text", q: "What do you believe is currently preventing you from reaching your full potential?", help: "Be specific. The more detail you give, the more useful the call.", ph: "Type your answer here..." },
     { id: "breakthrough", type: "text", q: "What would a meaningful breakthrough look like for you?", help: "Describe what would be different in 6 to 12 months.", ph: "Type your answer here..." },
     { id: "invested", type: "choice", q: "Have you previously invested in coaching or personal development?", options: [
       { v: "private", t: "Yes, private 1:1 coaching", s: 2 },
@@ -360,7 +359,7 @@ const CONFIG = {
       { v: "30", t: "Within the next 30 days", s: 2 },
       { v: "90", t: "In 1 to 3 months", s: 1 },
       { v: "exploring", t: "I'm just exploring for now", s: 0 } ] },
-    { id: "contact", type: "contact", q: "Where should Brandon's team reach you?", help: "Used only to confirm your call." }
+    { id: "contact", type: "contact", q: "Where should Brandon's team reach you?", help: "We'll use this to confirm your call." }
   ],
 
   /* PROVISIONAL routing rules for the prototype. Not Brandon's approved criteria. */
@@ -373,47 +372,47 @@ const CONFIG = {
 
   booking: {
     headline: "Last step: *book your call* with Brandon's team.",
-    sub: "Your application is in. Pick a time below for a private strategy call. This is a conversation about where you are, what's in the way, and whether private coaching is the right fit.",
+    sub: "Your application is in. Pick a time below for a private strategy call, where you'll talk through what's getting in the way and whether private coaching makes sense for you.",
     callLength: "45 minutes", callType: "Zoom video call",
     timezone: "America/New_York", tzLabel: "Eastern Time (ET)",
     slots: ["10:00", "11:30", "13:00", "14:30", "16:00"],
     daysAhead: 21,
     embedUrl: "",          /* paste Calendly / GHL calendar embed URL here to replace the demo calendar */
     headshot: "",          /* paste an approved headshot URL */
-    points: ["Where your performance is today and where you want it", "The patterns Brandon sees in your application", "Whether private coaching is the right next step"]
+    points: ["Where your performance stands today, and where you want it", "Whether private coaching is the right next step, and what it would look like if it is"]
   },
 
   confirmation: {
     welcomeVideo: { title: "A short welcome from Brandon before your call", embed: "" },
     testimonials: [0, 3],  /* indexes into caseStudies */
+    /* Call structure is a draft: confirm with Brandon's team before launch. */
     expect: [
-      { t: "Minutes 0-10", h: "Your situation", p: "Where you are, what you've already tried, and what's at stake this season or this year." },
-      { t: "Minutes 10-30", h: "The pattern underneath", p: "The conditioned responses most likely driving the gap, based on your application and the conversation." },
-      { t: "Minutes 30-45", h: "Fit and next steps", p: "If private coaching makes sense, you'll get a clear outline of how it works. If it doesn't, you'll be told directly." }
+      { t: "First", h: "Your situation and the pattern under it", p: "You'll talk through what you've already tried and what's at stake this season. From there, the conversation narrows to the conditioned response most likely behind the gap." },
+      { t: "Then", h: "Fit", p: "If private coaching makes sense, you'll get a straight outline of how it works. If it doesn't, you'll hear that too." }
     ],
     faq: [
       { q: "Will I be speaking with Brandon?", a: "Confirm with Brandon's team who runs strategy calls before launch, then state it here plainly." },
       { q: "Do I need to prepare anything?", a: "No. Re-read your application answers and come with the one situation where your performance matters most right now." },
-      { q: "What if I need to reschedule?", a: "Use the reschedule link in your confirmation email at least 24 hours before your call so the time can go to another applicant." },
-      { q: "Is this a sales call?", a: "It's a fit call. If private coaching is a match, the details will be explained. If it isn't, you'll be pointed to a better option." }
+      { q: "What if I need to reschedule?", a: "Use the link in your confirmation email. The earlier you move it, the easier it is to find another slot. (Confirm the actual reschedule policy before launch.)" },
+      { q: "Is this a sales call?", a: "Partly, yes. The point is to work out whether private coaching fits you, and when it does, you'll hear exactly how it works. When it doesn't, you'll leave with a better place to start." }
     ]
   },
 
   resources: {
-    headline: "Private coaching isn't the right step *right now*. This is.",
-    sub: "Based on your answers, the best place to start is with Brandon's books, free content and group programs. Everything below is built on the same framework he uses with private clients.",
+    headline: "Here's where to start *with Brandon's work*.",
+    sub: "Based on your answers, the books and free content below are the better first step. When your timing changes, you're welcome to apply again.",
     items: [
-      { kind: "book", k: "Book", title: "The Success Code", cover: "", coverStyle: "c1", body: "Brandon's book on the beliefs and patterns behind consistent performance.", links: [{ t: "Get the book", url: "https://book.thebrandonepstein.com/" }] },
-      { kind: "book", k: "Book", title: "Programmed to Fail", subtitle: "How to Break Through Your Mental Blocks and Achieve Greatness", cover: "", coverStyle: "c2", body: "How subconscious programming creates mental blocks, and how to start breaking through them.", links: [{ t: "Find the book", url: "" }] },
+      { kind: "book", k: "Book", title: "The Success Code", cover: "", coverStyle: "c1", body: "Short description to be pulled from the book's own sales page.", links: [{ t: "Get the book", url: "https://book.thebrandonepstein.com/" }] },
+      { kind: "book", k: "Book", title: "Programmed to Fail", subtitle: "How to Break Through Your Mental Blocks and Achieve Greatness", cover: "", coverStyle: "c2", body: "Brandon narrates the audiobook himself, if you'd rather listen on a run or a flight.", links: [{ t: "Find the book", url: "" }] },
       { kind: "rewired", k: "Group coaching", title: "REWIRED", body: "Brandon's group coaching program. Enrollment depends on current availability.", links: [{ t: "See REWIRED", url: "https://thebrandonepstein.com/rewired" }] },
-      { kind: "video", k: "YouTube", title: "Free training on YouTube", body: "Long-form breakdowns of the mental side of performance.", links: [{ t: "Watch on YouTube", url: "" }] },
+      { kind: "video", k: "YouTube", title: "Brandon on YouTube", body: "Free videos you can start on tonight.", links: [{ t: "Watch on YouTube", url: "" }] },
       { kind: "podcast", k: "Podcasts", title: "The Joe Rogan Experience #2364", body: "Brandon's conversation with Joe Rogan, plus other podcast appearances.", links: [{ t: "Listen to #2364", url: "" }, { t: "Instagram", url: "https://www.instagram.com/thebrandonepstein/" }, { t: "LinkedIn", url: "https://www.linkedin.com/in/brandonepstein/" }] },
-      { kind: "news", k: "Newsletter", title: "Get Brandon's newsletter", body: "Practical notes on mindset and performance, sent to your inbox." }
+      { kind: "news", k: "Newsletter", title: "Get Brandon's newsletter", body: "Brandon's emails, sent straight to your inbox." }
     ]
   },
 
   footer: {
-    disclaimer: "Results described or shown on this page are individual and not typical. Coaching is not therapy, medical care or a clinical treatment. Your results depend on your effort, circumstances and many factors outside anyone's control. Nothing on this page is a guarantee or a projection of results.",
+    disclaimer: "Results described or shown on this page are individual and not typical. Coaching is not therapy or medical care. Your results depend on your own effort and circumstances, plus factors outside anyone's control. Nothing on this page is a guarantee or a projection of results.",
     affiliation: "Not affiliated with, endorsed by or sponsored by Instagram, Meta, YouTube, Google, TikTok or the UFC.",
     copyright: "© 2026 Brandon Epstein. All rights reserved."
   }
@@ -578,8 +577,8 @@ P.home = () => {
 </div></section>
 <hr class="rule">
 <section class="sec"><div class="wrap center"><div class="narrow">
-  <h2 class="h2">Ready to find out <span class="hl">what's been holding you back</span>?</h2>
-  <p class="sub">Applications are reviewed personally. If it's a fit, you'll book a private call on the next page.</p>
+  <h2 class="h2">Apply now and find out <span class="hl">what's in the way</span>.</h2>
+  <p class="sub">If it's a fit, you'll pick a time for a private call on the next page.</p>
   ${applyBtn("Start my application")}
 </div></div></section>`;
 };
@@ -588,7 +587,7 @@ P.apply = () => `<div class="wrap center applyfull">
   ${brand()}
   ${stepsBar(1)}
   <h1 class="h2" style="margin-top:22px">Apply for <span class="hl">private coaching</span></h1>
-  <p class="sub">One question at a time. About 3 minutes. Brandon reviews every application before a call is offered.</p>
+  <p class="sub">About 3 minutes, one question at a time. If it's a fit, you'll book your call right after.</p>
   ${formShell("full")}
 </div>`;
 
@@ -604,7 +603,7 @@ P.book = () => {
   ${stepsBar(2)}
   <h1 class="h2" style="margin-top:22px;max-width:22ch;margin-inline:auto">${name ? esc(name) + ", " + hl(B.headline.charAt(0).toLowerCase() + B.headline.slice(1)) : hl(B.headline)}</h1>
   <p class="sub">${esc(B.sub)}</p>
-  <div class="warn" style="max-width:820px;margin-inline:auto"><span>⚠</span><span><b>Book from somewhere quiet.</b> Choose a time when you can be on video, free from distractions, for the full ${esc(B.callLength)}. Calls taken while driving or between meetings are rescheduled.</span></div>
+  <div class="warn" style="max-width:820px;margin-inline:auto"><span>⚠</span><span><b>Book from somewhere quiet.</b> Pick a time when you can be on video for the full ${esc(B.callLength)} with nobody pulling at you. You'll get far more out of it from a closed room than from the car or a hallway between meetings.</span></div>
   <div class="bookgrid">${host}<div id="cal"></div></div>
 </div>`;
 };
@@ -646,7 +645,7 @@ P.confirmed = () => {
     <ol class="todo">
       <li><span class="n">1</span><div><b>Check your email</b><p>Your confirmation and video link go to <strong>${esc(S.answers.contact?.email || "the address on your application")}</strong>. Not there in 5 minutes? Check spam and promotions, and mark it as safe.</p></div></li>
       <li><span class="n">2</span><div><b>Add the call to your calendar</b><p>${bk ? `<a href="${gcal}" target="_blank" rel="noopener">Add to Google Calendar</a> or use the invite in your email.` : `<a href="#book">Choose a time first</a>.`}</p></div></li>
-      <li><span class="n">3</span><div><b>Plan to be somewhere quiet</b><p>Join from a private room on a laptop with camera on. Not from a car, gym floor or office hallway.</p></div></li>
+      <li><span class="n">3</span><div><b>Plan to be somewhere quiet</b><p>Use a laptop with your camera on, in a room where you can close the door. Phones in the car tend to drop out halfway through.</p></div></li>
     </ol>
   </div>
 </div>
@@ -662,7 +661,7 @@ P.confirmed = () => {
 </div></div></section>
 <hr class="rule">
 <section class="sec"><div class="wrap center">
-  <h2 class="h2" style="margin-bottom:48px">You're in <span class="hl">good company</span></h2>
+  <h2 class="h2" style="margin-bottom:48px">Hear from <span class="hl">past clients</span> first</h2>
   ${C.testimonials.map(i => CONFIG.caseStudies[i]).filter(Boolean).map(c => `<article class="case">${video({ title: c.name + " · " + c.role, embed: c.embed }, c.name + " testimonial")}<h3 class="h3">${hl(c.headline)}</h3>${c.verified ? "" : `<span class="tag">Placeholder · outcome not yet verified</span>`}</article>`).join("")}
 </div></section>
 <hr class="rule">
