@@ -2,21 +2,21 @@
 <html lang="en">
 <head>
 <!--
-  BEACON MEDIA — VSL FUNNEL · LANDING PAGE (light theme)
+  BEACON MEDIA: VSL FUNNEL · LANDING PAGE (light theme)
   Paste this whole file into a GHL Funnel page's Custom Code (HTML) element,
   with the page's default header/footer/theme disabled. See vsl-funnel/README.md.
 
   QUICK-SWAP CONFIG (search for these):
-    1) BM_CONFIG (bottom of file) — GHL inbound webhook URL + the two redirect URLs.
-    2) BM_STEPS  (bottom of file) — the application questions and which answers disqualify.
-    3) WISTIA_MEDIA_ID — your VSL's Wistia media hashed id (2 places, same embed block).
-    4) TRACKING PIXELS — paste Meta / Google tags in the marked slot below.
-    5) [PLACEHOLDER: ...] — replace bracketed copy before going live.
+    1) BM_CONFIG (bottom of file): GHL inbound webhook URL + the two redirect URLs.
+    2) BM_STEPS  (bottom of file): the application questions and which answers disqualify.
+    3) WISTIA_MEDIA_ID: your VSL's Wistia media hashed id (2 places, same embed block).
+    4) TRACKING PIXELS: paste Meta / Google tags in the marked slot below.
+    5) [PLACEHOLDER: ...]: replace bracketed copy before going live.
 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Beacon Media — Watch the Video &amp; Apply</title>
-<meta name="description" content="[PLACEHOLDER: one-sentence meta description of the offer]">
+<title>Beacon Media | Watch the Video &amp; Apply</title>
+<meta name="description" content="We'll beat your best-performing ad campaign's ROAS in 30 days or your money back. See how Cognitive Sequencing helps established online businesses scale profitably.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -236,9 +236,9 @@
 <main>
   <section class="hero">
     <div class="container hero-inner">
-      <p class="eyebrow">Only For Contractors Doing Over +$1M/yr</p>
-      <h1 class="headline">[PLACEHOLDER HEADLINE] How Contractors Are <span class="accent">Booking More High-Ticket Jobs</span> Without Filming Ads Themselves or <span class="accent">Chasing Bad Leads</span></h1>
-      <p class="subheadline">[PLACEHOLDER SUBHEADLINE] Watch the short video below to see the exact system, then <strong>apply to see if you qualify</strong>.</p>
+      <p class="eyebrow">For Established Online Businesses Already Running Paid Ads</p>
+      <h1 class="headline">We'll <span class="accent">Beat Your Best-Performing Ad Campaign's ROAS</span> in 30 Days, or You Get <span class="accent">Your Money Back</span></h1>
+      <p class="subheadline">Watch the video to see how Cognitive Sequencing helps established online businesses acquire more customers and scale profitably, without relying on marketing tactics that have an expiration date. Then <strong>apply below to see if you qualify</strong>.</p>
 
       <p class="step-label"><span class="accent">STEP 1:</span> Watch The Video Below</p>
       <div class="video-wrap">
@@ -286,7 +286,7 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p class="legal">&copy; <span id="year"></span> Beacon Media. All rights reserved. &middot; <a href="#">[PLACEHOLDER: Privacy Policy]</a></p>
+    <p class="legal">&copy; <span id="year"></span> Beacon Media. All rights reserved. &middot; <a href="#">[PLACEHOLDER: Privacy Policy]</a> &middot; <a href="#">[PLACEHOLDER: Guarantee Terms]</a></p>
   </div>
 </footer>
 
@@ -294,7 +294,7 @@
 
 <script>
 /* ======================================================================
-   BM_CONFIG — the only settings you need to change to go live.
+   BM_CONFIG: the only settings you need to change to go live.
    ====================================================================== */
 var BM_CONFIG = {
   // GHL > Automation > Workflows > new workflow > trigger "Inbound Webhook" > copy its URL.
@@ -308,7 +308,7 @@ var BM_CONFIG = {
 };
 
 /* ======================================================================
-   BM_STEPS — the application. One object per screen.
+   BM_STEPS: the application. One object per screen.
      type "fields": text inputs on one screen (name, email, ...)
      type "choice": one-click options. Add  disqualify:true  to an option
                     and anyone who picks it goes to the resources page.
@@ -329,60 +329,71 @@ var BM_STEPS = [
   },
   {
     type: 'fields',
-    title: "What's your business?",
+    title: "Tell us about your business.",
     fields: [
       { name: 'company_name', label: 'Business name', autocomplete: 'organization', required: true, full: true },
-      { name: 'website', label: 'Website', optional: true, autocomplete: 'url', inputType: 'url', placeholder: 'yourcompany.com', full: true }
+      { name: 'website', label: 'Website', autocomplete: 'url', inputType: 'url', placeholder: 'yourbusiness.com', required: true, full: true }
     ]
   },
   {
-    type: 'choice', name: 'trade',
-    title: "What type of contracting work do you do?",
+    type: 'choice', name: 'business_type',
+    title: "What kind of online business do you run?",
     options: [
-      { label: 'Roofing' },
-      { label: 'Remodeling / Renovation' },
-      { label: 'HVAC / Plumbing / Electrical' },
-      { label: 'Landscaping / Hardscaping / Pools' },
-      { label: 'Solar / Windows / Siding' },
+      { label: 'E-commerce / DTC brand' },
+      { label: 'Coaching, courses or info products' },
+      { label: 'SaaS / software' },
+      { label: 'Online service or agency' },
       { label: 'Other' }
     ]
   },
   {
-    type: 'choice', name: 'annual_revenue',
-    title: "What's your company's annual revenue?",
+    type: 'choice', name: 'monthly_revenue',
+    title: "Roughly how much revenue does the business do per month?",
     options: [
-      { label: 'Under $500K',  disqualify: true },
-      { label: '$500K – $1M',  disqualify: true },
-      { label: '$1M – $3M' },
-      { label: '$3M – $5M' },
-      { label: '$5M+' }
+      { label: 'Under $30K / month',     disqualify: true },
+      { label: '$30K – $100K / month' },
+      { label: '$100K – $500K / month' },
+      { label: '$500K+ / month' }
     ]
   },
   {
-    type: 'choice', name: 'monthly_budget',
-    title: "How much are you prepared to invest in marketing each month?",
-    help: "Ad spend plus management.",
+    type: 'choice', name: 'monthly_ad_spend',
+    title: "How much are you spending on paid ads each month?",
+    help: "Our guarantee is measured against a campaign you're already running.",
     options: [
-      { label: 'Under $3,000',      disqualify: true },
-      { label: '$3,000 – $5,000' },
-      { label: '$5,000 – $10,000' },
-      { label: '$10,000+' }
+      { label: "Not running paid ads yet", disqualify: true },
+      { label: 'Under $5K / month',        disqualify: true },
+      { label: '$5K – $20K / month' },
+      { label: '$20K – $50K / month' },
+      { label: '$50K+ / month' }
     ]
   },
   {
-    type: 'choice', name: 'current_lead_source',
-    title: "Where do most of your jobs come from right now?",
+    type: 'choice', name: 'main_ad_platform',
+    title: "Where does most of that ad spend go?",
     options: [
-      { label: 'Referrals / word of mouth' },
-      { label: 'Running my own ads' },
-      { label: 'An agency runs our ads' },
-      { label: 'Lead services (Angi, HomeAdvisor, etc.)' },
-      { label: 'Other' }
+      { label: 'Meta (Facebook / Instagram)' },
+      { label: 'Google / YouTube' },
+      { label: 'TikTok' },
+      { label: 'Split across several platforms' }
+    ]
+  },
+  {
+    type: 'choice', name: 'best_campaign_roas',
+    title: "What ROAS is your best-performing campaign getting right now?",
+    help: "A rough number is fine.",
+    options: [
+      { label: 'Under 1x' },
+      { label: '1x – 2x' },
+      { label: '2x – 3x' },
+      { label: '3x – 5x' },
+      { label: '5x+' },
+      { label: "Not sure" }
     ]
   },
   {
     type: 'long', name: 'biggest_challenge',
-    title: "What's the #1 thing holding your business back from growing right now?",
+    title: "What's the biggest thing stopping you from scaling profitably right now?",
     placeholder: 'Be as specific as you can…',
     required: true
   },
@@ -399,7 +410,7 @@ var BM_STEPS = [
 ];
 
 /* ======================================================================
-   Form engine — no edits needed below this line.
+   Form engine: no edits needed below this line.
    ====================================================================== */
 (function(){
   var form     = document.getElementById('bm-app');
@@ -594,7 +605,7 @@ var BM_STEPS = [
   function send(payload){
     var url = BM_CONFIG.webhookUrl;
     if (!/^https:\/\//.test(url)){
-      console.warn('[Beacon] BM_CONFIG.webhookUrl is not set — payload not sent:', payload);
+      console.warn('[Beacon] BM_CONFIG.webhookUrl is not set: payload not sent:', payload);
       return Promise.resolve();
     }
     return fetch(url, {

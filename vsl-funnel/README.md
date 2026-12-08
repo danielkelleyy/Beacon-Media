@@ -11,7 +11,7 @@ A separate funnel from the dark-theme pages in `/pages`. White background, black
 ## How the flow works
 
 ```
-Landing page: watch VSL, then fill out the application (8 short screens)
+Landing page: watch VSL, then fill out the application (9 short screens)
    │  on submit, the answers are POSTed to a GHL Inbound Webhook
    ├── every answer passes   → Confirmation page (?first_name=... adds a personal greeting)
    └── any answer disqualifies → Resources page
@@ -58,11 +58,12 @@ Also replace `WISTIA_MEDIA_ID` (2 places in the VSL embed) and every `[PLACEHOLD
 | `first_name`, `last_name`, `full_name` | Jane / Smith / Jane Smith |
 | `email` | jane@acme.com |
 | `phone` | +15551234567 (US numbers converted to E.164 format) |
-| `company_name`, `website` | Acme Roofing / acme.com |
-| `trade` | Roofing |
-| `annual_revenue` | $1M – $3M |
-| `monthly_budget` | $5,000 – $10,000 |
-| `current_lead_source` | Referrals / word of mouth |
+| `company_name`, `website` | Acme Co / acme.com |
+| `business_type` | E-commerce / DTC brand |
+| `monthly_revenue` | $100K – $500K / month |
+| `monthly_ad_spend` | $20K – $50K / month |
+| `main_ad_platform` | Meta (Facebook / Instagram) |
+| `best_campaign_roas` | 2x – 3x |
 | `biggest_challenge` | free text |
 | `start_timeline` | Within 30 days |
 | `application_status` | `partial` or `complete` |
@@ -78,7 +79,7 @@ Everything lives in `BM_STEPS` in `landing.html`. Each object is one screen. To 
 { label: 'Under $500K', disqualify: true },
 ```
 
-Default rules: annual revenue under $1M, or a monthly budget under $3,000, sends the applicant to the Resources page. If you add a question, add a matching custom field in GHL. The `name` value is the key GHL receives.
+Default rules: monthly revenue under $30K, not running paid ads, or ad spend under $5K a month sends the applicant to the Resources page. If you add a question, add a matching custom field in GHL. The `name` value is the key GHL receives.
 
 ## Built in
 - One question per screen, a progress bar, Back button, and keyboard shortcuts (Enter, or A–E on choice questions)
