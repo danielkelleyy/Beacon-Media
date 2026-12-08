@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <!--
-  BEACON MEDIA: VSL FUNNEL · LANDING PAGE (light theme)
+  BEACON MEDIA: VSL FUNNEL · APPLY PAGE (light theme)
   Paste this whole file into a GHL Funnel page's Custom Code (HTML) element,
   with the page's default header/footer/theme disabled. See vsl-funnel/README.md.
 
   QUICK-SWAP CONFIG (search for these):
-    1) BM_CONFIG (bottom of file): GHL inbound webhook URL + the two redirect URLs.
+    1) BM_CONFIG (bottom of file): GHL inbound webhook URL + the booking and resources page URLs.
     2) BM_STEPS  (bottom of file): the application questions and which answers disqualify.
     3) WISTIA_MEDIA_ID: your VSL's Wistia media hashed id (2 places, same embed block).
     4) TRACKING PIXELS: paste Meta / Google tags in the marked slot below.
@@ -299,8 +299,8 @@
 var BM_CONFIG = {
   // GHL > Automation > Workflows > new workflow > trigger "Inbound Webhook" > copy its URL.
   webhookUrl:   'GHL_INBOUND_WEBHOOK_URL',
-  // Live URLs of the other two funnel pages.
-  qualifiedUrl: 'CONFIRMATION_PAGE_URL',
+  // Live URLs: qualified applicants go to the booking page, everyone else to resources.
+  bookingUrl:   'CALL_BOOKING_PAGE_URL',
   resourcesUrl: 'RESOURCES_PAGE_URL'
 };
 
@@ -610,12 +610,21 @@ var BM_STEPS = [
     progress.style.width = '100%';
 
     var payload = buildPayload();
-    var dest = payload.qualified === 'yes' ? BM_CONFIG.qualifiedUrl : BM_CONFIG.resourcesUrl;
+    var dest = payload.qualified === 'yes' ? BM_CONFIG.bookingUrl : BM_CONFIG.resourcesUrl;
     var go = function(){
       if (!/^https?:\/\//.test(dest) && dest.charAt(0) !== '/'){
-        console.warn('[Beacon] redirect URL not set. Would go to:', payload.qualified === 'yes' ? 'confirmation' : 'resources');
+        console.warn('[Beacon] redirect URL not set. Would go to:', payload.qualified === 'yes' ? 'booking' : 'resources');
         nextBtn.innerHTML = 'Submitted ✓'; return;
       }
+      // Hand the applicant's details to the confirmation page (same site, same tab)
+      // so the Calendly embed opens with their name and email filled in.
+      try {
+        sessionStorage.setItem('bm_lead', JSON.stringify({
+          first_name: answers.first_name, last_name: answers.last_name, email: answers.email,
+          utm_source: payload.utm_source, utm_medium: payload.utm_medium, utm_campaign: payload.utm_campaign,
+          utm_content: payload.utm_content, utm_term: payload.utm_term
+        }));
+      } catch (e) {}
       var sep = dest.indexOf('?') === -1 ? '?' : '&';
       location.href = dest + sep + 'first_name=' + encodeURIComponent(answers.first_name || '');
     };

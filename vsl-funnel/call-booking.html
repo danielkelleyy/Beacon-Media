@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+  BEACON MEDIA: VSL FUNNEL · CALL BOOKING PAGE (qualified applicants)
+  The apply-page form sends qualified applicants here. Once they book in
+  Calendly, this page sends them on to the confirmation page.
+  Paste this whole file into a GHL Funnel page's Custom Code (HTML) element.
+
+  QUICK-SWAP CONFIG (bottom of file):
+    1) BM_CALENDLY_URL: your Calendly event link.
+    2) BM_CONFIRMATION_URL: live URL of the confirmation page.
+    3) TRACKING: fire your Lead / SubmitApplication event in the marked slot.
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Beacon Media | Book Your Call</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- ========= TRACKING: fire your Lead / SubmitApplication event here (qualified applicant) ========= -->
+<!-- ========================================================================================== -->
+
+<style>
+  :root{
+    --color-bg:#ffffff;
+    --color-surface-soft:#f6f8f7;
+    --color-border:#e5e7eb;
+    --color-text:#0b0c0d;
+    --color-text-muted:#4b5563;
+    --color-accent:#059669;
+    --color-accent-strong:#047857;
+    --color-brand:#34d399;
+    --color-brand-tint:rgba(52,211,153,.14);
+    --font-heading:'Inter', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --radius-md:16px;
+    --radius-lg:24px;
+    --shadow-md:0 24px 48px -24px rgba(11,12,13,.25);
+    --container-w:1120px;
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  body{ margin:0; overflow-x:hidden; }
+  .bm-root{
+    width:100vw; margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw);
+    min-height:100vh; display:flex; flex-direction:column;
+    background:
+      radial-gradient(ellipse 900px 460px at 50% -12%, rgba(52,211,153,.16), transparent 62%),
+      var(--color-bg) !important;
+    color:var(--color-text) !important;
+    font-family:var(--font-body); line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  .bm-root main{ flex:1; }
+  .container{ width:100%; max-width:var(--container-w); margin:0 auto; padding:0 24px; }
+  h1,h2,h3{ font-family:var(--font-heading); margin:0; color:var(--color-text); }
+  .accent{ color:var(--color-accent); }
+
+  .logo-bar{ display:flex; justify-content:center; padding:22px 24px 0; }
+  .logo{ display:inline-flex; }
+  .logo img{ height:22px; width:auto; display:block; filter:invert(1); }
+
+  .status{ padding:36px 0 96px; }
+  .status-card{ max-width:1072px; margin:0 auto; text-align:center; }
+  .status-card .headline, .status-card .subheadline{ max-width:840px; margin-left:auto; margin-right:auto; }
+  .status-icon{
+    width:64px; height:64px; margin:0 auto 24px; border-radius:50%;
+    background:var(--color-brand-tint); display:flex; align-items:center; justify-content:center;
+  }
+  .status-icon svg{ width:28px; height:28px; }
+  .eyebrow{
+    font-family:var(--font-heading); font-weight:700; font-size:13px;
+    letter-spacing:.12em; text-transform:uppercase; color:var(--color-accent-strong); margin:0 0 16px;
+  }
+  .eyebrow::before{ content:"• "; display:inline-block; animation:eyebrow-pulse 1.6s ease-in-out infinite; }
+  @keyframes eyebrow-pulse{ 0%,100%{opacity:1;} 50%{opacity:.25;} }
+  .headline{ font-size:clamp(26px, 4vw, 40px); font-weight:800; line-height:1.2; letter-spacing:-.015em; }
+  .subheadline{ margin:18px auto 0; max-width:680px; font-size:clamp(16px, 2vw, 18px); color:var(--color-text-muted); }
+
+
+
+  .step-label{
+    margin:36px 0 0;
+    font-family:var(--font-heading); font-weight:800; font-size:14px;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--color-text);
+  }
+  .step-label .accent{ color:var(--color-accent-strong); }
+  /* Calendly draws its own card, so this wrapper adds no border or shadow. */
+  .calendar-wrap{ margin:20px auto 0; max-width:1072px; }
+  .calendar-wrap .bm-calendly{ min-width:320px; height:920px; }
+  @media (max-width:700px){ .calendar-wrap .bm-calendly{ height:1100px; } }
+  .calendar-fallback{ padding:40px 24px; color:var(--color-text-muted); }
+  .calendar-fallback a{ color:var(--color-accent-strong); font-weight:700; }
+  .fine-print{ margin-top:24px; font-size:13px; color:var(--color-text-muted); }
+
+  .site-footer{ border-top:1px solid var(--color-border); padding:28px 0; }
+  .legal{ color:var(--color-text-muted); font-size:13px; margin:0; text-align:center; }
+  .legal a{ color:inherit; }
+</style>
+</head>
+<body>
+<div class="bm-root">
+
+<div class="logo-bar">
+  <a class="logo" href="#" aria-label="Beacon Media">
+    <img src="https://raw.githubusercontent.com/danielkelleyy/Beacon-Media/claude/beacon-media-landing-pages-6hlgac/assets/logo.png" alt="Beacon Media">
+  </a>
+</div>
+
+<main>
+  <section class="status">
+    <div class="container status-card">
+      <div class="status-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <p class="eyebrow">Application Approved</p>
+      <h1 class="headline"><span id="bm-greet">Congrats</span>, you <span class="accent">qualify</span>. <span class="accent">Book your strategy call</span> below.</h1>
+      <p class="subheadline">Pick a time that works for you. On the call we'll look at your best-performing campaign and show you where we'd beat it.</p>
+
+      <div class="calendar-wrap">
+        <div id="bm-calendly" class="bm-calendly">
+          <noscript><div class="calendar-fallback"><a href="https://calendly.com/daniel-beaconmedia/30min">Open the booking calendar</a></div></noscript>
+        </div>
+      </div>
+
+      <p class="fine-print">Calendly will email your invite as soon as you book.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="legal">&copy; <span id="year"></span> Beacon Media. All rights reserved. &middot; <a href="https://beaconmedia.online/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> &middot; <a href="https://beaconmedia.online/terms-and-conditions" target="_blank" rel="noopener">Terms &amp; Conditions</a></p>
+  </div>
+</footer>
+
+</div>
+<script>
+/* Your Calendly event, and where to send people once they've booked. */
+var BM_CALENDLY_URL     = 'https://calendly.com/daniel-beaconmedia/30min';
+var BM_CONFIRMATION_URL = 'CONFIRMATION_PAGE_URL';
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+(function(){
+  // The apply-page form saves the applicant's details in this browser tab
+  // (sessionStorage), so Calendly opens with their name and email filled in.
+  var lead = {};
+  try { lead = JSON.parse(sessionStorage.getItem('bm_lead') || '{}'); } catch (e) {}
+  var first = lead.first_name || new URLSearchParams(location.search).get('first_name') || '';
+  first = first.trim().slice(0, 40);
+  if (first) document.getElementById('bm-greet').textContent = first.charAt(0).toUpperCase() + first.slice(1);
+
+  var holder = document.getElementById('bm-calendly');
+  var cap = function(t){ t = (t || '').trim(); return t.charAt(0).toUpperCase() + t.slice(1); };
+  var fullName = [cap(lead.first_name), cap(lead.last_name)].filter(Boolean).join(' ') || cap(first);
+  var url = BM_CALENDLY_URL + '?hide_gdpr_banner=1&primary_color=059669' +
+    (fullName ? '&name=' + encodeURIComponent(fullName) : '') +
+    (lead.email ? '&email=' + encodeURIComponent(lead.email) : '');
+  var q = new URLSearchParams(location.search);
+  var utm = {};
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){
+    var v = q.get(k) || lead[k]; if (v) utm[k.replace(/_(\w)/g, function(m, c){ return c.toUpperCase(); })] = v;
+  });
+
+  function fallback(){
+    holder.innerHTML = '<div class="calendar-fallback">The calendar didn\'t load. <a href="' + BM_CALENDLY_URL + '" target="_blank" rel="noopener">Open it in a new tab</a> to book your call.</div>';
+  }
+  var s = document.createElement('script');
+  s.src = 'https://assets.calendly.com/assets/external/widget.js';
+  s.async = true;
+  s.onload = function(){
+    if (!window.Calendly) return fallback();
+    Calendly.initInlineWidget({
+      url: url,
+      parentElement: holder,
+      utm: utm
+    });
+  };
+  s.onerror = fallback;
+  document.body.appendChild(s);
+
+  // As soon as Calendly reports a booking, send them to the confirmation page.
+  // (Works on any Calendly plan; no redirect setting needed inside Calendly.)
+  var redirected = false;
+  window.addEventListener('message', function(e){
+    if (redirected || e.origin !== 'https://calendly.com' || !e.data || e.data.event !== 'calendly.event_scheduled') return;
+    redirected = true;
+    if (!/^https?:\/\//.test(BM_CONFIRMATION_URL) && BM_CONFIRMATION_URL.charAt(0) !== '/'){
+      console.warn('[Beacon] BM_CONFIRMATION_URL is not set, staying on this page.'); return;
+    }
+    var sep = BM_CONFIRMATION_URL.indexOf('?') === -1 ? '?' : '&';
+    setTimeout(function(){
+      location.href = BM_CONFIRMATION_URL + sep + 'first_name=' + encodeURIComponent(first);
+    }, 600);
+  });
+})();
+</script>
+</body>
+</html>
