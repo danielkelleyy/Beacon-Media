@@ -301,10 +301,7 @@ var BM_CONFIG = {
   webhookUrl:   'GHL_INBOUND_WEBHOOK_URL',
   // Live URLs of the other two funnel pages.
   qualifiedUrl: 'CONFIRMATION_PAGE_URL',
-  resourcesUrl: 'RESOURCES_PAGE_URL',
-  // Send the contact details as soon as step 1 is done, so abandoned applications
-  // still land in GHL (sent with application_status = "partial").
-  sendPartial:  true
+  resourcesUrl: 'RESOURCES_PAGE_URL'
 };
 
 /* ======================================================================
@@ -317,29 +314,11 @@ var BM_CONFIG = {
    ====================================================================== */
 var BM_STEPS = [
   {
-    type: 'fields',
-    title: "Let's start with the basics.",
-    help: "Takes about 60 seconds.",
-    fields: [
-      { name: 'first_name', label: 'First name', autocomplete: 'given-name',  required: true },
-      { name: 'last_name',  label: 'Last name',  autocomplete: 'family-name', required: true },
-      { name: 'email',      label: 'Email',      autocomplete: 'email', inputType: 'email', required: true, full: true },
-      { name: 'phone',      label: 'Phone',      autocomplete: 'tel',   inputType: 'tel',   required: true, full: true }
-    ]
-  },
-  {
-    type: 'fields',
-    title: "Tell us about your business.",
-    fields: [
-      { name: 'company_name', label: 'Business name', autocomplete: 'organization', required: true, full: true },
-      { name: 'website', label: 'Website', autocomplete: 'url', inputType: 'url', placeholder: 'yourbusiness.com', required: true, full: true }
-    ]
-  },
-  {
     // Same options, word for word, as the Bottleneck Analysis on beaconmedia.online,
     // and sent under the same key (industry) so both forms fill the same GHL field.
     type: 'choice', name: 'industry',
     title: "What kind of service business do you run?",
+    help: "7 quick questions. Takes about 60 seconds.",
     options: [
       { label: 'Home services' },
       { label: 'Health, wellness or med spa' },
@@ -404,6 +383,17 @@ var BM_STEPS = [
       { label: '5x+' },
       { label: "We don't track it yet" }
     ]
+  },
+  {
+    type: 'fields',
+    title: "Last step: where should we reach you?",
+    help: "We'll use this to follow up about your application.",
+    fields: [
+      { name: 'first_name', label: 'First name', autocomplete: 'given-name',  required: true },
+      { name: 'last_name',  label: 'Last name',  autocomplete: 'family-name', required: true },
+      { name: 'email',      label: 'Email',      autocomplete: 'email', inputType: 'email', required: true, full: true },
+      { name: 'phone',      label: 'Phone',      autocomplete: 'tel',   inputType: 'tel',   required: true, full: true }
+    ]
   }
 ];
 
@@ -420,7 +410,6 @@ var BM_STEPS = [
   var progress = document.getElementById('bm-progress');
   var answers  = {};
   var current  = 0;
-  var partialSent = false;
   var submitting  = false;
   var KEYS = 'ABCDEFGHIJ';
 
@@ -548,10 +537,6 @@ var BM_STEPS = [
 
   function advance(){
     if (!collectAndValidate(current)) return;
-    if (current === 0 && BM_CONFIG.sendPartial && !partialSent){
-      partialSent = true;
-      send(buildPayload('partial'));
-    }
     if (current < BM_STEPS.length - 1){
       show(current + 1, true);
       var top = form.getBoundingClientRect().top;
@@ -583,13 +568,12 @@ var BM_STEPS = [
     return out;
   }
 
-  function buildPayload(status){
+  function buildPayload(){
     var p = {};
     for (var k in answers) p[k] = answers[k];
     p.phone = normalizePhone(answers.phone);
     p.full_name = [answers.first_name, answers.last_name].filter(Boolean).join(' ');
-    p.application_status = status;
-    if (status === 'complete') p.qualified = isQualified() ? 'yes' : 'no';
+    p.qualified = isQualified() ? 'yes' : 'no';
     p.funnel = 'VSL Funnel';
     p.source_page = location.href.split('?')[0];
     p.submitted_at = new Date().toISOString();
@@ -625,7 +609,7 @@ var BM_STEPS = [
     nextBtn.innerHTML = '<span class="spinner"></span> Submitting…';
     progress.style.width = '100%';
 
-    var payload = buildPayload('complete');
+    var payload = buildPayload();
     var dest = payload.qualified === 'yes' ? BM_CONFIG.qualifiedUrl : BM_CONFIG.resourcesUrl;
     var go = function(){
       if (!/^https?:\/\//.test(dest) && dest.charAt(0) !== '/'){
@@ -640,6 +624,12 @@ var BM_STEPS = [
   }
 
   form.addEventListener('submit', function(e){ e.preventDefault(); advance(); });
+  // Clear a field's error as soon as the person starts fixing it.
+  form.addEventListener('input', function(e){
+    if (!e.target.classList.contains('is-invalid')) return;
+    e.target.classList.remove('is-invalid');
+    if (!stepEls[current].querySelector('.is-invalid')) errorEl.textContent = '';
+  });
   backBtn.addEventListener('click', function(){ if (current > 0) show(current - 1, true); });
   form.addEventListener('keydown', function(e){
     var step = BM_STEPS[current];

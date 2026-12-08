@@ -11,7 +11,7 @@ A separate funnel from the dark-theme pages in `/pages`. White background, black
 ## How the flow works
 
 ```
-Landing page: watch VSL, then fill out the application (8 short screens)
+Landing page: watch VSL, then fill out the application (7 short screens, contact details last)
    │  on submit, the answers are POSTed to a GHL Inbound Webhook
    ├── every answer passes   → Confirmation page (?first_name=... adds a personal greeting)
    └── any answer disqualifies → Resources page
@@ -29,9 +29,7 @@ In a GHL funnel, create two steps. On each one, turn off the default header, foo
 2. Trigger: **Inbound Webhook**. Copy the webhook URL.
 3. Paste that URL into `BM_CONFIG.webhookUrl` in `landing.html` (step 4 below), then submit one test application so GHL can see sample data. Back in the trigger, click **Fetch Sample Requests** and select it.
 4. Add a **Create/Update Contact** action and map the fields (see the table below). Map custom fields for the qualification answers. Create them first under Settings → Custom Fields.
-5. Add an **If/Else** on `application_status`:
-   - `partial`: the person gave contact details but didn't finish. Tag `vsl-app-abandoned`, and optionally start a follow-up after a delay.
-   - `complete`: branch again on `qualified` (`yes` / `no`) and tag, notify, or add to a pipeline.
+5. Add an **If/Else** on `qualified` (`yes` / `no`) and tag, notify, or add to a pipeline.
 6. Publish the workflow.
 
 ### 3. Publish the Landing page
@@ -44,8 +42,7 @@ At the bottom of the file:
 var BM_CONFIG = {
   webhookUrl:   'GHL_INBOUND_WEBHOOK_URL',   // from step 2
   qualifiedUrl: 'CONFIRMATION_PAGE_URL',     // from step 1
-  resourcesUrl: 'RESOURCES_PAGE_URL',        // from step 1
-  sendPartial:  true                          // capture abandoned applications
+  resourcesUrl: 'RESOURCES_PAGE_URL'         // from step 1
 };
 ```
 
@@ -58,15 +55,13 @@ Also replace `WISTIA_MEDIA_ID` (2 places in the VSL embed) and every `[PLACEHOLD
 | `first_name`, `last_name`, `full_name` | Jane / Smith / Jane Smith |
 | `email` | jane@acme.com |
 | `phone` | +15551234567 (US numbers converted to E.164 format) |
-| `company_name`, `website` | Acme Co / acme.com |
 | `industry` | Home services (same key and options as the Bottleneck Analysis, so both fill `contact.industry`) |
 | `decision_maker` | Yes, I'm the owner |
 | `monthly_revenue_goal` | $50K – $100K / month (create a "Monthly Revenue Goal" custom field in GHL to map it to) |
 | `avg_client_value` | $3,000 – $10,000 |
 | `monthly_ad_spend` | $20K – $50K / month |
 | `best_campaign_roas` | 2x – 3x |
-| `application_status` | `partial` or `complete` |
-| `qualified` | `yes` / `no` (only on `complete`) |
+| `qualified` | `yes` / `no` |
 | `funnel`, `source_page`, `submitted_at` | for reporting |
 | `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `fbclid`, `gclid` | passed through from the ad URL when present |
 
@@ -84,5 +79,5 @@ Default rules: not running paid ads, or ad spend under $5K a month, sends the ap
 - One question per screen, a progress bar, Back button, and keyboard shortcuts (Enter, or A–E on choice questions)
 - Checks for a valid email and a 10-digit phone number
 - Honeypot spam trap
-- Abandoned-application capture (`sendPartial`)
+- Contact details are asked last, so nothing reaches GHL until the person finishes. Someone who quits halfway isn't captured; that's the tradeoff for a lower-friction start.
 - If GHL is slow, the redirect still happens after 4 seconds at most, so nobody gets stuck on a spinner
