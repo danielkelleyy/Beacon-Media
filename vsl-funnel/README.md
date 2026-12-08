@@ -61,7 +61,7 @@ Also replace `WISTIA_MEDIA_ID` (2 places in the VSL embed) and every `[PLACEHOLD
 | `company_name`, `website` | Acme Co / acme.com |
 | `industry` | Home services (same key and options as the Bottleneck Analysis, so both fill `contact.industry`) |
 | `decision_maker` | Yes, I'm the owner |
-| `revenue_goal_6mo` | $250K – $500K (same key and options as the Bottleneck Analysis; map to `contact.6month_revenue_goal`) |
+| `monthly_revenue_goal` | $50K – $100K / month (create a "Monthly Revenue Goal" custom field in GHL to map it to) |
 | `avg_client_value` | $3,000 – $10,000 |
 | `monthly_ad_spend` | $20K – $50K / month |
 | `best_campaign_roas` | 2x – 3x |
