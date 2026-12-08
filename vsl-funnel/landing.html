@@ -16,7 +16,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Beacon Media | Watch the Video &amp; Apply</title>
-<meta name="description" content="We'll beat your best-performing ad campaign's ROAS in 30 days or your money back. See how Cognitive Sequencing helps established online businesses scale profitably.">
+<meta name="description" content="We'll beat your best-performing ad campaign's ROAS in 30 days or your money back. See how Cognitive Sequencing helps established service-based businesses scale profitably.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -236,9 +236,9 @@
 <main>
   <section class="hero">
     <div class="container hero-inner">
-      <p class="eyebrow">For Established Online Businesses Already Running Paid Ads</p>
+      <p class="eyebrow">For Established Service Businesses Already Running Paid Ads</p>
       <h1 class="headline">We'll <span class="accent">Beat Your Best-Performing Ad Campaign's ROAS</span> in 30 Days, or You Get <span class="accent">Your Money Back</span></h1>
-      <p class="subheadline">Watch the video to see how Cognitive Sequencing helps established online businesses acquire more customers and scale profitably, without relying on marketing tactics that have an expiration date. Then <strong>apply below to see if you qualify</strong>.</p>
+      <p class="subheadline">Watch the video to see how Cognitive Sequencing helps established service&#8209;based businesses acquire more customers and scale profitably, without relying on marketing tactics that have an expiration date. Then <strong>apply below to see if you qualify</strong>.</p>
 
       <p class="step-label"><span class="accent">STEP 1:</span> Watch The Video Below</p>
       <div class="video-wrap">
@@ -336,14 +336,17 @@ var BM_STEPS = [
     ]
   },
   {
-    type: 'choice', name: 'business_type',
-    title: "What kind of online business do you run?",
+    // Same options, word for word, as the Bottleneck Analysis on beaconmedia.online,
+    // and sent under the same key (industry) so both forms fill the same GHL field.
+    type: 'choice', name: 'industry',
+    title: "What kind of service business do you run?",
     options: [
-      { label: 'E-commerce / DTC brand' },
-      { label: 'Coaching, courses or info products' },
-      { label: 'SaaS / software' },
-      { label: 'Online service or agency' },
-      { label: 'Other' }
+      { label: 'Home services' },
+      { label: 'Health, wellness or med spa' },
+      { label: 'Legal, financial or professional services' },
+      { label: 'Coaching or consulting' },
+      { label: 'Agency or B2B services' },
+      { label: 'Something else' }
     ]
   },
   {

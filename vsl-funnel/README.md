@@ -59,7 +59,7 @@ Also replace `WISTIA_MEDIA_ID` (2 places in the VSL embed) and every `[PLACEHOLD
 | `email` | jane@acme.com |
 | `phone` | +15551234567 (US numbers converted to E.164 format) |
 | `company_name`, `website` | Acme Co / acme.com |
-| `business_type` | E-commerce / DTC brand |
+| `industry` | Home services (same key and options as the Bottleneck Analysis, so both fill `contact.industry`) |
 | `monthly_revenue` | $100K – $500K / month |
 | `monthly_ad_spend` | $20K – $50K / month |
 | `main_ad_platform` | Meta (Facebook / Instagram) |
