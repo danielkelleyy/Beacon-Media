@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+  BEACON MEDIA — VSL FUNNEL · CONFIRMATION PAGE (qualified applicants)
+  The landing-page form sends qualified applicants here, adding ?first_name=...
+  Paste this whole file into a GHL Funnel page's Custom Code (HTML) element.
+
+  QUICK-SWAP CONFIG:
+    1) WISTIA_MEDIA_ID — confirmation video (2 places, same embed block).
+    2) CALENDAR SLOT — optional: paste a GHL calendar embed in the marked slot.
+    3) TRACKING — fire your Lead / CompleteRegistration event in the marked slot.
+    4) [PLACEHOLDER: ...] — replace bracketed copy.
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Beacon Media — You're Approved</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://fast.wistia.com/assets/external/E-v1.js" async></script>
+
+<!-- ========= TRACKING: fire your Lead / CompleteRegistration conversion event here ========= -->
+<!-- ========================================================================================== -->
+
+<style>
+  :root{
+    --color-bg:#ffffff;
+    --color-surface-soft:#f6f8f7;
+    --color-border:#e5e7eb;
+    --color-text:#0b0c0d;
+    --color-text-muted:#4b5563;
+    --color-accent:#059669;
+    --color-accent-strong:#047857;
+    --color-brand:#34d399;
+    --color-brand-tint:rgba(52,211,153,.14);
+    --font-heading:'Inter', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --radius-md:16px;
+    --radius-lg:24px;
+    --shadow-md:0 24px 48px -24px rgba(11,12,13,.25);
+    --container-w:1120px;
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  body{ margin:0; overflow-x:hidden; }
+  .bm-root{
+    width:100vw; margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw);
+    min-height:100vh; display:flex; flex-direction:column;
+    background:
+      radial-gradient(ellipse 900px 460px at 50% -12%, rgba(52,211,153,.16), transparent 62%),
+      var(--color-bg) !important;
+    color:var(--color-text) !important;
+    font-family:var(--font-body); line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  .bm-root main{ flex:1; }
+  .container{ width:100%; max-width:var(--container-w); margin:0 auto; padding:0 24px; }
+  h1,h2,h3{ font-family:var(--font-heading); margin:0; color:var(--color-text); }
+  .accent{ color:var(--color-accent); }
+
+  .logo-bar{ display:flex; justify-content:center; padding:22px 24px 0; }
+  .logo{ display:inline-flex; }
+  .logo img{ height:22px; width:auto; display:block; filter:invert(1); }
+
+  .status{ padding:36px 0 96px; }
+  .status-card{ max-width:840px; margin:0 auto; text-align:center; }
+  .status-icon{
+    width:64px; height:64px; margin:0 auto 24px; border-radius:50%;
+    background:var(--color-brand-tint); display:flex; align-items:center; justify-content:center;
+  }
+  .status-icon svg{ width:28px; height:28px; }
+  .eyebrow{
+    font-family:var(--font-heading); font-weight:700; font-size:13px;
+    letter-spacing:.12em; text-transform:uppercase; color:var(--color-accent-strong); margin:0 0 16px;
+  }
+  .eyebrow::before{ content:"• "; display:inline-block; animation:eyebrow-pulse 1.6s ease-in-out infinite; }
+  @keyframes eyebrow-pulse{ 0%,100%{opacity:1;} 50%{opacity:.25;} }
+  .headline{ font-size:clamp(26px, 4vw, 40px); font-weight:800; line-height:1.2; letter-spacing:-.015em; }
+  .subheadline{ margin:18px auto 0; max-width:680px; font-size:clamp(16px, 2vw, 18px); color:var(--color-text-muted); }
+
+  .video-wrap{
+    margin:32px auto 0; max-width:720px; border-radius:var(--radius-lg); overflow:hidden;
+    background:#0b0c0d; box-shadow:var(--shadow-md); border:1px solid var(--color-border);
+  }
+
+  .next-steps{ max-width:720px; margin:40px auto 0; text-align:left; display:grid; gap:12px; }
+  .next-step{
+    display:flex; gap:16px; align-items:flex-start;
+    padding:18px 20px; border:1px solid var(--color-border); border-radius:var(--radius-md); background:#fff;
+  }
+  .next-step .num{
+    flex:0 0 auto; width:32px; height:32px; border-radius:50%;
+    background:var(--color-text); color:#fff; font-weight:800; font-size:14px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .next-step h3{ font-size:16px; font-weight:800; }
+  .next-step p{ margin:4px 0 0; font-size:15px; color:var(--color-text-muted); }
+
+  .fine-print{ margin-top:24px; font-size:13px; color:var(--color-text-muted); }
+
+  .site-footer{ border-top:1px solid var(--color-border); padding:28px 0; }
+  .legal{ color:var(--color-text-muted); font-size:13px; margin:0; text-align:center; }
+</style>
+</head>
+<body>
+<div class="bm-root">
+
+<div class="logo-bar">
+  <a class="logo" href="#" aria-label="Beacon Media">
+    <img src="https://raw.githubusercontent.com/danielkelleyy/Beacon-Media/claude/beacon-media-landing-pages-6hlgac/assets/logo.png" alt="Beacon Media">
+  </a>
+</div>
+
+<main>
+  <section class="status">
+    <div class="container status-card">
+      <div class="status-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <p class="eyebrow">Application Approved</p>
+      <h1 class="headline"><span id="bm-greet">Congrats</span>, you <span class="accent">qualify</span>. <span class="accent">Watch this short video</span> before our call.</h1>
+      <p class="subheadline">[PLACEHOLDER: One sentence on what happens next, e.g. "Our team will reach out within 24 hours to lock in your strategy call."]</p>
+
+      <div class="video-wrap">
+        <div class="wistia_responsive_padding" style="padding:56.25% 0 0 0;position:relative;">
+          <div class="wistia_responsive_wrapper" style="height:100%;left:0;position:absolute;top:0;width:100%;">
+            <div class="wistia_embed wistia_async_WISTIA_MEDIA_ID seo=true videoFoam=true" style="height:100%;position:relative;width:100%">
+              <div class="wistia_swatch" style="height:100%;left:0;opacity:0;overflow:hidden;position:absolute;top:0;transition:opacity 200ms;width:100%;">
+                <img src="https://fast.wistia.com/embed/medias/WISTIA_MEDIA_ID/swatch" style="filter:blur(5px);height:100%;object-fit:contain;width:100%;" alt="" aria-hidden="true" onload="this.parentNode.style.opacity=1;" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========= CALENDAR SLOT (optional): paste your GHL calendar embed code here ========= -->
+      <!-- ===================================================================================== -->
+
+      <div class="next-steps">
+        <div class="next-step">
+          <span class="num">1</span>
+          <div><h3>[PLACEHOLDER: Watch the video above]</h3><p>[PLACEHOLDER: Why it matters before the call.]</p></div>
+        </div>
+        <div class="next-step">
+          <span class="num">2</span>
+          <div><h3>[PLACEHOLDER: Check your email &amp; texts]</h3><p>[PLACEHOLDER: What they'll receive and from whom.]</p></div>
+        </div>
+        <div class="next-step">
+          <span class="num">3</span>
+          <div><h3>[PLACEHOLDER: Show up ready]</h3><p>[PLACEHOLDER: What to have on hand for the call.]</p></div>
+        </div>
+      </div>
+
+      <p class="fine-print">Can't find our email? Check your spam or promotions folder.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="legal">&copy; <span id="year"></span> Beacon Media. All rights reserved.</p>
+  </div>
+</footer>
+
+</div>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  // Personalize with the first name the landing-page form passes along.
+  (function(){
+    var n = new URLSearchParams(location.search).get('first_name');
+    if (n){ n = n.trim().slice(0, 40); document.getElementById('bm-greet').textContent = n.charAt(0).toUpperCase() + n.slice(1); }
+  })();
+</script>
+</body>
+</html>
