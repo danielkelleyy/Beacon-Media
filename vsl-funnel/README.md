@@ -73,7 +73,7 @@ Everything lives in `BM_STEPS` in `landing.html`. Each object is one screen. To 
 { label: 'Under $500K', disqualify: true },
 ```
 
-Default rules: not running paid ads, or ad spend under $5K a month, sends the applicant to the Resources page. If you add a question, add a matching custom field in GHL. The `name` value is the key GHL receives.
+Default rule: only someone not running paid ads at all sends the applicant to the Resources page. If you add a question, add a matching custom field in GHL. The `name` value is the key GHL receives.
 
 ## Built in
 - One question per screen, a progress bar, Back button, and keyboard shortcuts (Enter, or A–E on choice questions)
