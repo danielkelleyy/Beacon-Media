@@ -183,9 +183,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   document.body.appendChild(s);
 
   // As soon as Calendly reports a booking, send them to the confirmation page.
-  // Works on any Calendly plan. If Calendly's own redirect is turned on (it carries
-  // the booked time for the add-to-calendar buttons), it gets there first and this
-  // fallback never fires.
+  // (Works on any Calendly plan; no redirect setting needed inside Calendly.)
   var redirected = false;
   window.addEventListener('message', function(e){
     if (redirected || e.origin !== 'https://calendly.com' || !e.data || e.data.event !== 'calendly.event_scheduled') return;
@@ -196,7 +194,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     var sep = BM_CONFIRMATION_URL.indexOf('?') === -1 ? '?' : '&';
     setTimeout(function(){
       location.href = BM_CONFIRMATION_URL + sep + 'first_name=' + encodeURIComponent(first);
-    }, 2500);
+    }, 600);
   });
 })();
 </script>

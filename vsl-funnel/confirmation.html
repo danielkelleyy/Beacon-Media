@@ -83,19 +83,6 @@
   }
 
 
-  .cal-add{ max-width:720px; margin:32px auto 0; padding:24px; border:1px solid var(--color-border); border-radius:var(--radius-lg); background:#fff; }
-  .cal-add[hidden]{ display:none; }
-  .cal-add-title{ margin:0; font-weight:800; font-size:17px; }
-  .cal-add-when{ margin:4px 0 0; color:var(--color-text-muted); font-size:15px; }
-  .cal-add-btns{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:16px; }
-  .cal-btn{
-    display:inline-flex; align-items:center; justify-content:center;
-    padding:11px 18px; border-radius:999px; border:1.5px solid var(--color-text);
-    font-weight:700; font-size:14px; color:var(--color-text); text-decoration:none;
-    transition:background .15s ease, color .15s ease;
-  }
-  .cal-btn:hover{ background:var(--color-text); color:#fff; }
-  .cal-add-note{ margin:12px 0 0; font-size:12px; color:var(--color-text-muted); }
   .fine-print{ margin-top:24px; font-size:13px; color:var(--color-text-muted); }
 
   .site-footer{ border-top:1px solid var(--color-border); padding:28px 0; }
@@ -134,21 +121,7 @@
         </div>
       </div>
 
-      <!-- Add to calendar. Buttons appear only when Calendly passes the booked time
-           (see README: "Add-to-calendar buttons"). Otherwise the fallback text shows. -->
-      <div class="cal-add" id="bm-cal-add" hidden>
-        <p class="cal-add-title">Add the call to your calendar</p>
-        <p class="cal-add-when" id="bm-cal-when"></p>
-        <div class="cal-add-btns">
-          <a class="cal-btn" id="bm-cal-google" target="_blank" rel="noopener">Google Calendar</a>
-          <a class="cal-btn" id="bm-cal-ics" download="beacon-strategy-call.ics">Apple Calendar</a>
-          <a class="cal-btn" id="bm-cal-outlook" target="_blank" rel="noopener">Outlook.com</a>
-          <a class="cal-btn" id="bm-cal-o365" target="_blank" rel="noopener">Office 365</a>
-        </div>
-        <p class="cal-add-note">Using Outlook on desktop? The Apple Calendar file works there too.</p>
-      </div>
-
-      <p class="fine-print" id="bm-cal-fallback">Your calendar invite is on its way from Calendly. Open it and click <b>Yes</b> to add the call to your calendar. Can't find it? Check your spam or promotions folder.</p>
+      <p class="fine-print">Your calendar invite is on its way from Calendly. Can't find it? Check your spam or promotions folder.</p>
     </div>
   </section>
 </main>
@@ -163,50 +136,6 @@
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 
-/* Add-to-calendar buttons. Calendly adds event_start_time / event_end_time to this
-   page's URL when its "Pass event details" redirect setting is on. Without them,
-   the buttons stay hidden and the "accept your emailed invite" line shows instead. */
-(function(){
-  var q = new URLSearchParams(location.search);
-  var start = new Date(q.get('event_start_time') || '');
-  var end   = new Date(q.get('event_end_time') || '');
-  if (isNaN(start) || isNaN(end) || end <= start) return;
-
-  var title   = q.get('event_type_name') || 'Strategy Call with Beacon Media';
-  var details = 'Your strategy call with Beacon Media. The join link is in your Calendly confirmation email.';
-  var utc = function(d){ return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }; // 20261210T140000Z
-  var enc = encodeURIComponent;
-
-  document.getElementById('bm-cal-google').href =
-    'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + enc(title) +
-    '&dates=' + utc(start) + '/' + utc(end) + '&details=' + enc(details);
-
-  var outlook = function(host){
-    return 'https://' + host + '/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent' +
-      '&subject=' + enc(title) + '&startdt=' + enc(start.toISOString()) + '&enddt=' + enc(end.toISOString()) + '&body=' + enc(details);
-  };
-  document.getElementById('bm-cal-outlook').href = outlook('outlook.live.com');
-  document.getElementById('bm-cal-o365').href = outlook('outlook.office.com');
-
-  var esc = function(t){ return t.replace(/\\/g, '\\\\').replace(/[,;]/g, '\\$&').replace(/\n/g, '\\n'); };
-  var ics = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Beacon Media//Strategy Call//EN', 'METHOD:PUBLISH',
-    'BEGIN:VEVENT',
-    'UID:' + (q.get('invitee_uuid') || utc(start)) + '@beaconmedia.online',
-    'DTSTAMP:' + utc(new Date()),
-    'DTSTART:' + utc(start), 'DTEND:' + utc(end),
-    'SUMMARY:' + esc(title), 'DESCRIPTION:' + esc(details),
-    'BEGIN:VALARM', 'TRIGGER:-PT15M', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(title), 'END:VALARM',
-    'END:VEVENT', 'END:VCALENDAR'
-  ].join('\r\n');
-  document.getElementById('bm-cal-ics').href = 'data:text/calendar;charset=utf-8,' + enc(ics);
-
-  document.getElementById('bm-cal-when').textContent = start.toLocaleString(undefined, {
-    weekday:'long', month:'long', day:'numeric', hour:'numeric', minute:'2-digit', timeZoneName:'short'
-  });
-  document.getElementById('bm-cal-add').hidden = false;
-  document.getElementById('bm-cal-fallback').innerHTML = "Your calendar invite is also on its way from Calendly. Can't find it? Check your spam or promotions folder.";
-})();
 </script>
 </body>
 </html>
