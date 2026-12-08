@@ -81,6 +81,14 @@ main,.foot,.dev{position:relative;z-index:1}
 .ph .t{position:relative;font:700 clamp(14px,1.8vw,17px)/1.3 var(--display);max-width:34ch;margin:0 auto}
 .ph .tag{position:relative;margin-top:12px}
 .vtop{position:absolute;left:16px;top:14px;right:16px;display:flex;gap:10px;align-items:center;font:600 13px/1.2 var(--text);text-align:left;z-index:1}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 28%,transparent 62%,rgba(0,0,0,.7))}
+.thumb .vtop,.thumb .vbot,.thumb .play{z-index:2}
+.thumb .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:48px;border-radius:12px;background:var(--red);display:grid;place-items:center;box-shadow:0 0 40px rgba(239,68,68,.6)}
+.thumb .play::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.vbot{position:absolute;left:16px;right:16px;bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.vbot .tag{background:rgba(10,10,10,.75)}
+.vbot b{font:700 13px var(--text);background:rgba(0,0,0,.7);padding:4px 8px;border-radius:4px}
 .vtop span{width:28px;height:28px;border-radius:50%;background:#2a2a2a;flex:none;display:grid;place-items:center;font:800 11px var(--display)}
 
 /* application block */
@@ -158,6 +166,7 @@ textarea.in{resize:vertical;min-height:96px}
 .steps .on{color:#fff}
 .bookgrid{text-align:left;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;margin-top:44px;align-items:start}
 .host{padding:22px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.headshot img{width:100%;height:100%;object-fit:cover}
 .headshot{aspect-ratio:4/5;border-radius:6px;overflow:hidden;position:relative;background:#0d0d0d}
 .host h3{font:800 20px/1.2 var(--display);margin:18px 0 4px}
 .host ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px;color:var(--mute);font-size:14.5px}
@@ -314,15 +323,16 @@ const CONFIG = {
     }
   },
 
-  /* Case studies. Fill `embed` with a YouTube/Vimeo/Wistia embed URL (e.g. https://www.youtube.com/embed/VIDEO_ID).
+  /* Case studies: the six video testimonials on Brandon's current site. `thumb` is cropped from a screenshot of that page.
+     Fill `embed` with a YouTube/Vimeo/Wistia embed URL (e.g. https://www.youtube.com/embed/VIDEO_ID).
      `verified:false` shows a placeholder badge. Do not publish an outcome until it is verified with Brandon. */
   caseStudies: [
-    { name: "Chris Weidman", role: "Former UFC Middleweight Champion", headline: "*Chris Weidman*, former UFC Middleweight Champion.", desc: "Pull the outcome line from Chris's own words in his testimonial video.", embed: "", verified: false },
-    { name: "Sean Brady", role: "UFC welterweight", headline: "*Sean Brady*, UFC welterweight.", desc: "Needs Brandon's case notes plus Sean's public testimonial before we write the outcome.", embed: "", verified: false },
-    { name: "Shane Mosley Jr.", role: "Professional boxer", headline: "*Shane Mosley Jr.*, professional boxer.", desc: "Waiting on Shane's testimonial clip and a result we can verify.", embed: "", verified: false },
-    { name: "AJ Vaynerchuk", role: "Co-founder, VaynerMedia", headline: "*AJ Vaynerchuk*, co-founder of VaynerMedia.", desc: "Business-side proof. Use AJ's words once the video is in.", embed: "", verified: false },
-    { name: "Cam Speck", role: "Featured client", headline: "*Cam Speck*.", desc: "Confirm Cam's role first, then the outcome.", embed: "", verified: false },
-    { name: "Executive client", role: "Founder or executive", headline: "An *executive or founder* case study.", desc: "Executives and founders should see someone like them here. Pick a client who will go on record.", embed: "", verified: false }
+    { name: "Sean Brady", role: "UFC welterweight", headline: "*Sean Brady*, UFC welterweight.", desc: "Needs Brandon's case notes plus Sean's testimonial before we write the outcome.", thumb: "assets/thumb-sean-brady.jpg", length: "1:24", embed: "", verified: false },
+    { name: "Adam Cole", role: "Principal at HIG Capital", headline: "*Adam Cole*, principal at HIG Capital.", desc: "The longest testimonial at 7:11. Pull the outcome line from Adam's own words.", thumb: "assets/thumb-adam-cole.jpg", length: "7:11", embed: "", verified: false },
+    { name: "AJ Vaynerchuk", role: "CEO, VaynerSports", headline: "*AJ Vaynerchuk*, CEO of VaynerSports.", desc: "Business-side proof. Use AJ's words once the video is in.", thumb: "assets/thumb-aj-vaynerchuk.jpg", length: "1:22", embed: "", verified: false },
+    { name: "Shane Bieber", role: "MLB pitcher and Cy Young Award winner", headline: "*Shane Bieber*, MLB pitcher and Cy Young Award winner.", desc: "Waiting on the testimonial clip and a result we can verify.", thumb: "assets/thumb-shane-bieber.jpg", length: "2:48", embed: "", verified: false },
+    { name: "Jon Troutman", role: "Vice President, VeeFriends", headline: "*Jon Troutman*, vice president at VeeFriends.", desc: "Executive proof. Outcome line to come from Jon's testimonial.", thumb: "assets/thumb-jon-troutman.jpg", length: "3:58", embed: "", verified: false },
+    { name: "Mike McCartney", role: "NFL agent", headline: "*Mike McCartney*, NFL agent.", desc: "Confirm what Mike worked on with Brandon, then write the outcome.", thumb: "assets/thumb-mike-mccartney.jpg", length: "4:43", embed: "", verified: false }
   ],
 
   /* Application. type: "choice" | "text" | "contact". Each choice option has a value and a provisional score.
@@ -378,13 +388,13 @@ const CONFIG = {
     slots: ["10:00", "11:30", "13:00", "14:30", "16:00"],
     daysAhead: 21,
     embedUrl: "",          /* paste Calendly / GHL calendar embed URL here to replace the demo calendar */
-    headshot: "",          /* paste an approved headshot URL */
+    headshot: "assets/brandon-headshot.jpg",  /* from Brandon's current contact page */
     points: ["Where your performance stands today, and where you want it", "Whether private coaching is the right next step, and what it would look like if it is"]
   },
 
   confirmation: {
     welcomeVideo: { title: "A short welcome from Brandon before your call", embed: "" },
-    testimonials: [0, 3],  /* indexes into caseStudies */
+    testimonials: [0, 2],  /* indexes into caseStudies */
     /* Call structure is a draft: confirm with Brandon's team before launch. */
     expect: [
       { t: "First", h: "Your situation and the pattern under it", p: "You'll talk through what you've already tried and what's at stake this season. From there, the conversation narrows to the conditioned response most likely behind the gap." },
@@ -438,6 +448,7 @@ window.claude?.hot?.snapshot?.(() => ({ S }));
 const brand = () => `<a class="brand" href="#home" aria-label="${esc(CONFIG.brand.name)} home"><b>BRANDON EPSTEIN</b><i></i></a>`;
 const video = (v, label) => {
   if (v.embed) return `<div class="vid"><iframe src="${esc(v.embed)}" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+  if (v.thumb) return `<div class="vid thumb" role="img" aria-label="Video thumbnail: ${esc(v.title)}"><img src="${esc(v.thumb)}" alt="" loading="lazy"><div class="vtop"><span>BE</span>${esc(v.title)}</div><div class="play"></div><div class="vbot"><span class="tag">Thumbnail from current site · add embed URL in CONFIG</span>${v.length ? `<b>${esc(v.length)}</b>` : ""}</div></div>`;
   return `<div class="vid" role="img" aria-label="Video placeholder: ${esc(v.title)}"><div class="vtop"><span>BE</span>${esc(v.title)}</div><div class="ph"><div><div class="play"></div><div class="t">${esc(label || "Video")}</div><span class="tag">Placeholder · add embed URL in CONFIG</span></div></div></div>`;
 };
 const applyBtn = (text = "Apply now") => `<div class="cta"><button class="btn" data-apply>${esc(text)}</button><span class="small">${esc(CONFIG.landing.appMicro)}</span></div>`;
@@ -568,7 +579,7 @@ P.home = () => {
 <hr class="rule">
 <section class="sec"><div class="wrap">
   ${CONFIG.caseStudies.map(c => `<article class="case">
-    ${video({ title: c.name + (c.role ? " · " + c.role : ""), embed: c.embed }, c.name + " case study video")}
+    ${video({ title: c.name + (c.role ? " · " + c.role : ""), embed: c.embed, thumb: c.thumb, length: c.length }, c.name + " case study video")}
     <h3 class="h3">${hl(c.headline)}</h3>
     ${c.desc ? `<p class="d">${esc(c.desc)}</p>` : ""}
     ${c.verified ? "" : `<span class="tag">Placeholder · outcome not yet verified</span>`}
@@ -662,7 +673,7 @@ P.confirmed = () => {
 <hr class="rule">
 <section class="sec"><div class="wrap center">
   <h2 class="h2" style="margin-bottom:48px">Hear from <span class="hl">past clients</span> first</h2>
-  ${C.testimonials.map(i => CONFIG.caseStudies[i]).filter(Boolean).map(c => `<article class="case">${video({ title: c.name + " · " + c.role, embed: c.embed }, c.name + " testimonial")}<h3 class="h3">${hl(c.headline)}</h3>${c.verified ? "" : `<span class="tag">Placeholder · outcome not yet verified</span>`}</article>`).join("")}
+  ${C.testimonials.map(i => CONFIG.caseStudies[i]).filter(Boolean).map(c => `<article class="case">${video({ title: c.name + " · " + c.role, embed: c.embed, thumb: c.thumb, length: c.length }, c.name + " testimonial")}<h3 class="h3">${hl(c.headline)}</h3>${c.verified ? "" : `<span class="tag">Placeholder · outcome not yet verified</span>`}</article>`).join("")}
 </div></section>
 <hr class="rule">
 <section class="sec"><div class="wrap center"><div class="narrow">
