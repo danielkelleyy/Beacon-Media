@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+  BRUCE MUZIK / LOVE AT FIRST FIGHT — MASTERCLASS LANDING PAGE
+  Paste this whole file into a GHL Funnel page's Custom Code (HTML) element,
+  with the page's default header/footer/theme disabled.
+  See clients/bruce-muzik/README.md for the full funnel setup.
+
+  QUICK-SWAP CONFIG (search for these to update):
+    1) EVENT_DATETIME (bottom <script>): ISO date/time of the masterclass. Drives the countdown.
+    2) [EVENT_DATE_TEXT]: human-readable date shown in copy (several places).
+    3) GHL FORM EMBED: paste the GHL registration form embed inside the modal.
+       Set that form's redirect to the VIP page URL.
+    4) BRUCE_HEADSHOT_URL / LOGO: swap in hosted image URLs (GHL Media Library).
+    5) TRACKING PIXELS: paste Meta/Google tags in the marked slot below.
+    6) [PLACEHOLDER: ...]: replace every bracketed placeholder before going live.
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Masterclass: From Conflict To Connection | Love At First Fight</title>
+<meta name="description" content="Free masterclass with relationship repair expert Bruce Muzik: how to quickly end conflict in your relationship, even if your partner blames you (or thinks nothing's wrong).">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Open+Sans:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+
+<!-- ================= TRACKING PIXELS: paste Meta Pixel / Google Ads / GTM here ================= -->
+<!-- ================================================================================================ -->
+
+<style>
+  :root{
+    --teal:#2596b4;
+    --teal-dark:#1d7a93;
+    --teal-ink:#135468;
+    --teal-tint:#e8f4f8;
+    --teal-line:#bfe0ea;
+    --yellow:#f9c623;
+    --yellow-dark:#e6b10c;
+    --charcoal:#2b2b2b;
+    --ink:#141414;
+    --text:#2f3437;
+    --muted:#66707a;
+    --surface:#ffffff;
+    --surface-alt:#f6f8fa;
+    --line:#e4e8ec;
+    --star:#f5b301;
+    --font-head:'Open Sans', system-ui, sans-serif;
+    --font-ui:'Open Sans', system-ui, sans-serif;
+    --font-body:'Lora', Georgia, serif;
+    --radius-sm:10px;
+    --radius-md:16px;
+    --radius-lg:22px;
+    --shadow:0 18px 40px -22px rgba(19,84,104,.35), 0 2px 6px rgba(0,0,0,.04);
+    --container:1080px;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:var(--font-body); color:var(--text); background:var(--surface); line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; }
+  .container{ width:100%; max-width:var(--container); margin:0 auto; padding:0 22px; }
+  .narrow{ max-width:820px; }
+
+  /* Header */
+  .topbar{ background:var(--charcoal); }
+  .topbar .container{ display:flex; justify-content:center; align-items:center; height:64px; }
+  .logo{ display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:#fff; }
+  .logo svg{ width:30px; height:30px; flex:none; }
+  .logo-word{ display:flex; flex-direction:column; line-height:1; }
+  .logo-word b{ font-family:Georgia, serif; font-weight:400; font-size:21px; letter-spacing:.02em; }
+  .logo-word b sup{ font-size:10px; letter-spacing:.04em; vertical-align:9px; margin:0 3px; }
+  .logo-word i{ font-family:var(--font-ui); font-style:normal; font-stretch:75%; font-size:11px; letter-spacing:.14em; color:var(--yellow); margin-top:4px; padding-left:44px; }
+
+  /* Shared type */
+  .pill{ display:inline-flex; align-items:center; gap:8px; font-family:var(--font-ui); font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--teal-ink); background:var(--teal-tint); border:1px solid var(--teal-line); padding:7px 14px; border-radius:999px; }
+  .pill .dot{ width:7px; height:7px; border-radius:50%; background:var(--teal); }
+  h1,h2,h3{ font-family:var(--font-head); font-stretch:75%; color:var(--ink); line-height:1.05; letter-spacing:-.005em; }
+  h1{ font-size:clamp(40px,6.4vw,74px); font-weight:800; }
+  h2{ font-size:clamp(32px,4.4vw,48px); font-weight:800; }
+  h3{ font-size:24px; font-weight:700; line-height:1.15; }
+  .hl{ color:var(--teal); }
+  .ul{ text-decoration:underline; text-decoration-thickness:.08em; text-underline-offset:.12em; }
+  .mark{ background:linear-gradient(transparent 58%, rgba(249,198,35,.55) 58%); padding:0 .08em; }
+  .section{ padding:84px 0; }
+  .section--alt{ background:var(--surface-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .section-head{ text-align:center; margin-bottom:44px; }
+  .section-head .pill{ margin-bottom:16px; }
+  .section-head p{ max-width:620px; margin:14px auto 0; color:var(--muted); font-size:18px; }
+
+  /* Buttons */
+  .btn{ display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; font-family:var(--font-ui); font-weight:800; font-size:19px; letter-spacing:.04em; text-transform:uppercase; color:var(--ink); background:var(--yellow); border:0; border-radius:12px; padding:18px 40px; cursor:pointer; text-decoration:none; box-shadow:0 10px 24px -10px rgba(230,177,12,.8), inset 0 -3px 0 rgba(0,0,0,.12); transition:transform .15s, background .15s; }
+  .btn:hover{ background:var(--yellow-dark); transform:translateY(-1px); }
+  .btn small{ font-size:12px; font-weight:600; letter-spacing:.02em; text-transform:none; opacity:.75; }
+  .btn-note{ font-family:var(--font-ui); font-size:13px; color:var(--muted); margin-top:12px; }
+
+  /* Hero */
+  .hero{ position:relative; text-align:center; padding:56px 0 72px; background:
+      radial-gradient(900px 420px at 50% -10%, rgba(37,150,180,.16), transparent 70%),
+      linear-gradient(180deg, #f3f9fb 0%, #fff 70%); }
+  .hero .pill{ margin-bottom:22px; }
+  .hero h1{ max-width:900px; margin:0 auto; }
+  .hero .sub{ font-family:var(--font-body); font-size:clamp(22px,3vw,34px); color:var(--ink); margin:14px auto 0; max-width:860px; line-height:1.3; }
+  .hero .lede{ font-size:18px; color:var(--muted); max-width:620px; margin:18px auto 0; }
+  .countdown-label{ font-family:var(--font-ui); font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin:32px 0 12px; }
+  .countdown{ display:flex; justify-content:center; gap:10px; }
+  .cd-box{ width:78px; background:var(--charcoal); color:#fff; border-radius:12px; padding:12px 0 9px; box-shadow:0 10px 20px -12px rgba(0,0,0,.6); }
+  .cd-box b{ display:block; font-family:var(--font-head); font-stretch:75%; font-size:36px; line-height:1; font-weight:800; }
+  .cd-box span{ font-family:var(--font-ui); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:#b9c2c9; }
+  .hero .btn{ margin-top:28px; }
+  .trust{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px 14px; margin-top:28px; font-family:var(--font-ui); font-size:14px; color:var(--muted); }
+  .stars{ color:var(--star); letter-spacing:2px; font-size:16px; }
+  .chip{ font-family:var(--font-ui); font-size:13px; font-weight:600; color:var(--teal-ink); background:#fff; border:1px solid var(--teal-line); padding:6px 12px; border-radius:999px; }
+  .press{ margin-top:34px; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:14px 34px; }
+  .press-label{ width:100%; font-family:var(--font-ui); font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#9aa3ab; }
+  .press span.logo-txt{ font-family:var(--font-ui); font-weight:800; font-size:22px; color:#a7afb6; letter-spacing:.02em; }
+  .press .bbc{ display:inline-flex; gap:3px; } .press .bbc i{ font-style:normal; background:#a7afb6; color:#fff; width:24px; height:24px; display:grid; place-items:center; font-size:15px; }
+  .press .ft{ font-family:Georgia, serif !important; font-weight:400 !important; font-size:16px !important; line-height:1; text-align:center; }
+
+  /* Learn cards */
+  .cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .card{ background:#fff; border:1px solid var(--line); border-radius:var(--radius-md); padding:26px; box-shadow:var(--shadow); }
+  .num{ display:inline-grid; place-items:center; width:38px; height:38px; border-radius:50%; background:var(--teal); color:#fff; font-family:var(--font-ui); font-weight:800; font-size:16px; margin-bottom:16px; }
+  .card h3{ margin-bottom:10px; }
+  .card p{ color:var(--muted); font-size:16px; }
+  .card--wide{ grid-column:1 / -1; display:grid; grid-template-columns:1.1fr 1fr; gap:28px; align-items:center; background:linear-gradient(135deg, var(--teal-ink), var(--teal)); color:#e8f4f8; border:0; }
+  .card--wide h3{ color:#fff; font-size:30px; }
+  .card--wide p{ color:#d3ebf2; }
+  .card--wide .num{ background:var(--yellow); color:var(--ink); }
+  .skills{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .skills li{ list-style:none; font-family:var(--font-ui); font-size:14px; font-weight:600; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18); border-radius:10px; padding:10px 12px; color:#fff; }
+  .skills li span{ color:var(--yellow); margin-right:6px; }
+  .center-cta{ text-align:center; margin-top:40px; }
+
+  /* Host */
+  .host{ display:grid; grid-template-columns:300px 1fr; gap:40px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:var(--radius-lg); padding:34px; box-shadow:var(--shadow); }
+  .headshot{ aspect-ratio:4/5; border-radius:var(--radius-md); background:linear-gradient(160deg, var(--teal-tint), #cfe6ee); display:grid; place-items:center; overflow:hidden; border:1px solid var(--teal-line); }
+  .headshot img{ width:100%; height:100%; object-fit:cover; }
+  .headshot .ph{ font-family:var(--font-ui); font-size:13px; color:var(--teal-ink); text-align:center; padding:20px; }
+  .host h3{ font-size:34px; margin-bottom:4px; }
+  .host .role{ font-style:italic; color:var(--teal-dark); margin-bottom:16px; }
+  .host p + p{ margin-top:12px; }
+  .stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:24px; }
+  .stat{ text-align:center; border:1px solid var(--line); background:var(--surface-alt); border-radius:12px; padding:14px 8px; }
+  .stat b{ display:block; font-family:var(--font-head); font-stretch:75%; font-size:28px; color:var(--teal); line-height:1.1; }
+  .stat span{ font-family:var(--font-ui); font-size:12px; color:var(--muted); }
+
+  /* Testimonials */
+  .tgrid{ display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+  .tcard{ background:#fff; border:1px solid var(--line); border-radius:var(--radius-md); padding:26px; box-shadow:var(--shadow); }
+  .tcard q{ display:block; font-size:19px; color:var(--ink); quotes:none; margin:10px 0 16px; }
+  .who{ display:flex; align-items:center; gap:12px; font-family:var(--font-ui); font-size:14px; }
+  .avatar{ width:40px; height:40px; border-radius:50%; background:var(--teal-tint); color:var(--teal-ink); display:grid; place-items:center; font-weight:800; }
+  .who b{ color:var(--ink); display:block; }
+  .who span{ color:var(--muted); font-size:13px; }
+  .tcard--ph{ border-style:dashed; box-shadow:none; background:var(--surface-alt); }
+  .disclaim{ text-align:center; font-size:13px; font-style:italic; color:var(--muted); margin-top:22px; }
+
+  /* FAQ */
+  .faq{ max-width:760px; margin:0 auto; display:grid; gap:10px; }
+  .faq details{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:0 20px; }
+  .faq summary{ list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px 0; font-family:var(--font-ui); font-weight:700; font-size:16px; color:var(--ink); }
+  .faq summary::-webkit-details-marker{ display:none; }
+  .faq summary::after{ content:"+"; flex:none; width:26px; height:26px; border-radius:50%; background:var(--teal-tint); color:var(--teal-ink); display:grid; place-items:center; font-size:18px; transition:transform .2s; }
+  .faq details[open] summary::after{ transform:rotate(45deg); }
+  .faq details p{ padding:0 0 18px; color:var(--muted); }
+
+  /* Final CTA */
+  .final{ text-align:center; background:#fff; border:1px solid var(--line); border-radius:var(--radius-lg); padding:52px 28px; box-shadow:var(--shadow); max-width:760px; margin:0 auto; }
+  .final .pill{ margin-bottom:16px; }
+  .final p{ color:var(--muted); margin:12px 0 26px; font-size:18px; }
+
+  /* Footer */
+  .footer{ background:var(--charcoal); color:#aab3ba; padding:40px 0; text-align:center; font-size:13px; }
+  .footer p + p{ margin-top:8px; }
+  .footer a{ color:#7cc6da; }
+
+  /* Sticky bar (like Bruce's existing page) */
+  .sticky{ position:fixed; left:0; right:0; bottom:0; z-index:40; background:var(--teal); color:#fff; transform:translateY(110%); transition:transform .3s; box-shadow:0 -10px 30px -10px rgba(0,0,0,.3); }
+  .sticky.show{ transform:none; }
+  .sticky .container{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:12px; padding-bottom:12px; }
+  .sticky .when{ font-family:var(--font-ui); font-size:15px; line-height:1.35; }
+  .sticky .when span{ display:block; font-size:13px; color:#cdeaf2; }
+  .sticky .btn{ padding:12px 26px; font-size:16px; }
+
+  /* Modal */
+  .modal{ position:fixed; inset:0; z-index:60; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(20,28,34,.6); backdrop-filter:blur(3px); }
+  .modal.open{ display:flex; }
+  .modal-box{ position:relative; width:100%; max-width:520px; max-height:92vh; overflow:auto; background:#fff; border-radius:24px; padding:38px 30px 30px; text-align:center; box-shadow:0 30px 80px -20px rgba(0,0,0,.5); }
+  .modal-close{ position:absolute; top:14px; right:14px; width:38px; height:38px; border:0; border-radius:10px; background:var(--surface-alt); font-size:22px; cursor:pointer; color:var(--ink); }
+  .modal-box h2{ font-size:40px; margin:14px 0 6px; }
+  .modal-box .when{ font-family:var(--font-ui); color:var(--muted); margin-bottom:22px; }
+  .form-slot{ text-align:left; border:2px dashed var(--teal-line); border-radius:14px; padding:18px; background:var(--surface-alt); font-family:var(--font-ui); font-size:13px; color:var(--muted); }
+  .form-slot .fake{ background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px; margin-bottom:10px; color:#9aa3ab; font-size:15px; }
+  .form-slot .btn{ width:100%; margin-top:6px; }
+
+  @media (max-width:880px){
+    .cards{ grid-template-columns:1fr; }
+    .card--wide{ grid-template-columns:1fr; }
+    .host{ grid-template-columns:1fr; padding:22px; }
+    .headshot{ max-width:280px; margin:0 auto; }
+    .tgrid{ grid-template-columns:1fr; }
+  }
+  @media (max-width:520px){
+    .section{ padding:60px 0; }
+    .cd-box{ width:66px; } .cd-box b{ font-size:30px; }
+    .btn{ width:100%; padding:17px 18px; font-size:17px; }
+    .skills{ grid-template-columns:1fr; }
+    .stats{ grid-template-columns:1fr; }
+    .sticky .when{ font-size:13px; } .sticky .when span{ display:none; }
+    .sticky .btn{ width:auto; padding:11px 16px; font-size:14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container">
+    <!-- LOGO: replace the <svg> + .logo-word with <img src="LOGO_URL" alt="Love At First Fight" height="40"> -->
+    <a class="logo" href="#" aria-label="Love At First Fight">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#2596b4" d="M16 28 4.6 17.2A7 7 0 0 1 14.5 7.3L16 8.8l1.5-1.5a7 7 0 0 1 9.9 9.9z"/><path fill="#7cc6da" d="M16 28 9 21.4l7-7 7 7z"/></svg>
+      <span class="logo-word"><b>LOVE<sup>AT FIRST</sup>FIGHT</b><i>BE HAPPY. TOGETHER.</i></span>
+    </a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container">
+    <span class="pill"><span class="dot"></span>Free Masterclass · [EVENT_DATE_TEXT: Wednesday, Dec 16 · 8:00 PM ET]</span>
+    <h1>How To <span class="ul">Quickly</span> End Conflict In Your <span class="hl">Relationship</span></h1>
+    <p class="sub">even if your partner blames you <em>(or thinks nothing's wrong).</em></p>
+    <p class="lede">Join relationship repair expert Bruce Muzik for <strong>From Conflict To Connection</strong>, and learn the simple process couples use to stop fighting and feel close again, without another "big talk."</p>
+
+    <p class="countdown-label">Masterclass starts in</p>
+    <div class="countdown" data-countdown>
+      <div class="cd-box"><b data-d>00</b><span>Days</span></div>
+      <div class="cd-box"><b data-h>00</b><span>Hours</span></div>
+      <div class="cd-box"><b data-m>00</b><span>Mins</span></div>
+      <div class="cd-box"><b data-s>00</b><span>Secs</span></div>
+    </div>
+
+    <button class="btn" data-open-modal>Save My Free Seat →<small>Free · Online · Watch from anywhere</small></button>
+
+    <div class="trust">
+      <span class="chip">Trustpilot <span class="stars">★★★★★</span></span>
+      <span class="chip">BBB <span class="stars">★★★★★</span></span>
+      <span class="chip">Hosted by Bruce Muzik</span>
+      <span class="chip">[PLACEHOLDER: 10,000+ couples helped]</span>
+    </div>
+
+    <div class="press" aria-label="As featured on">
+      <span class="press-label">As featured on</span>
+      <span class="logo-txt">NBC</span>
+      <span class="logo-txt">TED</span>
+      <span class="logo-txt ft">FINANCIAL<br>TIMES</span>
+      <span class="logo-txt bbc"><i>B</i><i>B</i><i>C</i></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT YOU'LL LEARN ============ -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="pill"><span class="dot"></span>Inside the masterclass</span>
+      <h2>What Bruce Walks You Through <span class="hl">Live</span></h2>
+      <p>No therapy jargon, no "communication scripts." Just what actually works when you're tired of fighting.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <span class="num">1</span>
+        <h3>How To End Conflict Without Talking About It</h3>
+        <p>The simple process to stop a fight in its tracks, and why "communication tools" so often make things worse.</p>
+      </div>
+      <div class="card">
+        <span class="num">2</span>
+        <h3>Bring Back Peace &amp; Harmony, Fast</h3>
+        <p>How to calm things down at home and inspire your partner to actually <em>listen</em> to you.</p>
+      </div>
+      <div class="card">
+        <span class="num">3</span>
+        <h3>Even If Your Partner Isn't Interested</h3>
+        <p>How to get your relationship back on track on your own, even if your partner is distant, upset, or thinks the problem is you.</p>
+      </div>
+      <div class="card card--wide">
+        <div>
+          <span class="num">4</span>
+          <h3>The 7 "Must-Have" Love Skills</h3>
+          <p>The skills that bring connection and happiness back into your relationship. Most couples were never taught them, and Bruce breaks each one down so you can start using them the same night.</p>
+        </div>
+        <!-- [PLACEHOLDER: confirm the names of the 7 Love Skills with Bruce, or keep them generic as below] -->
+        <ul class="skills">
+          <li><span>01</span>[Love Skill 1]</li>
+          <li><span>02</span>[Love Skill 2]</li>
+          <li><span>03</span>[Love Skill 3]</li>
+          <li><span>04</span>[Love Skill 4]</li>
+          <li><span>05</span>[Love Skill 5]</li>
+          <li><span>06</span>[Love Skill 6]</li>
+          <li><span>07</span>[Love Skill 7]</li>
+          <li><span>+</span>Live Q&amp;A with Bruce</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="center-cta"><button class="btn" data-open-modal>Save My Free Seat →</button></div>
+  </div>
+</section>
+
+<!-- ============ HOST ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="pill"><span class="dot"></span>Your host</span>
+      <h2>Meet Bruce Muzik</h2>
+    </div>
+    <div class="host">
+      <div class="headshot">
+        <!-- Replace with: <img src="BRUCE_HEADSHOT_URL" alt="Bruce Muzik"> -->
+        <div class="ph">[Bruce headshot<br>BRUCE_HEADSHOT_URL]</div>
+      </div>
+      <div>
+        <h3>Bruce Muzik</h3>
+        <p class="role">Relationship Repair Expert · Founder of Love At First Fight</p>
+        <p>[PLACEHOLDER: 2–3 sentence origin story in Bruce's voice, e.g. the moment his own relationship hit a wall and what he discovered about conflict.]</p>
+        <p>Since 2010, Love At First Fight has helped couples fix relationship troubles, save their marriages and <strong>be happy together</strong>, through The Conflict Cure program, phone counseling and Private House Calls. Bruce has been featured on <strong>NBC, TED.com, the Financial Times and the BBC.</strong></p>
+        <p>In this free masterclass, he's sharing the exact process he uses with private clients, so you can use it at home.</p>
+        <div class="stats">
+          <div class="stat"><b>[15+]</b><span>Years helping couples</span></div>
+          <div class="stat"><b>[10,000+]</b><span>Couples helped</span></div>
+          <div class="stat"><b>5★</b><span>Trustpilot &amp; BBB</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section section--alt">
+  <div class="container narrow">
+    <div class="section-head">
+      <span class="pill"><span class="dot"></span>What attendees say</span>
+      <h2>"My Eyes Have Been <span class="hl">Opened</span>"</h2>
+    </div>
+    <div class="tgrid">
+      <div class="tcard">
+        <span class="stars">★★★★★</span>
+        <q>Phenomenal masterclass! So worth the time. Now getting my husband to watch.</q>
+        <div class="who"><span class="avatar">AH</span><div><b>Ariana Hurley</b><span>Masterclass attendee</span></div></div>
+      </div>
+      <div class="tcard">
+        <span class="stars">★★★★★</span>
+        <q>My eyes have been opened! The masterclass was amazing! Learned so much.</q>
+        <div class="who"><span class="avatar">ST</span><div><b>Sarah Thompson</b><span>Masterclass attendee</span></div></div>
+      </div>
+      <div class="tcard tcard--ph">
+        <span class="stars">★★★★★</span>
+        <q>[PLACEHOLDER: real Trustpilot review from a Conflict Cure client]</q>
+        <div class="who"><span class="avatar">—</span><div><b>[Name]</b><span>[Married X years]</span></div></div>
+      </div>
+      <div class="tcard tcard--ph">
+        <span class="stars">★★★★★</span>
+        <q>[PLACEHOLDER: real Trustpilot review from a Conflict Cure client]</q>
+        <div class="who"><span class="avatar">—</span><div><b>[Name]</b><span>[Married X years]</span></div></div>
+      </div>
+    </div>
+    <p class="disclaim">Individual experiences vary. Testimonials reflect each person's own experience.</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="pill"><span class="dot"></span>Questions</span>
+      <h2>Before You Save Your Seat</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Is the masterclass really free?</summary><p>Yes. There's no cost to attend. Just register with your name and email and we'll send you your link.</p></details>
+      <details><summary>My partner won't come. Should I still watch?</summary><p>Absolutely. This masterclass was built for the person who wants things to get better, even if their partner isn't interested yet. Many people watch alone first.</p></details>
+      <details><summary>Is this just more "communication tips"?</summary><p>No. Bruce explains why communication tools often don't work during conflict, and shows you a different process for ending fights without talking them to death.</p></details>
+      <details><summary>How long is it?</summary><p>[PLACEHOLDER: about 60 minutes, including Q&amp;A.]</p></details>
+      <details><summary>Will there be a replay?</summary><p>[PLACEHOLDER: confirm replay policy, e.g. "Show up live for the best experience. VIP attendees get the replay."]</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="final">
+      <span class="pill"><span class="dot"></span>Free · Online · Limited seats</span>
+      <h2>Go From Conflict To <span class="hl">Connection</span></h2>
+      <p>Live [EVENT_DATE_TEXT: Wednesday, Dec 16 at 8:00 PM ET]</p>
+      <button class="btn" data-open-modal>Save My Free Seat →</button>
+      <p class="btn-note">Takes 20 seconds. Your link arrives by email.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>Copyright 2010–2026 Love At First Fight LLC. All rights reserved.</p>
+    <p>PO Box 7414, Jackson, Wyoming, 83002, USA · <a href="[PLACEHOLDER: privacy URL]">Privacy Policy</a> · <a href="[PLACEHOLDER: terms URL]">Terms</a> · <a href="[PLACEHOLDER: disclaimer URL]">Disclaimer</a></p>
+    <p>This site is not part of the Facebook website or Facebook Inc. Additionally, this site is not endorsed by Facebook in any way. Facebook is a trademark of Meta Platforms, Inc.</p>
+  </div>
+</footer>
+
+<!-- Sticky bottom bar -->
+<div class="sticky" id="sticky">
+  <div class="container">
+    <div class="when"><strong>[EVENT_DATE_TEXT: Wed, Dec 16 · 8:00 PM ET]</strong><span>Free masterclass with Bruce Muzik</span></div>
+    <button class="btn" data-open-modal>Register Now</button>
+  </div>
+</div>
+
+<!-- ============ REGISTRATION MODAL ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <button class="modal-close" data-close-modal aria-label="Close">×</button>
+    <span class="pill"><span class="dot"></span>Free Masterclass</span>
+    <h2 id="modal-title">Save Your Seat</h2>
+    <p class="when">[EVENT_DATE_TEXT: Wednesday, Dec 16 at 8:00 PM ET]</p>
+
+    <!-- ======== GHL FORM EMBED: paste the GHL form <iframe>/<script> here and delete the .form-slot preview below ========
+         Suggested fields (match Tom's form): First Name*, Email*, Phone*, plus one qualifier:
+         "Where is your relationship right now?"
+           - We fight a lot and I want it to stop
+           - We've grown distant and I want to reconnect
+           - I'm worried my relationship is ending
+         Form redirect on submit → VIP page URL (vip.html).                                                         -->
+    <div class="form-slot">
+      <div class="fake">First Name*</div>
+      <div class="fake">Email Address*</div>
+      <div class="fake">Phone Number*</div>
+      <a class="btn" href="vip.html">Claim My Free Seat</a>
+      <p style="margin-top:10px;text-align:center;">Preview only. Replace this block with the GHL form embed.</p>
+    </div>
+    <!-- ================================================================================================================ -->
+  </div>
+</div>
+
+<script>
+  // ===== Masterclass date/time (ISO 8601 with offset). Update for each run. =====
+  var EVENT_DATETIME = '2026-12-16T20:00:00-05:00';
+
+  (function(){
+    var target = new Date(EVENT_DATETIME).getTime();
+    var boxes = document.querySelectorAll('[data-countdown]');
+    function pad(n){ return (n < 10 ? '0' : '') + n; }
+    function tick(){
+      var diff = Math.max(0, target - Date.now());
+      var d = Math.floor(diff / 864e5), h = Math.floor(diff / 36e5) % 24,
+          m = Math.floor(diff / 6e4) % 60, s = Math.floor(diff / 1e3) % 60;
+      boxes.forEach(function(b){
+        b.querySelector('[data-d]').textContent = pad(d);
+        b.querySelector('[data-h]').textContent = pad(h);
+        b.querySelector('[data-m]').textContent = pad(m);
+        b.querySelector('[data-s]').textContent = pad(s);
+      });
+    }
+    tick(); setInterval(tick, 1000);
+
+    var modal = document.getElementById('modal');
+    function open(){ modal.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function close(){ modal.classList.remove('open'); document.body.style.overflow = ''; }
+    document.querySelectorAll('[data-open-modal]').forEach(function(b){ b.addEventListener('click', open); });
+    document.querySelectorAll('[data-close-modal]').forEach(function(b){ b.addEventListener('click', close); });
+    modal.addEventListener('click', function(e){ if (e.target === modal) close(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+
+    var sticky = document.getElementById('sticky');
+    window.addEventListener('scroll', function(){ sticky.classList.toggle('show', window.scrollY > 600); }, { passive:true });
+  })();
+</script>
+</body>
+</html>
