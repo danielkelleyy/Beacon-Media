@@ -40,14 +40,6 @@ button{font:inherit;color:inherit}
 .streak{position:absolute;width:2px;height:160vh;top:-30vh;background:linear-gradient(180deg,transparent,rgba(239,68,68,.22) 40%,rgba(239,68,68,.05) 70%,transparent);transform:rotate(28deg);filter:blur(1px)}
 .streak.s1{left:30%}.streak.s2{left:62%;opacity:.55;width:1px}.streak.s3{left:88%;opacity:.35;width:6px;filter:blur(8px)}
 main,.foot,.dev{position:relative;z-index:1}
-/* white exterior: both side edges start white and fade into the black; the top stays black.
-   Edges sit behind all content (z-index 0), so cards, video and the form stay opaque above them. */
-:root{--edge:clamp(0px,calc((100vw - var(--max)) / 2 + 90px),560px)}
-.edge{position:fixed;top:0;bottom:0;width:var(--edge);pointer-events:none;z-index:0}
-.edge.l{left:0;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.97) 10%,rgba(255,255,255,.84) 22%,rgba(255,255,255,.6) 36%,rgba(255,255,255,.36) 50%,rgba(255,255,255,.18) 64%,rgba(255,255,255,.08) 76%,rgba(255,255,255,.03) 87%,rgba(255,255,255,.008) 95%,rgba(255,255,255,0) 100%)}
-.edge.r{right:0;background:linear-gradient(270deg,#fff 0%,rgba(255,255,255,.97) 10%,rgba(255,255,255,.84) 22%,rgba(255,255,255,.6) 36%,rgba(255,255,255,.36) 50%,rgba(255,255,255,.18) 64%,rgba(255,255,255,.08) 76%,rgba(255,255,255,.03) 87%,rgba(255,255,255,.008) 95%,rgba(255,255,255,0) 100%)}
-.gap-top{margin-top:44px}
-@media(max-width:700px){.edge{display:none}}
 
 
 .wrap{max-width:var(--max);margin:0 auto;padding:0 max(20px,4vw)}
@@ -301,7 +293,6 @@ textarea.in{resize:vertical;min-height:96px}
 </head>
 <body>
 <div class="atmo" aria-hidden="true"><i class="streak s1"></i><i class="streak s2"></i><i class="streak s3"></i></div>
-<div class="edge l" aria-hidden="true"></div><div class="edge r" aria-hidden="true"></div>
 <main id="app" aria-live="polite"></main>
 <footer class="foot" id="foot"></footer>
 <nav class="dev" id="dev" aria-label="Prototype navigation"></nav>
@@ -629,7 +620,7 @@ P.resources = () => {
   const links = it => (it.links || []).map((l, j) => l.url ? `<a class="btn ${j ? "ghost" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)}</a>` : `<span class="pending">${esc(l.t)}: link to be added in CONFIG</span>`).join("");
   return `<div class="wrap center">
   ${brand()}
-  <h1 class="h2 gap-top" style="max-width:22ch;margin-inline:auto">${hl(R.headline)}</h1>
+  <h1 class="h2" style="margin-top:44px;max-width:22ch;margin-inline:auto">${hl(R.headline)}</h1>
   <p class="sub">${esc(R.sub)}</p>
 </div>
 <section class="sec" style="padding-top:56px"><div class="wrap"><div class="res">
@@ -654,7 +645,7 @@ P.confirmed = () => {
     <dl class="dl"><div><dt>Date</dt><dd>${esc(when)}</dd></div><div><dt>Time</dt><dd>${bk ? esc(fmtTime(bk.time)) + " " + esc(B.tzLabel.match(/\((.+)\)/)?.[1] || "") : "-"}</dd></div><div><dt>Format</dt><dd>${esc(B.callLength)} · Zoom</dd></div></dl>
     <ol class="todo">
       <li><span class="n">1</span><div><b>Check your email</b><p>Your confirmation and video link go to <strong>${esc(S.answers.contact?.email || "the address on your application")}</strong>. Not there in 5 minutes? Check spam and promotions, and mark it as safe.</p></div></li>
-      <li><span class="n">2</span><div><b>Add the call to your calendar</b><p>${bk ? `<a href="${gcal}" target="_blank" rel="noopener">Add to Google Calendar</a> or use the invite in your email.` : `<a href="#book">Choose a time first</a>.`}</p></div></li>
+      <li><span class="n">2</span><div><b>Add the call to your calendar</b><p>${bk ? `<a href="${gcal}" target="_blank" rel="noopener">Add to Google Calendar</a> or use the invite in your email.` : `Use the calendar invite in your confirmation email.`}</p></div></li>
       <li><span class="n">3</span><div><b>Plan to be somewhere quiet</b><p>Use a laptop with your camera on, in a room where you can close the door. Phones in the car tend to drop out halfway through.</p></div></li>
     </ol>
   </div>
