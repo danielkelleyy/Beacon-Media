@@ -40,11 +40,19 @@ button{font:inherit;color:inherit}
 .streak{position:absolute;width:2px;height:160vh;top:-30vh;background:linear-gradient(180deg,transparent,rgba(239,68,68,.22) 40%,rgba(239,68,68,.05) 70%,transparent);transform:rotate(28deg);filter:blur(1px)}
 .streak.s1{left:30%}.streak.s2{left:62%;opacity:.55;width:1px}.streak.s3{left:88%;opacity:.35;width:6px;filter:blur(8px)}
 main,.foot,.dev{position:relative;z-index:1}
-/* white exterior: both side edges start white and fade into the black, staying inside the gutters */
-:root{--edge:clamp(0px,calc((100vw - var(--max)) / 2 - 8px),340px)}
+/* white exterior: a white band across the top and both side edges, each fading into the black.
+   Edges sit behind all content (z-index 0), so cards, video and the form stay opaque above them. */
+:root{--edge:clamp(0px,calc((100vw - var(--max)) / 2 + 180px),560px);--top:clamp(300px,34vw,380px)}
 .edge{position:fixed;top:0;bottom:0;width:var(--edge);pointer-events:none;z-index:0}
-.edge.l{left:0;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.93) 8%,rgba(255,255,255,.66) 24%,rgba(255,255,255,.3) 48%,rgba(255,255,255,.09) 72%,rgba(255,255,255,0) 100%)}
-.edge.r{right:0;background:linear-gradient(270deg,#fff 0%,rgba(255,255,255,.93) 8%,rgba(255,255,255,.66) 24%,rgba(255,255,255,.3) 48%,rgba(255,255,255,.09) 72%,rgba(255,255,255,0) 100%)}
+.edge.l{left:0;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.97) 10%,rgba(255,255,255,.82) 24%,rgba(255,255,255,.52) 42%,rgba(255,255,255,.24) 62%,rgba(255,255,255,.08) 82%,rgba(255,255,255,0) 100%)}
+.edge.r{right:0;background:linear-gradient(270deg,#fff 0%,rgba(255,255,255,.97) 10%,rgba(255,255,255,.82) 24%,rgba(255,255,255,.52) 42%,rgba(255,255,255,.24) 62%,rgba(255,255,255,.08) 82%,rgba(255,255,255,0) 100%)}
+.topfade{position:absolute;top:0;left:0;right:0;height:var(--top);pointer-events:none;z-index:0;background:linear-gradient(180deg,#fff 0%,#fff 22%,rgba(255,255,255,.86) 34%,rgba(255,255,255,.5) 50%,rgba(255,255,255,.2) 68%,rgba(255,255,255,.06) 84%,rgba(255,255,255,0) 100%)}
+.brand b{color:#0A0A0A}
+.brand{padding-bottom:18px}
+.wrap .eyebrow{color:var(--deep);font-weight:500;margin-bottom:clamp(76px,9vw,124px)!important}
+.steps{width:fit-content;margin:0 auto clamp(64px,8vw,100px)!important;padding:8px 16px;border-radius:40px;background:rgba(10,10,10,.94);border:1px solid #262626;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.gap-top{margin-top:clamp(110px,13vw,164px)!important}
+@media(max-width:700px){.edge{display:none}}
 
 
 .wrap{max-width:var(--max);margin:0 auto;padding:0 max(20px,4vw)}
@@ -59,7 +67,7 @@ main,.foot,.dev{position:relative;z-index:1}
 .brand i{display:block;width:36px;height:3px;background:var(--red);box-shadow:0 0 14px rgba(239,68,68,.8)}
 
 /* type */
-.eyebrow{font:500 11px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:28px 0 14px}
+.eyebrow{font:500 11px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 14px}
 .h1{font:900 clamp(30px,4.6vw,54px)/1.04 var(--display);letter-spacing:-.025em;margin:0 auto;max-width:26ch;text-wrap:balance}
 .h2{font:900 clamp(26px,3.8vw,42px)/1.08 var(--display);letter-spacing:-.02em;margin:0;text-wrap:balance}
 .h3{font:800 clamp(22px,3vw,32px)/1.12 var(--display);letter-spacing:-.015em;margin:0;text-wrap:balance}
@@ -164,7 +172,7 @@ textarea.in{resize:vertical;min-height:96px}
 .case .tag{margin-top:14px}
 
 /* booking */
-.steps{display:flex;align-items:center;justify-content:center;gap:10px;font:600 13px var(--text);color:var(--mute);margin-top:28px}
+.steps{display:flex;align-items:center;justify-content:center;gap:10px;font:600 13px var(--text);color:var(--mute);margin-top:0}
 .steps i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 12px var(--display);font-style:normal;border:1px solid var(--line)}
 .steps .on i{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 18px rgba(239,68,68,.6)}
 .steps .dn i{background:#fff;color:var(--deep);border-color:#fff}
@@ -298,7 +306,7 @@ textarea.in{resize:vertical;min-height:96px}
 </head>
 <body>
 <div class="atmo" aria-hidden="true"><i class="streak s1"></i><i class="streak s2"></i><i class="streak s3"></i></div>
-<div class="edge l" aria-hidden="true"></div><div class="edge r" aria-hidden="true"></div>
+<div class="topfade" aria-hidden="true"></div><div class="edge l" aria-hidden="true"></div><div class="edge r" aria-hidden="true"></div>
 <main id="app" aria-live="polite"></main>
 <footer class="foot" id="foot"></footer>
 <nav class="dev" id="dev" aria-label="Prototype navigation"></nav>
@@ -604,7 +612,7 @@ P.home = () => {
 P.apply = () => `<div class="wrap center applyfull">
   ${brand()}
   ${stepsBar(1)}
-  <h1 class="h2" style="margin-top:22px">Apply for <span class="hl">private coaching</span></h1>
+  <h1 class="h2" style="margin-top:0">Apply for <span class="hl">private coaching</span></h1>
   <p class="sub">About 3 minutes, one question at a time. If it's a fit, you'll book your call right after.</p>
   ${formShell("full")}
 </div>`;
@@ -619,7 +627,7 @@ P.book = () => {
   return `<div class="wrap center">
   ${brand()}
   ${stepsBar(2)}
-  <h1 class="h2" style="margin-top:22px;max-width:22ch;margin-inline:auto">${name ? esc(name) + ", " + hl(B.headline.charAt(0).toLowerCase() + B.headline.slice(1)) : hl(B.headline)}</h1>
+  <h1 class="h2" style="margin-top:0;max-width:22ch;margin-inline:auto">${name ? esc(name) + ", " + hl(B.headline.charAt(0).toLowerCase() + B.headline.slice(1)) : hl(B.headline)}</h1>
   <p class="sub">${esc(B.sub)}</p>
   <div class="warn" style="max-width:820px;margin-inline:auto"><span>⚠</span><span><b>Book from somewhere quiet.</b> Pick a time when you can be on video for the full ${esc(B.callLength)} with nobody pulling at you. You'll get far more out of it from a closed room than from the car or a hallway between meetings.</span></div>
   <div class="bookgrid">${host}<div id="cal"></div></div>
@@ -637,7 +645,7 @@ P.resources = () => {
   const links = it => (it.links || []).map((l, j) => l.url ? `<a class="btn ${j ? "ghost" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)}</a>` : `<span class="pending">${esc(l.t)}: link to be added in CONFIG</span>`).join("");
   return `<div class="wrap center">
   ${brand()}
-  <h1 class="h2" style="margin-top:44px;max-width:22ch;margin-inline:auto">${hl(R.headline)}</h1>
+  <h1 class="h2 gap-top" style="max-width:22ch;margin-inline:auto">${hl(R.headline)}</h1>
   <p class="sub">${esc(R.sub)}</p>
 </div>
 <section class="sec" style="padding-top:56px"><div class="wrap"><div class="res">
@@ -656,7 +664,7 @@ P.confirmed = () => {
   return `<div class="wrap center">
   ${brand()}
   ${stepsBar(3)}
-  <h1 class="h2" style="margin-top:22px">Your call is <span class="hl">${bk ? "booked" : "not booked yet"}</span>${bk?.simulated ? " (demo)" : ""}. Do these 3 things now.</h1>
+  <h1 class="h2" style="margin-top:0">Your call is <span class="hl">${bk ? "booked" : "not booked yet"}</span>${bk?.simulated ? " (demo)" : ""}. Do these 3 things now.</h1>
   <div class="status">
     <div class="top"><span class="ck">${bk ? "✓" : "!"}</span><div><b>${bk ? "Demo booking confirmed" : "Pick a time to confirm your call"}</b><small>${bk ? "Simulated booking. No real calendar event or email has been created." : "You haven't chosen a time yet."}</small></div></div>
     <dl class="dl"><div><dt>Date</dt><dd>${esc(when)}</dd></div><div><dt>Time</dt><dd>${bk ? esc(fmtTime(bk.time)) + " " + esc(B.tzLabel.match(/\((.+)\)/)?.[1] || "") : "-"}</dd></div><div><dt>Format</dt><dd>${esc(B.callLength)} · Zoom</dd></div></dl>
