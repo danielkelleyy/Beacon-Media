@@ -405,17 +405,6 @@ const CONFIG = {
   confirmation: {
     welcomeVideo: { title: "A short welcome from Brandon before your call", embed: "" },
     testimonials: [0, 2],  /* indexes into caseStudies */
-    /* Call structure is a draft: confirm with Brandon's team before launch. */
-    expect: [
-      { t: "First", h: "Your situation and the pattern under it", p: "You'll talk through what you've already tried and what's at stake this season. From there, the conversation narrows to the conditioned response most likely behind the gap." },
-      { t: "Then", h: "Fit", p: "If private coaching makes sense, you'll get a straight outline of how it works. If it doesn't, you'll hear that too." }
-    ],
-    faq: [
-      { q: "Will I be speaking with Brandon?", a: "Confirm with Brandon's team who runs strategy calls before launch, then state it here plainly." },
-      { q: "Do I need to prepare anything?", a: "No. Re-read your application answers and come with the one situation where your performance matters most right now." },
-      { q: "What if I need to reschedule?", a: "Use the link in your confirmation email. The earlier you move it, the easier it is to find another slot. (Confirm the actual reschedule policy before launch.)" },
-      { q: "Is this a sales call?", a: "Partly, yes. The point is to work out whether private coaching fits you, and when it does, you'll hear exactly how it works. When it doesn't, you'll leave with a better place to start." }
-    ]
   },
 
   resources: {
@@ -671,25 +660,15 @@ P.confirmed = () => {
   </div>
 </div>
 <section class="sec"><div class="wrap center"><div class="narrow">
-  <h2 class="h2">Watch this <span class="hl">before your call</span></h2>
+  <h2 class="h2"><span class="hl">IMPORTANT:</span> Watch This Short Video Before Your Call</h2>
   <p class="sub">A few minutes from Brandon on how to get the most out of the conversation.</p>
   <div style="margin-top:32px">${video(C.welcomeVideo, "Pre-call welcome video from Brandon")}</div>
-</div></div></section>
-<hr class="rule">
-<section class="sec"><div class="wrap center"><div class="narrow">
-  <h2 class="h2">What happens <span class="hl">on the call</span></h2>
-  <ol class="expect">${C.expect.map(e => `<li><b>${esc(e.t)}</b><div><strong>${esc(e.h)}</strong><p>${esc(e.p)}</p></div></li>`).join("")}</ol>
 </div></div></section>
 <hr class="rule">
 <section class="sec"><div class="wrap center">
   <h2 class="h2" style="margin-bottom:48px">Hear from <span class="hl">past clients</span> first</h2>
   ${C.testimonials.map(i => CONFIG.caseStudies[i]).filter(Boolean).map(c => `<article class="case">${video({ title: c.name + " · " + c.role, embed: c.embed, thumb: c.thumb, length: c.length }, c.name + " testimonial")}<h3 class="h3">${hl(c.headline)}</h3>${c.verified ? "" : `<span class="tag">Placeholder · outcome not yet verified</span>`}</article>`).join("")}
-</div></section>
-<hr class="rule">
-<section class="sec"><div class="wrap center"><div class="narrow">
-  <h2 class="h2">Questions</h2>
-  <div class="faq">${C.faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")}</div>
-</div></div></section>`;
+</div></section>`;
 };
 
 /* ---------- demo calendar ---------- */
