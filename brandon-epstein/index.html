@@ -42,16 +42,16 @@ button{font:inherit;color:inherit}
 main,.foot,.dev{position:relative;z-index:1}
 /* white exterior: a white band across the top and both side edges, each fading into the black.
    Edges sit behind all content (z-index 0), so cards, video and the form stay opaque above them. */
-:root{--edge:clamp(0px,calc((100vw - var(--max)) / 2 + 180px),560px);--top:clamp(300px,34vw,380px)}
+:root{--edge:clamp(0px,calc((100vw - var(--max)) / 2 + 40px),380px);--top:clamp(200px,20vw,250px)}
 .edge{position:fixed;top:0;bottom:0;width:var(--edge);pointer-events:none;z-index:0}
-.edge.l{left:0;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.97) 10%,rgba(255,255,255,.82) 24%,rgba(255,255,255,.52) 42%,rgba(255,255,255,.24) 62%,rgba(255,255,255,.08) 82%,rgba(255,255,255,0) 100%)}
-.edge.r{right:0;background:linear-gradient(270deg,#fff 0%,rgba(255,255,255,.97) 10%,rgba(255,255,255,.82) 24%,rgba(255,255,255,.52) 42%,rgba(255,255,255,.24) 62%,rgba(255,255,255,.08) 82%,rgba(255,255,255,0) 100%)}
-.topfade{position:absolute;top:0;left:0;right:0;height:var(--top);pointer-events:none;z-index:0;background:linear-gradient(180deg,#fff 0%,#fff 22%,rgba(255,255,255,.86) 34%,rgba(255,255,255,.5) 50%,rgba(255,255,255,.2) 68%,rgba(255,255,255,.06) 84%,rgba(255,255,255,0) 100%)}
+.edge.l{left:0;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.82) 8%,rgba(255,255,255,.48) 22%,rgba(255,255,255,.2) 42%,rgba(255,255,255,.06) 66%,rgba(255,255,255,0) 100%)}
+.edge.r{right:0;background:linear-gradient(270deg,#fff 0%,rgba(255,255,255,.82) 8%,rgba(255,255,255,.48) 22%,rgba(255,255,255,.2) 42%,rgba(255,255,255,.06) 66%,rgba(255,255,255,0) 100%)}
+.topfade{position:absolute;top:0;left:0;right:0;height:var(--top);pointer-events:none;z-index:0;background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.96) 18%,rgba(255,255,255,.7) 34%,rgba(255,255,255,.34) 52%,rgba(255,255,255,.12) 72%,rgba(255,255,255,0) 100%)}
 .brand b{color:#0A0A0A}
 .brand{padding-bottom:18px}
-.wrap .eyebrow{color:var(--deep);font-weight:500;margin-bottom:clamp(76px,9vw,124px)!important}
-.steps{width:fit-content;margin:0 auto clamp(64px,8vw,100px)!important;padding:8px 16px;border-radius:40px;background:rgba(10,10,10,.94);border:1px solid #262626;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
-.gap-top{margin-top:clamp(110px,13vw,164px)!important}
+.brand + .eyebrow{margin-top:clamp(52px,8vw,110px)}
+.steps{width:fit-content;margin:0 auto clamp(48px,6vw,72px)!important;padding:8px 16px;border-radius:40px;background:rgba(10,10,10,.94);border:1px solid #262626;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.gap-top{margin-top:clamp(90px,10vw,130px)!important}
 @media(max-width:700px){.edge{display:none}}
 
 
