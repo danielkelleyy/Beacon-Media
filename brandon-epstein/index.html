@@ -313,15 +313,7 @@ const CONFIG = {
     vsl: { title: "Watch this first: how Psychosomatic Reconditioning works", embed: "", label: "Brandon's VSL" },
     appIntro: "Apply for private coaching",
     appMicro: "Private application. Takes about 3 minutes.",
-    mechanism: {
-      title: "Why more discipline *hasn't closed the gap*.",
-      body: "Your conscious goals and your conditioned responses don't always agree. Under pressure, the conditioned response usually wins, because it's the one you've rehearsed for years. Trying harder rarely fixes that. So Brandon starts with the response itself.",
-      steps: [
-        { n: "1", h: "Find the pattern", p: "Pin down when the old response shows up, whether that's fight week or a board meeting, and what it has been protecting you from." },
-        { n: "2", h: "Recondition it", p: "Then the work moves to changing that response, practiced around the situations you actually face, until the new one holds when it counts." }
-      ],
-      note: "Psychosomatic Reconditioning is the working name for Brandon's coaching framework. It isn't a medical or clinical treatment, and it doesn't replace care from a licensed professional."
-    }
+    casesHeadline: "Hear it from the athletes and executives *who've worked with Brandon*.",
   },
 
   /* Case studies: the six video testimonials on Brandon's current site. `thumb` is cropped from a screenshot of that page.
@@ -551,7 +543,7 @@ const formShell = k => `<div class="appblock" id="application" data-form="${k}">
 /* ---------- pages ---------- */
 const P = {};
 P.home = () => {
-  const L = CONFIG.landing, M = L.mechanism;
+  const L = CONFIG.landing;
   return `<div class="wrap center">
   ${brand()}
   <p class="eyebrow">${esc(L.eyebrow)}</p>
@@ -560,14 +552,9 @@ P.home = () => {
   <div class="narrow" style="margin-top:clamp(32px,5vw,48px)">${video(L.vsl, L.vsl.label)}</div>
   ${formShell("embed")}
 </div>
-<section class="sec"><div class="wrap center"><div class="narrow">
-  <h2 class="h2">${hl(M.title)}</h2>
-  <p class="sub">${esc(M.body)}</p>
-  <div class="mech">${M.steps.map(s => `<div><b><span>${esc(s.n)}</span>${esc(s.h)}</b><p>${esc(s.p)}</p></div>`).join("")}</div>
-  <p class="note">${esc(M.note)}</p>
-</div></div></section>
-<hr class="rule">
-<section class="sec"><div class="wrap">
+<hr class="rule" style="margin-top:clamp(56px,9vw,120px)">
+<section class="sec" style="padding-top:clamp(48px,6vw,80px)"><div class="wrap">
+  <h2 class="h2 center narrow" style="margin-bottom:clamp(40px,6vw,64px)">${hl(L.casesHeadline)}</h2>
   ${CONFIG.caseStudies.map(c => `<article class="case">
     ${video({ title: c.name + (c.role ? " · " + c.role : ""), embed: c.embed, thumb: c.thumb, length: c.length }, c.name + " case study video")}
     <h3 class="h3">${hl(c.headline)}</h3>
